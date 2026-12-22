@@ -41,6 +41,9 @@ export const SITE_CONTACT_EMAIL = 'dima.suklieta@gmail.com';
 /** The publisher's profile on X: linked from /about and named in the Organization data (sameAs). */
 export const SITE_X = { handle: '@suklieta', url: 'https://x.com/suklieta' } as const;
 
+/** Where the code is published: linked from the footer. */
+export const SOURCE_URL = 'https://github.com/Sukleta03/sui-lending-rates';
+
 /** The licence of the data files and of the figures the site computes. */
 export const DATA_LICENCE = { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' } as const;
 

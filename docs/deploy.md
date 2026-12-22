@@ -150,6 +150,7 @@ The files name this project's own domain, addresses and accounts. Change them be
 | Domain | `site/wrangler.jsonc` (`routes`, `REPORT_ORIGINS`, `REPORT_FROM`, `allowed_sender_addresses`), `deploy/publish-site.sh` (`SITE_URL` default), `src/cli/social.ts` (`SITE_URL` default), the comment in `deploy/cloudflare.env.example` |
 | Contact e-mail | `site/src/core/data/seo.ts` (`SITE_CONTACT_EMAIL`), `site/wrangler.jsonc` (`REPORT_TO`, `destination_address`), `SECURITY.md` |
 | X handle | `site/src/core/data/seo.ts` (`SITE_X`) |
+| Link to the source code | `site/src/core/data/seo.ts` (`SOURCE_URL`) |
 | Worker name | `site/wrangler.jsonc` (`name`) |
 | Site name, logo and icons | `site/src/core/data/seo.ts` (`SITE_NAME`) and every other place `git grep "Sui APR Compass"` finds, the wordmark (`site/src/lib/wordmark.ts`), `site/public/favicon.*`, `apple-touch-icon.png`, `og.png`, the file names in `site/src/core/views/share.ts` |
 | Privacy policy and terms | `site/src/core/views/legal.ts`: they describe this site and its operator |

@@ -2,14 +2,14 @@
 /**
  * Colophon: the paper's foot. The two statements every page must carry (FOOTER_LINES, word for
  * word), the data files and the way to how the numbers are made, the privacy policy (its cookies
- * section too) and the terms, the sections again (the page about the site among them), and the
- * imprint: which rates this page was printed from. The
- * wordmark leads home, as the nameplate does.
+ * section too) and the terms, the report form and the source code, the sections again (the page
+ * about the site among them), and the imprint: which rates this page was printed from. The wordmark
+ * leads home, as the nameplate does.
  */
 import type { SiteRates } from '../core/backend.ts';
 import { stamp } from '../core/data/format.ts';
 import { REPORT_PAGE_PATH } from '../core/data/report.ts';
-import { ABOUT_PATH, DATA_CADENCE, DATA_FILES } from '../core/data/seo.ts';
+import { ABOUT_PATH, DATA_CADENCE, DATA_FILES, SOURCE_URL } from '../core/data/seo.ts';
 import { FOOTER_LINES, navLinks, SITE_NAME, type Section } from '../core/views/chrome.ts';
 import { LEGAL_LINKS } from '../core/views/legal.ts';
 import { REPORT_WORDS } from '../core/views/report.ts';
@@ -32,6 +32,7 @@ const WORDS = {
   cadence: (file: (typeof DATA_FILES)[number]) => `(${DATA_CADENCE[file]})`,
   about: 'How we compute the numbers',
   legal: 'Legal',
+  source: 'Source code',
 };
 ---
 
@@ -80,7 +81,7 @@ const WORDS = {
           }
         </nav>
         <p class="colophon__data">
-          <a href={REPORT_PAGE_PATH} data-report="footer">{REPORT_WORDS.footer}</a>
+          <a href={REPORT_PAGE_PATH} data-report="footer">{REPORT_WORDS.footer}</a> · <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">{WORDS.source}</a>
         </p>
       </div>
       <p class="colophon__imprint">
