@@ -152,8 +152,11 @@ export interface SoloCoin {
   /** Its best rate a year, a fraction. */
   apr: number;
   aprText: string;
-  /** The app or market that pays it. */
+  /** The app or market that pays it: its id, then its name. */
+  protocol: string;
   appName: string;
+  /** Every app that takes the deposit, best rate first: a side market counts as its app. */
+  apps: string[];
   /** The coin's page; the finder of /earn when it has none. */
   href: string;
 }
@@ -168,7 +171,7 @@ export function soloCoinOf(group: Group, rates: SiteRates): SoloCoin | null {
   const coin = types.size === 1 ? rates.coins.find((candidate) => types.has(candidate.coinType)) : undefined;
   const best = coin?.offers[0];
   if (coin === undefined || best === undefined) return null;
-  return { symbol: coin.symbol, apr: best.totalApr, aprText: percent(best.totalApr), appName: protocolOf(best).name, href: coinHrefOf(coin.coinType, rates) ?? '/earn' };
+  return { symbol: coin.symbol, apr: best.totalApr, aprText: percent(best.totalApr), protocol: best.protocol, appName: protocolOf(best).name, apps: [...new Set(coin.offers.map((offer) => homeOf(offer.protocol)))], href: coinHrefOf(coin.coinType, rates) ?? '/earn' };
 }
 
 /** Why a coin without a partner (`hasLoopPartner`) has no loop: "A loop needs two coins of one price, and WAL is …". */

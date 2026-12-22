@@ -44,6 +44,8 @@ export interface SparklineProps {
   days?: number;
   /** Shown above the chart; the core summary is always given to screen readers. */
   title?: ReactNode;
+  /** Said while there are fewer than two days: about a loop unless given. */
+  emptyText?: string;
   /** A prefix for the chart's clip ids, when several charts are rendered outside one island. */
   idPrefix?: string;
 }
@@ -51,7 +53,7 @@ export interface SparklineProps {
 /** Words of the direct labels (design labels; the figures are core's). */
 const SPARK_WORDS = { high: 'high', low: 'low' } as const;
 
-export default function Sparkline({ points, days = 90, title, idPrefix }: SparklineProps) {
+export default function Sparkline({ points, days = 90, title, emptyText = LOOP_COPY.historyEmpty, idPrefix }: SparklineProps) {
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const id = idPrefix ?? `spark${reactId}`;
   const figure = useRef<HTMLElement>(null);
@@ -103,7 +105,7 @@ export default function Sparkline({ points, days = 90, title, idPrefix }: Sparkl
 
   const state = points === undefined ? 'loading' : points === null ? 'failed' : model === null ? 'empty' : 'ready';
   useDrawOnView(plot, state);
-  const message = state === 'loading' ? LOOP_COPY.historyLoading : state === 'failed' ? LOOP_COPY.historyFailed : state === 'empty' ? LOOP_COPY.historyEmpty : null;
+  const message = state === 'loading' ? LOOP_COPY.historyLoading : state === 'failed' ? LOOP_COPY.historyFailed : state === 'empty' ? emptyText : null;
 
   // The rate line's speed: --spark-run px a second at 100 % a year, in proportion below and above.
   const runStyle = model ? ({ '--run-period': `${runPeriodMs(model.lastValue, ms('--spark-run'))}ms`, '--run-leap': `${RUN_LEAP}px` } as CSSProperties) : undefined;

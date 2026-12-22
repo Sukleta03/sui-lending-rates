@@ -2,9 +2,9 @@ import type { SiteRates } from '../../backend.ts';
 import { appHrefOf, appNamesText, appOf } from '../../data/apps.ts';
 import { percent, type DatedText } from '../../data/format.ts';
 import { SITE_NAME } from '../../data/seo.ts';
-import { GROUPS, healthOf, hrefOfGroup, leverageWords, LISTED_LOOP_TEXT, MIN_GROUP_APR, shownGroups, shownHealth, soloCoinOf, soloReason, titleOf, yearlyText, type Group, type SoloCoin, coinLinkOf } from '../../data/strategy.ts';
+import { GROUPS, healthOf, hrefOfGroup, leverageWords, LISTED_LOOP_TEXT, MIN_GROUP_APR, shownGroups, shownHealth, soloCoinOf, titleOf, yearlyText, type Group, type SoloCoin, coinLinkOf } from '../../data/strategy.ts';
 import { bestDeposits, largeDepositSentence } from '../earn/cards.ts';
-import { GROUPS_EMPTY_TEXT } from './copy.ts';
+import { GROUPS_EMPTY_TEXT, SOLO_LINE } from './copy.ts';
 
 /**
  * What the home page works out from the rates: its dated sentence and one block per family of coins
@@ -137,12 +137,14 @@ export interface GroupBlocksView {
 }
 
 /** A family of one coin: its best plain deposit in place of a loop. */
-export interface SoloBlock extends SoloCoin {
+export interface SoloBlock extends Omit<SoloCoin, 'apps'> {
   id: Group['id'];
   /** "WAL deposits". */
   title: string;
-  /** Why it has no loop (`soloReason`). */
+  /** Why it has no loop (`SOLO_LINE`). */
   reason: string;
+  /** The apps that take the deposit, best rate first. */
+  apps: GroupApp[];
 }
 
 /** A rate rounded for a narrow block: 55.84% as 56, 4.23% as 4.2. */
@@ -150,6 +152,9 @@ export function roughPercent(fraction: number): string {
   const value = fraction * 100;
   return value >= 10 ? Math.round(value).toString() : value.toFixed(1);
 }
+
+/** Apps by id, with their names and pages. */
+const groupApps = (apps: readonly string[]): GroupApp[] => apps.map((protocol) => ({ protocol, name: appOf(protocol).name, href: appHrefOf(protocol) }));
 
 /** The group blocks for `rates`. `current` marks the group whose page this is; `compact` on a group's page. */
 export function groupBlocksView(rates: SiteRates, options: { current?: Group['id'] | undefined; compact?: boolean } = {}): GroupBlocksView {
@@ -185,12 +190,12 @@ export function groupBlocksView(rates: SiteRates, options: { current?: Group['id
       }),
       moreCount,
       moreText: moreCount > 0 ? `+${moreCount}` : null,
-      apps: apps.map((protocol) => ({ protocol, name: appOf(protocol).name, href: appHrefOf(protocol) })),
+      apps: groupApps(apps),
     };
   });
   const solos = GROUPS.flatMap((group): SoloBlock[] => {
     const solo = soloCoinOf(group, rates);
-    return solo === null || solo.apr < MIN_GROUP_APR ? [] : [{ ...solo, id: group.id, title: `${solo.symbol} deposits`, reason: soloReason(solo.symbol) }];
+    return solo === null || solo.apr < MIN_GROUP_APR ? [] : [{ ...solo, id: group.id, title: `${solo.symbol} deposits`, reason: SOLO_LINE, apps: groupApps(solo.apps) }];
   }).sort((a, b) => b.apr - a.apr);
   return { compact, blocks, solos, emptyText: blocks.length === 0 ? GROUPS_EMPTY_TEXT : null };
 }

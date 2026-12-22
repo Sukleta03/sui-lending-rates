@@ -604,13 +604,16 @@
   }
 }
 
-/* A wide story: words left, chart and logos right. */
-@container story (min-width: 560px) {
+/* One story to a row: two even columns, so the charts under each other start on one line. (A container query cannot style its own container.) */
+@media (min-width: 640px) and (max-width: 1023px) {
   .story {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: var(--space-6);
   }
+}
 
+/* A wide story: words left, chart and logos right. */
+@container story (min-width: 560px) {
   .story > .kicker,
   .story > .headline,
   .story > .figure,
@@ -629,11 +632,6 @@
   .story > .logos,
   .story > .jump {
     grid-column: 2;
-  }
-
-  /* No chart beside the words: the link stays under them. */
-  .story--solo > .jump {
-    grid-column: 1;
   }
 }
 

@@ -1,7 +1,8 @@
 import type { SiteHistory, SiteRates } from '../core/backend.ts';
 import { dataOf } from '../core/data/same-data.ts';
-import { historyOf, shownGroups, type Group } from '../core/data/strategy.ts';
+import { GROUPS, historyOf, shownGroups, soloCoinOf, type Group } from '../core/data/strategy.ts';
 import { loopRow, type LoopRow } from '../core/views/loop-table.ts';
+import { depositId, depositSeries } from './charts.ts';
 
 /**
  * What the edition derives from the view models and core's own functions: the edition line, the
@@ -63,8 +64,9 @@ export function tickerFamilies(rates: SiteRates, perFamily = 3): TickerFamily[] 
 /** A day of a series: [time, APR as a fraction]. Kept small for the island props. */
 export type SeriesPoint = [atMs: number, apr: number];
 
-/** The daily APR of one family's best loop, worked out by core's `historyOf` at the highest leverage. */
+/** The daily APR of one family's best loop, worked out by core's `historyOf` at the highest leverage; a family of one coin has its best deposit's. */
 export interface FamilySeries {
+  /** The loop's id, or the deposit's (`depositId`). */
   loopId: string;
   points: SeriesPoint[];
 }
@@ -102,5 +104,15 @@ export function familySeriesOf(rates: SiteRates, history: SiteHistory, groupId: 
 export function familySeries(rates: SiteRates, history: SiteHistory): Record<string, FamilySeries> {
   const out: Record<string, FamilySeries> = {};
   for (const groupId of familyLeads(rates).keys()) out[groupId] = familySeriesOf(rates, history, groupId)!;
+  return out;
+}
+
+/** The daily APR of the best plain deposit of every family of one coin, by family id. */
+export function soloSeries(rates: SiteRates, history: SiteHistory): Record<string, FamilySeries> {
+  const out: Record<string, FamilySeries> = {};
+  for (const group of GROUPS) {
+    const solo = soloCoinOf(group, rates);
+    if (solo !== null) out[group.id] = { loopId: depositId(solo.protocol, solo.symbol), points: depositSeries(rates, history, solo.protocol, solo.symbol, CHART_BUILD_DAYS) };
+  }
   return out;
 }

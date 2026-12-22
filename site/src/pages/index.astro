@@ -14,7 +14,7 @@ import { homeStructuredData } from '../core/views/home/view.ts';
 import { pastAverages } from '../core/views/loop/history.ts';
 import { shownGroups } from '../core/data/strategy.ts';
 import Paper from '../layouts/Paper.astro';
-import { builtFamilySeries, familySeries, type FamilySeries } from '../lib/edition.ts';
+import { builtFamilySeries, familySeries, soloSeries, type FamilySeries } from '../lib/edition.ts';
 import { providePageRates } from '../lib/page-rates.ts';
 import DepositBox from '../ui/home/DepositBox.tsx';
 import FrontPage from '../ui/home/FrontPage.tsx';
@@ -32,7 +32,7 @@ const site = indexable() ? Astro.site : undefined;
 const data = [...homeStructuredData(site ? new URL('/', site).href : undefined), ...organization(site)];
 const history = buildTimeHistory();
 const series: Record<string, FamilySeries> = {};
-for (const [id, found] of Object.entries(history ? familySeries(rates, history) : {})) series[id] = builtFamilySeries(found);
+for (const [id, found] of Object.entries(history ? { ...familySeries(rates, history), ...soloSeries(rates, history) } : {})) series[id] = builtFamilySeries(found);
 // The loops the page may come to print: the best of each family, more than it shows, since the browser's fresher rates reorder them.
 const averages = pastAverages(
   shownGroups(rates).flatMap((summary) => summary.loops.slice(0, 8)),

@@ -7,7 +7,8 @@ import { allLoops, loopsOf, soloCoinOf } from '../site/src/core/data/strategy.ts
 import { groupBlocksView } from '../site/src/core/views/home/view.ts';
 import { hasLoopPartner } from '../src/site/loops.ts';
 import { groupAsOf, groupById, groupPageView, INITIAL_LOOP_TABLE_STATE, loopTableView } from '../site/src/core/views/loop-table.ts';
-import type { SiteRates } from '../src/site/types.ts';
+import { soloSeries } from '../site/src/lib/edition.ts';
+import type { SiteHistory, SiteRates } from '../src/site/types.ts';
 
 /** Families of one coin (WAL, ether): no loop is possible, so their pages and the home page show the plain deposit. */
 
@@ -52,6 +53,17 @@ describe('a family of one coin', () => {
     for (const offer of poor.coins.find((coin) => coin.symbol === 'WAL')!.offers) offer.totalApr = 0.005;
     expect(groupBlocksView(poor).solos).toEqual([]);
     expect(groupBlocksView({ ...rates, coins: [], legs: [] }).solos).toEqual([]);
+  });
+
+  it('has the daily record of the deposit behind its figure for the home page chart', () => {
+    const history = JSON.parse(readFileSync(resolve(__dirname, '../site/public/history.json'), 'utf8')) as SiteHistory;
+    const [solo] = groupBlocksView(rates).solos;
+    const { loopId, points } = soloSeries(rates, history).wal!;
+    expect(loopId).toBe(`deposit:${solo!.protocol}.WAL`);
+    expect(points.length).toBeGreaterThan(60);
+    expect(points.at(-1)![0]).toBe(history.days.at(-1)!.atMs);
+    expect(solo!.apps.length).toBeGreaterThan(0);
+    expect(soloSeries(rates, history)).not.toHaveProperty('stable');
   });
 
   it('prints no minus before a zero', () => {

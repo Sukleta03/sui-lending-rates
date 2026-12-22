@@ -7,7 +7,8 @@ import { useGroupBlocks } from '../../core/views/home/hooks.ts';
 import type { GroupBlock, SoloBlock } from '../../core/views/home/view.ts';
 import { COLUMNS, groupById, groupPageView, SIZE_COLUMN_LABEL, tableFinePrint, type LoopRow } from '../../core/views/loop-table.ts';
 import { type PastAverage, pastText } from '../../core/views/loop/history.ts';
-import { familyLeads, familySeries, type FamilySeries } from '../../lib/edition.ts';
+import { depositId } from '../../lib/charts.ts';
+import { familyLeads, familySeries, soloSeries, type FamilySeries } from '../../lib/edition.ts';
 import { pageRates } from '../../lib/page-rates.ts';
 import { publishHistory } from '../../lib/store.ts';
 import { typeset } from '../../lib/typeset.ts';
@@ -37,7 +38,7 @@ import './FrontPage.css';
 
 const HEALTH_LABEL = COLUMNS.find((column) => column.id === 'health')!.label;
 /** Design words of a family of one coin. */
-const SOLO_WORDS = { kicker: 'Plain deposit, no loop', on: 'on', rates: 'deposit rates' } as const;
+const SOLO_WORDS = { kicker: 'Plain deposit, no loop', on: 'on', rates: 'deposit rates', noHistory: 'There is no history for this deposit yet.' } as const;
 const APR_LABEL = COLUMNS.find((column) => column.id === 'apr')!.label;
 const LEVERAGE_LABEL = COLUMNS.find((column) => column.id === 'leverage')!.label;
 
@@ -57,7 +58,7 @@ export default function FrontPage({
   const seconds = useRef<HTMLDivElement>(null);
   const seen = useSeen(seconds, '0px 0px 200px 0px');
 
-  const series = useMemo(() => (history ? familySeries(rates, history) : built), [history, rates, built]);
+  const series = useMemo(() => (history ? { ...familySeries(rates, history), ...soloSeries(rates, history) } : built), [history, rates, built]);
 
   if (view.blocks.length === 0) {
     return (
@@ -76,13 +77,12 @@ export default function FrontPage({
   const [lead, ...rest] = view.blocks;
   const secondary = rest.slice(0, 3);
   const briefs = rest.slice(3);
-  // Families of one coin have no loop: their deposits take the places left in the row.
+  // Families of one coin have no loop: their deposits, with their own history, take the places left in the row.
   const solos = view.solos.slice(0, 3 - secondary.length);
 
-  /** The history of a family's best loop: the one behind its figure now, or nothing yet. */
-  const pointsOf = (block: GroupBlock) => {
-    const found = series[block.id];
-    const loopId = leads.get(block.id)?.loopId;
+  /** The history of a family's best loop or deposit: the one behind its figure now, or nothing yet. */
+  const pointsOf = (familyId: string, loopId: string | undefined) => {
+    const found = series[familyId];
     if (found && found.loopId === loopId) return found.points;
     return history === null ? null : undefined;
   };
@@ -94,10 +94,10 @@ export default function FrontPage({
       {secondary.length + solos.length > 0 && (
         <div className="front__seconds" ref={seconds}>
           {secondary.map((block, i) => (
-            <Story key={block.id} block={block} row={leads.get(block.id)?.row ?? null} points={pointsOf(block)} order={i} rates={initial} />
+            <Story key={block.id} block={block} row={leads.get(block.id)?.row ?? null} points={pointsOf(block.id, leads.get(block.id)?.loopId)} order={i} rates={initial} />
           ))}
           {solos.map((solo, i) => (
-            <SoloStory key={solo.id} solo={solo} order={secondary.length + i} />
+            <SoloStory key={solo.id} solo={solo} points={pointsOf(solo.id, depositId(solo.protocol, solo.symbol))} order={secondary.length + i} />
           ))}
         </div>
       )}
@@ -344,10 +344,10 @@ function Story({ block, row, points, order, rates }: { block: GroupBlock; row: L
   );
 }
 
-/** A family of one coin: what its plain deposit pays, and why there is no loop of it. */
-function SoloStory({ solo, order }: { solo: SoloBlock; order: number }) {
+/** A family of one coin: what its plain deposit pays and paid, and why there is no loop of it. */
+function SoloStory({ solo, points, order }: { solo: SoloBlock; points: Array<[number, number]> | null | undefined; order: number }) {
   return (
-    <article className="story story--solo" aria-labelledby={`story-${solo.id}`}>
+    <article className="story" aria-labelledby={`story-${solo.id}`}>
       <Kicker>{SOLO_WORDS.kicker}</Kicker>
       <Headline level={2} size="story" caps id={`story-${solo.id}`}>
         <a href={solo.href}>{solo.title}</a>
@@ -359,6 +359,13 @@ function SoloStory({ solo, order }: { solo: SoloBlock; order: number }) {
         </span>
       </p>
       <Deck size="s">{typeset(solo.reason)}</Deck>
+      <Sparkline points={points} days={90} title={`${solo.symbol} ${SOLO_WORDS.on} ${solo.appName}`} emptyText={SOLO_WORDS.noHistory} />
+      <span className="logos">
+        <LogoRow stack label={solo.symbol} caption={coinNames([solo.symbol])}>
+          <CoinIcon symbol={solo.symbol} size="m" href={solo.href} />
+        </LogoRow>
+        <AppLogos apps={solo.apps} max={5} />
+      </span>
       <JumpLink href={solo.href}>{`${solo.symbol} ${SOLO_WORDS.rates}`}</JumpLink>
     </article>
   );

@@ -38,6 +38,9 @@ export const HERO: HeroCopy = {
   lead: 'Every loop across Sui lending apps, worked out from fresh blockchain data. Pick what you hold to compare what each one pays and how close it sits to liquidation.',
 };
 
+/** Why a family of one coin has a plain deposit on the home page: `soloReason`, short enough for one line of a story in three columns. */
+export const SOLO_LINE = 'No coin of its price to loop with.';
+
 /** One step of "How a loop works". */
 export interface LoopStep {
   /** The step's number, from 1. */
