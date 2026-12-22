@@ -1,0 +1,34 @@
+{
+  "coins": {
+    "BUCK": "coin-buck.png",
+    "DEEP": "coin-deep.png",
+    "ETH": "coin-eth.png",
+    "LBTC": "coin-lbtc.png",
+    "NAVX": "coin-navx.png",
+    "SOL": "coin-sol.png",
+    "SUI": "coin-sui.png",
+    "USDC": "coin-usdc.png",
+    "USDSUI": "coin-usdsui.png",
+    "USDT": "coin-usdt.png",
+    "USDY": "coin-usdy.png",
+    "WAL": "coin-wal.png",
+    "WBTC": "coin-wbtc.png",
+    "hBTC": "coin-hbtc.png",
+    "haSUI": "coin-hasui.png",
+    "sSUI": "coin-ssui.png",
+    "vSUI": "coin-vsui.png",
+    "wBTC": "coin-wbtc-b.png",
+    "xBTC": "coin-xbtc.png"
+  },
+  "apps": {
+    "bucket": "app-bucket.png",
+    "current": "app-current.png",
+    "deepbook-margin": "app-deepbook-margin.png",
+    "ember": "app-ember.png",
+    "fluid": "app-fluid.png",
+    "haedal": "app-haedal.png",
+    "navi": "app-navi.png",
+    "scallop": "app-scallop.png",
+    "suilend": "app-suilend.png"
+  }
+}

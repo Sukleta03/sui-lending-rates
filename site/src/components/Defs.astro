@@ -1,0 +1,98 @@
+---
+/**
+ * Defs: the shared SVG definitions of every page, once per page.
+ * - Halftone screens: dots on a 45° grid in each ink. Reference them as fill="url(#press-ht-blue)".
+ *   `-light` is a 15 % screen, the plain name about 30 %, `-dense` about 50 %.
+ * - Engraving hatches: thin parallel lines at 45° in ink (#press-hatch-ink),
+ *   the shading of drawn illustrations (the explainer's bank, the coins' edges).
+ * - The duotone that prints every logo in the two inks: dark to --ink, middle to --blue, light to
+ *   --paper (the table values are those three colours as 0–1 channels).
+ * - The wordmark (#press-wordmark): placed by Wordmark.astro with <use>; its inks, its hinge
+ *   colour and its hinge thickness (--wordmark-hinge-h, in the mark's own units, 16 by default) come
+ *   from inherited custom properties; the cut fills in with a short transition (none for reduced motion).
+ */
+import { WORDMARK } from '../lib/wordmark.ts';
+
+// The cut is centred on the capitals' middle whatever its thickness (a unitless number of the mark's units).
+const cut = 'var(--wordmark-hinge-h, ' + WORDMARK.hingeH + ')';
+const ease = 'var(--dur-1) var(--ease-ink)';
+const hingeStyle = [
+  'fill: var(--wordmark-hinge, var(--paper))',
+  `height: calc(${cut} * 1px)`,
+  `y: calc((${WORDMARK.hingeY} - ${cut} / 2) * 1px)`,
+  `transition: var(--wordmark-hinge-transition, fill ${ease}, height ${ease}, y ${ease})`,
+].join('; ');
+---
+
+<svg class="press-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <g id="press-wordmark">
+      <path d={WORDMARK.sui} style="fill: var(--wordmark-sui, var(--blue))"></path>
+      <path d={WORDMARK.rest} style="fill: var(--wordmark-ink, var(--ink))"></path>
+      <rect
+        x="-24"
+        y={WORDMARK.hingeY - WORDMARK.hingeH / 2}
+        width={WORDMARK.width + 48}
+        height={WORDMARK.hingeH}
+        style={hingeStyle}></rect>
+    </g>
+    <pattern id="press-ht-blue-light" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="2.5" cy="2.5" r="1.1" style="fill: var(--blue)"></circle>
+    </pattern>
+    <pattern id="press-ht-blue" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="2.5" cy="2.5" r="1.55" style="fill: var(--blue)"></circle>
+    </pattern>
+    <pattern id="press-ht-blue-dense" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="2.5" cy="2.5" r="2" style="fill: var(--blue)"></circle>
+    </pattern>
+    <pattern id="press-ht-sui" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="2.5" cy="2.5" r="1.55" style="fill: var(--sui)"></circle>
+    </pattern>
+    <pattern id="press-ht-ink-light" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="2" cy="2" r="0.8" style="fill: var(--ink)"></circle>
+    </pattern>
+    <pattern id="press-ht-ink" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="2" cy="2" r="1.15" style="fill: var(--ink)"></circle>
+    </pattern>
+    <pattern id="press-ht-red" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="2.25" cy="2.25" r="1.3" style="fill: var(--red)"></circle>
+    </pattern>
+    <pattern id="press-ht-red-light" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="2.25" cy="2.25" r="0.85" style="fill: var(--red)"></circle>
+    </pattern>
+    <!-- Engraving: parallel lines at 45°, the shading of the paper's illustrations (Explainer). -->
+    <pattern id="press-hatch-ink" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0.5" y1="0" x2="0.5" y2="3" style="stroke: var(--ink); stroke-width: 0.7"></line>
+    </pattern>
+    <filter id="press-duotone" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1">
+      <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"></feColorMatrix>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.039 0.078 0.933"></feFuncR>
+        <feFuncG type="table" tableValues="0.082 0.388 0.949"></feFuncG>
+        <feFuncB type="table" tableValues="0.141 0.859 0.961"></feFuncB>
+      </feComponentTransfer>
+    </filter>
+    <!--
+      The night edition's duotone (tokens.css, --logo-filter): the tones kept, in the night inks: light to its ink,
+      middle to its blue, dark to a navy lifted off the night paper (#22385a), so a dark coin (SOL, WAL, vSUI) still
+      shows its disc instead of sinking into the page.
+    -->
+    <filter id="press-duotone-night" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1">
+      <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"></feColorMatrix>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.133 0.353 0.890"></feFuncR>
+        <feFuncG type="table" tableValues="0.220 0.635 0.914"></feFuncG>
+        <feFuncB type="table" tableValues="0.353 1 0.937"></feFuncB>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
+
+<style>
+  .press-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+</style>

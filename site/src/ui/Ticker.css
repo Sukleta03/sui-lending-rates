@@ -1,0 +1,184 @@
+/* Ticker: an ink band under the nameplate, paper type, the APRs in the lighter spot. */
+.ticker {
+  --flap-card: var(--reverse);
+  position: relative;
+  height: var(--ticker-h);
+  overflow: hidden;
+  background: var(--reverse);
+  color: var(--on-reverse);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  line-height: 1;
+}
+
+.ticker__tape {
+  height: 100%;
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+
+.ticker__track.is-rolling {
+  animation-name: ticker-roll;
+  animation-timing-function: var(--ease-linear);
+  animation-iteration-count: infinite;
+}
+
+@keyframes ticker-roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker__tape:hover .ticker__track,
+.ticker__tape.is-paused .ticker__track,
+.ticker:has(.ticker__list:focus-within) .ticker__track {
+  animation-play-state: paused;
+}
+
+.ticker__copy,
+.ticker__run {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+.ticker__label {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--space-3);
+  background: var(--blue);
+  color: var(--paper);
+  font-family: var(--font-head);
+  font-size: var(--step-3);
+  font-weight: var(--wght-head);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ticker__label:hover {
+  color: var(--paper);
+  background: var(--blue-deep);
+}
+
+.ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-4);
+  border-right: var(--rule-hair) solid var(--reverse-hair);
+  color: var(--on-reverse);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-1) var(--ease-ink);
+}
+
+.ticker__item:hover {
+  color: var(--on-reverse);
+  background: var(--reverse-wash);
+}
+
+.ticker__item:hover .ticker__pair {
+  text-decoration: underline;
+  text-decoration-color: var(--sui);
+  text-underline-offset: 0.25em;
+}
+
+.ticker__pair {
+  font-weight: var(--wght-data);
+}
+
+.ticker__apr {
+  color: var(--sui);
+  font-weight: var(--wght-data-strong);
+}
+
+.ticker__lev {
+  color: var(--on-reverse-2);
+}
+
+.ticker__tone {
+  color: var(--on-reverse-2);
+}
+
+/* The static list: the lines as printed in the HTML, for screen readers; shown in place of the tape
+   when focus enters it, and as the band itself while the ticker is still (no tape built yet, or
+   reduced motion). It is set like a run of the tape, so the switch to the tape does not show. */
+.ticker__list {
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-overlay);
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--reverse);
+  clip-path: inset(50%);
+  scrollbar-width: none;
+}
+
+.ticker__list:focus-within,
+.ticker--still .ticker__list {
+  clip-path: none;
+}
+
+.ticker__list ul {
+  display: flex;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticker__list li {
+  display: flex;
+  flex: none;
+}
+
+.ticker__family {
+  height: 100%;
+}
+
+.ticker__list a:focus-visible {
+  outline-color: var(--sui);
+  outline-offset: -4px;
+}
+
+/* The hold button: a square at the band's right end, pause bars or a play wedge in paper ink. */
+.ticker__hold {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--ticker-h);
+  padding: 0;
+  border: 0;
+  border-left: var(--rule-hair) solid var(--reverse-hair);
+  background-color: var(--reverse);
+  color: var(--on-reverse-2);
+  cursor: pointer;
+}
+
+.ticker__hold svg {
+  width: var(--space-4);
+  height: var(--space-4);
+  fill: currentColor;
+}
+
+.ticker__hold:hover,
+.ticker__hold[aria-pressed='true'] {
+  color: var(--on-reverse);
+}
+
+.ticker__hold:hover {
+  background-image: linear-gradient(var(--reverse-wash), var(--reverse-wash));
+}
+
+.ticker__hold:focus-visible {
+  outline-color: var(--sui);
+  outline-offset: -4px;
+}

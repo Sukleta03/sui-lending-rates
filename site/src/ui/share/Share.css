@@ -1,0 +1,442 @@
+/*
+ * "Share": the button (ruled in ink, beside the position's figures) and its dialog, ruled like the
+ * problem report's: the picture on the left, the words and the ways to send them on the right. On a
+ * phone: a sheet rising from the bottom edge, the picture the width of the screen, then the switch,
+ * the words folded to one line and the marks in one row.
+ */
+
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--target);
+  padding: var(--space-2) var(--space-4);
+  border: var(--rule-heavy) solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-1) var(--ease-ink),
+    color var(--dur-1) var(--ease-ink);
+}
+
+.share-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.share-button:active {
+  background: var(--blue-deep);
+  border-color: var(--blue-deep);
+  color: var(--paper);
+}
+
+.share-button__arrow {
+  transition: transform var(--dur-2) var(--ease-press);
+}
+
+.share-button:hover .share-button__arrow {
+  transform: translate(var(--space-1), calc(var(--space-1) * -1));
+}
+
+/* ------------------------------------------------------------------ the dialog */
+html.share-open {
+  overflow: hidden;
+}
+
+.share {
+  width: min(58rem, calc(100vw - var(--space-5)));
+  max-width: none;
+  max-height: calc(100dvh - var(--space-5));
+  margin: auto;
+  padding: 0;
+  border: var(--rule-heavy) solid var(--ink);
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: calc(var(--space-1) * 1.5) calc(var(--space-1) * 1.5) 0
+    var(--blue);
+  font-family: var(--font-text);
+  font-size: var(--step-3);
+  line-height: var(--lh-text);
+  overflow: hidden;
+}
+
+.share[open] {
+  display: flex;
+  flex-direction: column;
+  animation: share-in var(--dur-2) var(--ease-land) both;
+}
+
+.share::backdrop {
+  background: rgb(10 21 36 / 0.55);
+}
+
+@keyframes share-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-3));
+  }
+}
+
+.share__sheet {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.share__head {
+  position: relative;
+  flex: none;
+  padding: var(--space-4) calc(var(--target) + var(--space-3)) var(--space-3)
+    var(--space-5);
+  border-bottom: var(--rule) solid var(--ink);
+}
+
+.share__title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  text-transform: uppercase;
+}
+
+.share__deck {
+  margin: var(--space-1) 0 0;
+  font-style: italic;
+  line-height: var(--lh-deck);
+  color: var(--ink-2);
+}
+
+.share__close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: var(--target);
+  height: var(--target);
+  border: 0;
+  background: none;
+  font-family: var(--font-data);
+  font-size: var(--step-4);
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.share__close:hover {
+  color: var(--blue);
+}
+
+.share__body {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  gap: var(--space-5);
+  min-height: 0;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Until the picture is drawn: the card's own paper and ink (lib/share-card.ts), in both themes. */
+.share__picture {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  border: var(--rule) solid var(--ink);
+  background: #eef2f5;
+}
+
+.share__picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.share__drawing {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  color: #44546a;
+}
+
+.share__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.share__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  font-weight: var(--wght-data-strong);
+  cursor: pointer;
+}
+
+.share__toggle input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--blue);
+}
+
+.share__hint,
+.share__fine,
+.share__link {
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  color: var(--ink-2);
+}
+
+.share__hint {
+  margin-top: calc(var(--space-3) * -1);
+}
+
+.share__link {
+  overflow-wrap: anywhere;
+  color: var(--blue);
+}
+
+.share__label {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.share__text {
+  width: 100%;
+  min-height: 6rem;
+  margin-top: calc(var(--space-2) * -1);
+  padding: var(--space-2) var(--space-3);
+  border: var(--rule) solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.share__text:focus-visible {
+  outline: var(--rule-heavy) solid var(--blue);
+  outline-offset: 0;
+}
+
+/* The ways to share: a row of marks, each with a small word under it. */
+.share__acts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.25rem, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share__act {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: calc(var(--target) * 1.6);
+  padding: var(--space-2) var(--space-1);
+  border: var(--rule) solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-label);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--dur-1) var(--ease-ink);
+}
+
+.share__act:hover {
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+
+.share__glyph {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+}
+
+.share__words {
+  display: none;
+}
+
+.share__status {
+  min-height: 1.5em;
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  color: var(--blue);
+}
+
+/* A phone: a sheet from the bottom edge, the picture first and as wide as the screen allows. */
+@media (max-width: 639px) {
+  .share {
+    width: 100%;
+    max-height: calc(100dvh - var(--space-5));
+    margin: auto 0 0;
+    border-width: var(--rule-heavy) 0 0;
+    box-shadow: none;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .share__head {
+    padding: var(--space-3) calc(var(--target) + var(--space-2)) var(--space-2)
+      var(--space-4);
+  }
+
+  .share__close {
+    top: 0;
+  }
+
+  .share__title {
+    font-size: var(--step-4);
+  }
+
+  .share__deck,
+  .share__label,
+  .share__link {
+    display: none;
+  }
+
+  .share__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4) var(--space-3);
+  }
+
+  .share__side {
+    display: contents;
+  }
+
+  /* As wide as the sheet, narrower on a short screen so the marks stay in view. */
+  .share__picture {
+    flex: none;
+    align-self: center;
+    width: min(100%, calc((100dvh - 21rem) * 0.8));
+  }
+
+  .share__toggle {
+    min-height: calc(var(--target) * 0.9);
+  }
+
+  .share__hint {
+    margin-top: calc(var(--space-2) * -1);
+  }
+
+  /* The words folded to one line; "Edit" opens the field. */
+  .share__words {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    min-height: var(--target);
+    padding: var(--space-2) var(--space-3);
+    border: var(--rule) solid var(--ink-3);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .share__words-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .share__words-edit {
+    flex: none;
+    font-weight: var(--wght-data-strong);
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  .share__text {
+    display: none;
+    margin-top: 0;
+  }
+
+  .share__body--editing .share__words {
+    display: none;
+  }
+
+  .share__body--editing .share__text {
+    display: block;
+  }
+
+  /* The marks in one row, as many as there are. */
+  .share__acts {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+
+  .share__act {
+    min-height: calc(var(--target) * 1.3);
+    padding: var(--space-2) 0;
+    font-size: 0.625rem;
+    letter-spacing: 0;
+  }
+
+  .share__glyph {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .share__status {
+    min-height: 1.25em;
+    font-size: var(--step-1);
+  }
+
+  @keyframes share-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-6));
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share[open] {
+    animation: none;
+  }
+
+  .share-button,
+  .share-button__arrow,
+  .share__act {
+    transition: none;
+  }
+}

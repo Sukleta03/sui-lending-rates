@@ -1,0 +1,663 @@
+/* The funds page: the head's fact box, the map, and the classified entries by coin. */
+
+/* ---------- the head's fact box */
+.vtotals {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.vtotals__figure {
+  font-family: var(--font-head);
+  font-size: var(--step-6);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-numerals);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink);
+}
+
+.vtotals__meta {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  color: var(--ink-2);
+}
+
+.vtotals__bar {
+  margin-top: var(--space-3);
+}
+
+/* ---------- the page body */
+.vaults {
+  display: grid;
+  row-gap: var(--band-gap);
+}
+
+.vaults__empty {
+  font-family: var(--font-text);
+  font-size: var(--step-4);
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+/* The map */
+.vmap {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.vmap__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--gutter);
+  row-gap: var(--space-2);
+  align-items: baseline;
+  padding-top: var(--space-3);
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+
+.vmap__hint {
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+.vmap__key {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  color: var(--ink);
+}
+
+.vmap__key li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.vmap__swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.vmap__swatch--g0 {
+  background: var(--blue);
+  box-shadow: none;
+}
+
+.vmap__swatch--g1 {
+  background: var(--ink);
+}
+
+.vmap__swatch--g2 {
+  background: var(--paper);
+}
+
+.vmap__swatch--g3 {
+  background-color: var(--blue-20);
+  background-image: radial-gradient(circle, var(--blue) 1px, transparent 1.3px);
+  background-size: 3px 3px;
+  box-shadow: inset 0 0 0 1.5px var(--blue);
+}
+
+/* What the map shows, in a sentence under it. */
+.vmap__said {
+  max-width: var(--measure);
+  font-family: var(--font-text);
+  font-size: var(--step-3);
+  line-height: var(--lh-text);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.vmap__note {
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+/* ---------- a coin's vaults: classified entries in columns between column rules. Groups take
+ * three, two or one of the page's three columns by their size, so small groups share a row. */
+.vaults__groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--band-gap);
+}
+
+.vgroup {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.vgroup--3 {
+  grid-column: span 3;
+}
+
+.vgroup--2 {
+  grid-column: span 2;
+}
+
+.vgroup--2 .vgroup__list {
+  columns: 2;
+}
+
+.vgroup--1 .vgroup__list {
+  columns: 1;
+}
+
+.vgroup__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-5);
+  padding-top: var(--space-3);
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+
+.vgroup__meta {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.vgroup__list {
+  columns: 3;
+  column-gap: var(--gutter);
+  column-rule: var(--rule-hair) solid var(--ink-hair);
+}
+
+/* How the figures are measured: said once per coin, under its head. */
+.vgroup__measured {
+  flex: 1 0 100%;
+  margin-top: var(--space-2);
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+/* An entry. Its face (provider, name, figure) is no box of its own except in the lead entry. */
+.ventry__face {
+  display: contents;
+}
+.ventry {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
+  border-bottom: var(--rule-hair) solid var(--ink-hair);
+  break-inside: avoid;
+  --logo-ring: var(--paper);
+  scroll-margin-top: calc(var(--runninghead-h) + var(--space-5));
+}
+
+.ventry:target {
+  background: var(--blue-08);
+  box-shadow: 0 0 0 var(--space-2) var(--blue-08);
+}
+
+.ventry__by {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--blue-deep);
+}
+
+/* The provider: a link to its profile, a full touch target over the line. */
+.ventry__provider {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: inherit;
+  text-decoration: none;
+}
+
+.ventry__provider::before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - var(--target) / 2) calc(var(--space-1) * -1);
+}
+
+.ventry__provider:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: var(--rule);
+  text-underline-offset: 0.3em;
+}
+
+.ventry__name {
+  font-family: var(--font-head);
+  font-size: var(--step-4);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.ventry__yield {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-2);
+  border-block: var(--rule) solid var(--ink);
+}
+
+.ventry__apr {
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  letter-spacing: var(--track-numerals);
+  font-weight: var(--wght-data-strong);
+  line-height: var(--lh-tight);
+  color: var(--ink);
+}
+
+.ventry__apr.is-null {
+  color: var(--ink-3);
+}
+
+.ventry__yield-text {
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+/* The share price day by day, under the figure. */
+.ventry__growth {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-bottom: var(--space-2);
+}
+
+.ventry__since {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.ventry__brief {
+  display: none;
+}
+
+.ventry__warning {
+  padding: var(--space-1) var(--space-3);
+  border-left: var(--rule-heavy) solid var(--red);
+  background-color: var(--red-10);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  color: var(--red-deep);
+}
+
+/* The still-price warning and the terms on the face: only where the facts that carry them are folded away. */
+.ventry__terms,
+.ventry__warning--still {
+  display: none;
+}
+
+.ventry__toggle,
+.ventry__window {
+  display: none;
+}
+
+.ventry__window {
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+.ventry__more {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ventry__facts {
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+}
+
+.ventry__fact {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: var(--space-3);
+  padding-block: var(--space-1);
+  border-bottom: var(--rule-hair) dotted var(--ink-hair);
+}
+
+.ventry__fact dt {
+  color: var(--ink-2);
+}
+
+.ventry__fact dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.ventry__fact dd.is-figure {
+  font-weight: var(--wght-data-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.ventry__note {
+  font-weight: var(--wght-data);
+  color: var(--ink-2);
+}
+
+.ventry__note.is-warning,
+.ventry__fact.is-warning dd {
+  color: var(--red-deep);
+  font-weight: var(--wght-data-strong);
+}
+
+.ventry__link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration-thickness: var(--rule);
+  text-underline-offset: 0.3em;
+}
+
+.ventry__link:hover {
+  color: var(--blue-deep);
+}
+
+/*
+ * The lead entry: a coin's largest vault across the group's columns, its face on the left with
+ * the figure set big, its facts and holdings on the right: the classifieds' display ad.
+ */
+@media (min-width: 640px) {
+  .ventry--lead {
+    column-span: all;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--gutter);
+    align-items: start;
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-6);
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .ventry--lead .ventry__face {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .ventry--lead .ventry__name {
+    font-size: var(--step-5);
+  }
+
+  .ventry--lead .ventry__yield {
+    padding-block: var(--space-3);
+  }
+
+  .ventry--lead .ventry__apr {
+    font-size: var(--step-6);
+    color: var(--blue);
+  }
+
+  .ventry--lead .ventry__yield-text {
+    font-size: var(--step-3);
+  }
+
+  .ventry--lead .ventry__more {
+    position: relative;
+  }
+
+  .ventry--lead .ventry__more::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--gutter) / -2);
+    border-left: var(--rule-hair) solid var(--ink-hair);
+  }
+}
+
+@media (max-width: 1023px) {
+  .vaults__groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vgroup--3,
+  .vgroup--2 {
+    grid-column: span 2;
+  }
+
+  .vgroup--1 {
+    grid-column: span 2;
+  }
+
+  .vgroup--1 .vgroup__list,
+  .vgroup__list {
+    columns: 2;
+  }
+
+  .vmap__top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .vaults__groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vgroup--3,
+  .vgroup--2,
+  .vgroup--1 {
+    grid-column: auto;
+  }
+
+  .vgroup .vgroup__list {
+    columns: 1;
+  }
+
+  /* The compact entry: provider, name and rate on two lines, holdings, the button for the rest. */
+  .ventry {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-3);
+    row-gap: var(--space-1);
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .ventry__by,
+  .ventry__growth,
+  .ventry__warning,
+  .ventry__more {
+    grid-column: 1 / -1;
+  }
+
+  .ventry__growth {
+    padding-top: var(--space-2);
+  }
+
+  .ventry__name {
+    grid-column: 1;
+    font-size: var(--step-3);
+  }
+
+  .ventry__yield {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: start;
+    padding: 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .ventry__apr {
+    font-size: var(--step-4);
+  }
+
+  .ventry__yield-text {
+    display: none;
+  }
+
+  .ventry__brief {
+    display: block;
+    grid-column: 1;
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    color: var(--ink-2);
+  }
+
+  /* With JavaScript the rest folds away behind the button; without it every entry stays open. */
+  html.js .ventry__toggle {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--target);
+    padding: 0;
+    border: 0;
+    border-top: var(--rule-hair) dotted var(--ink-hair);
+    background: none;
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    font-weight: var(--wght-data-strong);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .ventry__sign {
+    position: relative;
+    width: var(--space-3);
+    height: var(--space-3);
+  }
+
+  .ventry__sign::before,
+  .ventry__sign::after {
+    content: '';
+    position: absolute;
+    inset: calc(50% - var(--rule-heavy) / 2) 0 auto;
+    height: var(--rule-heavy);
+    background: currentColor;
+    transition: transform var(--dur-2) var(--ease-press);
+  }
+
+  .ventry__sign::after {
+    transform: rotate(90deg);
+  }
+
+  .ventry.is-open .ventry__sign::after {
+    transform: rotate(0);
+  }
+
+  html.js .ventry:not(.is-open) .ventry__more {
+    display: none;
+  }
+
+  html.js .ventry:not(.is-open) .ventry__warning--still {
+    display: block;
+  }
+
+  html.js .ventry:not(.is-open) .ventry__terms {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: var(--space-1);
+    margin: 0;
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    line-height: var(--lh-data);
+  }
+
+  .ventry__terms dt,
+  .ventry__terms dd {
+    display: inline;
+    margin: 0;
+  }
+
+  .ventry__terms dt {
+    color: var(--ink-2);
+  }
+
+  .ventry__window {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ventry__sign::before,
+  .ventry__sign::after {
+    transition: none;
+  }
+}
+
+/* A coin's heading leads to its deposit rates: underlined in ink on hover. */
+.vgroup__coin {
+  text-underline-offset: 0.12em;
+}
+
+.vgroup__coin:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+/* What the money goes into and what can be lost, read before the figure's fine print. */
+.ventry__about {
+  display: grid;
+  gap: var(--space-1);
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+  color: var(--ink);
+}
+
+.ventry__risk {
+  color: var(--red-deep);
+}
+
+.ventry__unrated {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  color: var(--ink-2);
+}
+
+@media (max-width: 639px) {
+  .ventry__about {
+    grid-column: 1 / -1;
+  }
+}

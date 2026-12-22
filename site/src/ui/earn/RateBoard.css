@@ -1,0 +1,148 @@
+/*
+ * The rate board at the head of /earn (RateBoard.tsx): an engraved bank front with a split-flap
+ * board in its window. Lines in ink on paper, the hatches of the shared defs; the figures as ink
+ * cards with paper numerals, the highest on blue cards. Text sizes follow the drawing's width only
+ * (no floor), so the rows keep inside the window on the narrowest phone.
+ */
+
+.board {
+  position: relative;
+  container-type: inline-size;
+  margin: 0;
+  color: var(--ink);
+}
+
+.board__drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.board__line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+.board__fine {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.55;
+}
+
+.board__paper {
+  fill: var(--paper);
+}
+
+.board__hatch {
+  fill: url('#press-hatch-ink');
+}
+
+/* The frieze's lettering, over the drawn frieze. */
+.board__frieze {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: min(1.9cqi, 12px);
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+/* The board: the window's rows, spread over its height. */
+.board__window {
+  position: absolute;
+  display: grid;
+  padding: 3.2cqi 3.6cqi;
+  font-family: var(--font-data);
+  font-size: min(3.3cqi, 20px);
+  line-height: 1.35;
+}
+
+.board__rows {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+}
+
+.board__coin {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.board__coin:hover,
+.board__coin:focus-visible {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.is-best .board__coin {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.board__dots {
+  flex: 1 1 auto;
+  min-width: 1em;
+  border-bottom: 1.5px dotted var(--ink-3);
+  transform: translateY(-0.3em);
+}
+
+/*
+ * The figures: each character on its own card; the flip's halves keep the card's corners. The
+ * cards' colour is set with two classes, stronger than Flap.css's own `.flap`, so it never depends
+ * on the order of the stylesheets.
+ */
+.board__row .board__rate {
+  --flap-card: var(--ink);
+}
+
+.board__row.is-best .board__rate {
+  --flap-card: var(--blue);
+}
+
+.board__rate {
+  flex: none;
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.board__rate .flap__cell {
+  min-width: 0.9em;
+  margin-left: 0.14em;
+  padding-inline: 0.06em;
+  text-align: center;
+  background: var(--flap-card);
+  border-radius: 2px;
+}
+
+.board__rate .flap__part {
+  border-radius: 2px;
+}
+
+.board__empty {
+  align-self: center;
+  margin: 0;
+  text-align: center;
+  color: var(--ink-2);
+}

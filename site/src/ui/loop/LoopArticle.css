@@ -1,0 +1,1413 @@
+/*
+ * The page of one loop: an article with a working calculator. 12 columns on desktop; one on phones,
+ * the calculator right after the head (it answers what the loop pays, what it costs to open and
+ * how far liquidation is).
+ */
+.article {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--band-gap);
+  padding-block: var(--space-4) var(--space-8);
+}
+
+.article > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.article--waiting {
+  min-height: 80vh;
+}
+
+.article__unavailable {
+  max-width: 34ch;
+  padding-block: var(--space-8);
+  font-family: var(--font-text);
+  font-size: var(--step-5);
+  font-style: italic;
+  line-height: var(--lh-deck);
+  color: var(--ink);
+}
+
+/* Under it, the best loop of each family. */
+.article__instead {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+}
+
+.article__unavailable a {
+  color: var(--blue);
+  text-decoration-thickness: var(--rule);
+  text-underline-offset: 0.18em;
+}
+
+.article__crumbs {
+  margin-bottom: calc(var(--band-gap) * -1 + var(--space-4));
+}
+
+/* The calculator follows the head closely: it is the head's answer. */
+.article__try {
+  margin-top: calc(var(--band-gap) * -1 + var(--space-6));
+}
+
+/* The loop page's shared headline (runtime.ts names its static host for one navigation). */
+[data-shared-host][data-shared-into='loop-title'] .article__title {
+  view-transition-name: loop-title;
+}
+
+/* ------------------------------------------------------------------ the head */
+.article__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--space-4);
+}
+
+/* The words in eight columns; the four figures in a 2 × 2 box in the last four, from the title down. */
+.article__words {
+  grid-column: 1 / span 8;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.article__title {
+  font-family: var(--font-head);
+  font-size: var(--step-7);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-numerals);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.article__title--long {
+  font-size: var(--step-6);
+  line-height: var(--lh-head);
+}
+
+/* The headline's second line: the apps, set small in the text face like a dateline. */
+.article__title-apps {
+  display: block;
+  margin-top: var(--space-2);
+  font-family: var(--font-text);
+  font-size: var(--step-4);
+  font-style: italic;
+  font-weight: var(--wght-text);
+  line-height: var(--lh-deck);
+  letter-spacing: normal;
+  color: var(--ink-2);
+}
+
+.article__title .icon {
+  font-size: 0.6em;
+  vertical-align: 0.12em;
+  color: var(--blue);
+}
+
+.article__deck {
+  max-width: var(--measure-deck);
+  font-family: var(--font-text);
+  font-size: var(--step-4);
+  font-style: italic;
+  line-height: var(--lh-deck);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* The dated answer right under the headline, in roman (the deck under it is italic). */
+.article__asof {
+  max-width: var(--measure);
+  font-family: var(--font-text);
+  font-size: var(--step-3);
+  line-height: var(--lh-text);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* The bonus may end before the loop has paid for its opening: a warning, set as the panel's are. */
+.article__caution {
+  max-width: var(--measure);
+  font-size: var(--step-2);
+  line-height: var(--lh-text);
+  color: var(--red-deep);
+  text-wrap: pretty;
+}
+
+/* The byline: the apps, then the coins, on a hairline. */
+.article__byline {
+  max-width: 44rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-5);
+  row-gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: var(--rule-hair) solid var(--ink-hair);
+  --logo-ring: var(--paper);
+}
+
+.article__apps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-2);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.article__by {
+  font-family: var(--font-text);
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.article__app-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: var(--rule-hair);
+  text-underline-offset: 0.3em;
+}
+
+.article__app-link:hover {
+  color: var(--blue-deep);
+  text-decoration-thickness: var(--rule);
+}
+
+/* The four figures at the highest leverage: a box of quotes, two by two, under a heavy rule. */
+.article__quotes {
+  grid-column: 9 / -1;
+  align-self: start;
+  margin-top: calc(var(--step-1) * var(--lh-data) + var(--space-4));
+}
+
+.article__quotes-title {
+  padding-bottom: var(--space-2);
+  border-bottom: var(--rule-heavy) solid var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-bottom: var(--rule) solid var(--ink);
+}
+
+.quote {
+  --flap-card: var(--paper);
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-3) var(--space-4) var(--space-4);
+}
+
+.quote:nth-child(even)::before {
+  content: '';
+  position: absolute;
+  top: var(--space-3);
+  bottom: var(--space-3);
+  left: 0;
+  border-left: var(--rule-hair) solid var(--ink-hair);
+}
+
+.quote:nth-child(odd) {
+  padding-left: 0;
+}
+
+.quote:nth-child(n + 3) {
+  border-top: var(--rule-hair) solid var(--ink-hair);
+}
+
+.quote dd {
+  margin: 0;
+}
+
+.quote__label {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.quote__figure {
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-numerals);
+  color: var(--ink);
+}
+
+.quote__note {
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+.quote__past {
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  color: var(--ink);
+}
+
+.quote__past.is-below {
+  color: var(--red-deep);
+}
+
+.quote--accent .quote__figure {
+  color: var(--blue);
+}
+
+/*
+ * The answers strip: phones only (on wider screens "Try it" is on the first screen and says the
+ * same). Three ruled lines under a heavy rule, label left, figure right, and a jump to the
+ * calculator.
+ */
+.answers {
+  display: none;
+}
+
+.answers__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--rule-heavy) solid var(--ink);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.answers__list {
+  margin: 0;
+}
+
+/* A long figure (a liquidation line) goes under its label rather than past the page's edge. */
+.answer {
+  --flap-card: var(--paper);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-bottom: var(--rule-hair) solid var(--ink-hair);
+}
+
+.answer__label {
+  flex: none;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.answer__figure {
+  margin: 0 0 0 auto;
+  font-family: var(--font-head);
+  font-size: var(--step-4);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-numerals);
+  text-align: right;
+  color: var(--ink);
+}
+
+.answer--net .answer__figure {
+  font-size: var(--step-5);
+  color: var(--blue);
+}
+
+.answer.is-risk .answer__figure {
+  color: var(--red-deep);
+}
+
+.answers__jump {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  font-family: var(--font-text);
+  font-size: var(--step-3);
+  font-style: italic;
+  color: var(--blue-deep);
+  text-decoration: underline;
+  text-decoration-thickness: var(--rule);
+  text-underline-offset: 0.2em;
+}
+
+.answers__arrow {
+  font-size: var(--step-3);
+}
+
+.try__quotes {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ try it: the clipping */
+.try {
+  --flap-card: var(--sheet);
+  --ruled-ground: var(--sheet);
+  --logo-ring: var(--sheet);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--space-6);
+  padding: var(--space-6);
+  background: var(--sheet);
+  border: var(--rule) dashed var(--ink);
+}
+
+.try__scissors {
+  position: absolute;
+  top: 0;
+  left: var(--space-6);
+  display: inline-flex;
+  padding-inline: var(--space-1);
+  background: var(--paper);
+  font-size: var(--step-4);
+  color: var(--ink);
+  transform: translateY(-50%);
+}
+
+.try__head {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--rule-heavy) solid var(--ink);
+}
+
+.try__kicker {
+  font-family: var(--font-text);
+  font-size: var(--step-4);
+  font-style: italic;
+  color: var(--blue-deep);
+}
+
+.try__title {
+  font-family: var(--font-head);
+  font-size: var(--step-4);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.try__pill {
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  line-height: 1;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--blue);
+}
+
+/* The calculator: the figure, the amount, the slide rule. */
+.try__main {
+  grid-column: 1 / span 7;
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+/* The figure and the amount side by side, on the figure's baseline. */
+.try__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  column-gap: var(--space-6);
+  row-gap: var(--space-4);
+}
+
+.try__net .figure__before {
+  color: var(--ink-2);
+}
+
+.try__net .figure--section {
+  --numerals: calc(var(--step-7) * var(--fit, 1));
+}
+
+.try__net .figure__numerals {
+  margin-block: -0.04em -0.08em;
+}
+
+.try__note {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  color: var(--ink-2);
+}
+
+/*
+ * A warning (the Notice's form): flat risk tint under the words, a heavy red rule at the left and
+ * the red hatch only in a narrow band beside it, never under the text.
+ */
+.try__warning,
+.fact__warning {
+  position: relative;
+  max-width: 52ch;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-6);
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  line-height: var(--lh-text);
+  color: var(--red-deep);
+  background:
+    repeating-linear-gradient(-45deg, var(--red-hair) 0 1px, transparent 1px 4px) left top / var(--space-2) 100% no-repeat,
+    var(--red-10);
+  border-left: var(--rule-heavy) solid var(--red);
+}
+
+/* An amount that does not fit: what does, and the button that fills it in. */
+.try__over {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.try__fill {
+  min-height: var(--target);
+  padding: var(--space-2) var(--space-4);
+  border: var(--rule) solid var(--ink);
+  background: var(--paper);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  font-weight: var(--wght-data-strong);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.try__fill:hover {
+  border-color: var(--blue);
+  color: var(--blue-deep);
+}
+
+.try__warning::before,
+.fact__warning::before {
+  content: '!';
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-2);
+  font-family: var(--font-head);
+  font-size: var(--step-3);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-text);
+  color: var(--red-deep);
+}
+
+.try__amount {
+  flex: 0 1 18rem;
+  display: grid;
+  row-gap: var(--space-1);
+  padding-bottom: var(--space-2);
+}
+
+.try__label {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* The field: a ruled line to write on, the coin before it and its symbol after. */
+.try__field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  border-bottom: var(--rule-heavy) solid var(--ink);
+  transition: border-color var(--dur-1) var(--ease-ink);
+}
+
+.try__field:focus-within {
+  border-bottom-color: var(--blue);
+}
+
+/* The site's focus ring, drawn round the whole field (coin, figure, symbol) instead of the input. */
+.try__field:has(.try__input:focus-visible) {
+  outline: var(--focus-ring) solid var(--blue);
+  outline-offset: var(--focus-gap);
+  border-radius: var(--radius);
+}
+
+.try__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-head);
+  font-size: var(--step-4);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-numerals);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink);
+}
+
+.try__input:focus-visible {
+  outline: none;
+}
+
+.try__symbol {
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  font-weight: var(--wght-data-strong);
+  color: var(--ink-2);
+}
+
+.try__usd {
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* The figures beside it: a ledger of facts on hairlines. */
+.try__facts {
+  position: relative;
+  grid-column: 8 / -1;
+  display: grid;
+  align-content: start;
+  margin: 0;
+}
+
+.try__facts::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--gutter) / -2);
+  border-left: var(--rule-hair) solid var(--ink-hair);
+}
+
+/* A fact is a ledger line: its label on the left, its figure on the right, the notes under it. */
+.fact {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: var(--rule-hair) solid var(--ink-hair);
+}
+
+.fact:first-child {
+  padding-top: 0;
+}
+
+.fact .fact__value {
+  justify-items: end;
+  text-align: right;
+}
+
+.fact__warning {
+  justify-self: stretch;
+  text-align: left;
+}
+
+.fact__label {
+  min-width: 14ch;
+  white-space: nowrap;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.fact__value {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.fact__figure {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  column-gap: var(--space-3);
+  font-family: var(--font-head);
+  font-size: var(--step-4);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-numerals);
+  color: var(--ink);
+  /* A huge amount's yearly figure breaks inside a narrow column rather than widening the page. */
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.fact__figure.is-risk,
+.fact__health.is-tight {
+  color: var(--red-deep);
+}
+
+.fact__health .health-mark {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.fact__line {
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  font-weight: var(--wght-data-strong);
+  color: var(--ink);
+}
+
+.fact__line.is-risk {
+  color: var(--red-deep);
+}
+
+.fact__note {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+.fact__note--close {
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-style: italic;
+}
+
+/*
+ * A liquidation line beside its label while both fit the column; when they do not (the column is
+ * narrowest from 1024 to about 1180 px), the line goes under the label, still flush right.
+ */
+.fact--small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  row-gap: var(--space-1);
+  padding-block: var(--space-2);
+}
+
+.fact--small .fact__value {
+  flex: 1 0 auto;
+  max-width: 100%;
+}
+
+/* Where the money sits, and the buttons. */
+.try__spread {
+  grid-column: 1 / span 7;
+}
+
+.try__subhead {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.spread {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spread__app {
+  padding-top: var(--space-2);
+  border-top: var(--rule) solid var(--ink);
+}
+
+.spread__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  font-family: var(--font-head);
+  font-size: var(--step-3);
+  font-weight: var(--wght-head);
+  line-height: var(--lh-head);
+}
+
+.spread__lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spread__line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-1);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+}
+
+.spread__label {
+  color: var(--ink-2);
+}
+
+.spread__amount {
+  font-weight: var(--wght-data-strong);
+  color: var(--ink);
+}
+
+.try__open {
+  position: relative;
+  grid-column: 8 / -1;
+  display: grid;
+  align-content: end;
+  gap: var(--space-3);
+}
+
+.try__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.try__fine {
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------------ the sections after it */
+.article .section-head {
+  padding-top: var(--space-3);
+  border-top: var(--rule-heavy) solid var(--ink);
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.article__section {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.section-top {
+  position: relative;
+  display: grid;
+}
+
+.section-top .section-hint {
+  position: absolute;
+  right: 0;
+  top: calc(var(--space-3) + var(--space-2));
+}
+
+/* No room beside the heading: the hint goes under it. */
+@media (max-width: 1023px) {
+  .section-top .section-hint {
+    position: static;
+    margin-top: var(--space-1);
+  }
+}
+
+.section-hint {
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  color: var(--ink-2);
+}
+
+/* History: the averages as quotes in a column, the chart beside them. */
+.history {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--space-4);
+}
+
+.history__quotes {
+  grid-column: 1 / span 3;
+  grid-row: 1;
+  display: grid;
+  align-content: start;
+  --flap-card: var(--paper);
+}
+
+.history__chart {
+  grid-column: 4 / -1;
+  grid-row: 1;
+}
+
+.history__average,
+.history__last {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  min-height: var(--target);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  border-bottom: var(--rule-hair) solid var(--ink-hair);
+}
+
+.history__average {
+  position: relative;
+  color: var(--ink);
+  transition: background-color var(--dur-1) var(--ease-ink);
+}
+
+.history__average:hover {
+  --flap-card: var(--blue-08);
+  background: var(--blue-08);
+}
+
+.history__average[aria-pressed='true'] {
+  --flap-card: var(--reverse);
+  background: var(--reverse);
+  color: var(--on-reverse);
+}
+
+.history__average[aria-pressed='true'] .history__label {
+  color: var(--on-reverse);
+}
+
+/* The pressed average's key: the chart's dashed rule. */
+.history__average[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  width: var(--space-5);
+  border-top: var(--rule-heavy) dashed var(--on-reverse-blue);
+}
+
+.history__label {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.history__figure {
+  font-family: var(--font-head);
+  font-size: var(--step-4);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+}
+
+.history__last {
+  border-bottom: 0;
+  border-top: var(--rule) solid var(--ink);
+  margin-top: var(--space-2);
+}
+
+.history__last .history__figure {
+  color: var(--blue);
+}
+
+/* What the averages leave out (a bonus paid off the chain), under them: a footnote's voice. */
+.history__caveat {
+  grid-column: 1 / -1;
+  padding: var(--space-2) var(--space-3) 0;
+  font-family: var(--font-text);
+  font-size: var(--step-1);
+  font-style: italic;
+  line-height: var(--lh-text);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* Loading, failed, empty: the chart's box with the sentence in it, so nothing moves on arrival. */
+.history--loading,
+.history--failed,
+.history--empty {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-height: 384px; /* the chart (360) and its axis: nothing moves when it arrives */
+  border-bottom: var(--rule) solid var(--ink);
+  background: repeating-linear-gradient(0deg, transparent 0 55px, var(--ink-hair) 55px 56px);
+}
+
+.history__message {
+  justify-self: center;
+  max-width: 36ch;
+  padding: var(--space-2) var(--space-4);
+  background: var(--paper);
+  font-family: var(--font-text);
+  font-size: var(--step-3);
+  font-style: italic;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.history--failed .history__message {
+  color: var(--red-deep);
+}
+
+.history--loading .history__message::after {
+  content: '';
+  display: block;
+  height: var(--rule);
+  margin-top: var(--space-2);
+  background: var(--ink);
+  transform-origin: left center;
+  animation: history-wait 1.4s var(--ease-ink) infinite alternate;
+}
+
+@keyframes history-wait {
+  from {
+    transform: scaleX(0.15);
+  }
+}
+
+/* Result, rewards, notes: the result and the bonus side by side, the notes under them. */
+.article__back {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--band-gap);
+}
+
+.article__parts {
+  grid-column: 1 / span 6;
+}
+
+.article__notes {
+  grid-column: 7 / -1;
+}
+
+.article__back.has-rewards .article__rewards {
+  grid-column: 7 / -1;
+}
+
+.article__back.has-rewards .article__notes {
+  grid-column: 1 / -1;
+}
+
+.article__explainer {
+  max-width: var(--measure);
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: var(--lh-text);
+  color: var(--ink-2);
+}
+
+.rewards__program {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-2);
+}
+
+.rewards__what {
+  font-family: var(--font-head);
+  font-size: var(--step-3);
+  font-weight: var(--wght-head);
+  line-height: var(--lh-head);
+  color: var(--ink);
+}
+
+.rewards__detail {
+  grid-column: 2;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  color: var(--ink-2);
+}
+
+.rewards__figure {
+  font-weight: var(--wght-data-strong);
+  color: var(--ink);
+}
+
+.rewards__counted {
+  display: grid;
+  justify-items: end;
+}
+
+.rewards__cut {
+  font-size: var(--step-1);
+  color: var(--blue-deep);
+}
+
+.rewards__ends {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--ink);
+  white-space: normal;
+  text-wrap: balance;
+}
+
+/* Notes: numbered footnotes, set in columns when they have the width. */
+.notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article__back.has-rewards .notes {
+  columns: 2;
+  column-gap: var(--gutter);
+  column-rule: var(--rule-hair) solid var(--ink-hair);
+}
+
+.notes__item {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  column-gap: var(--space-2);
+  padding-block: var(--space-2);
+  break-inside: avoid;
+}
+
+.notes__number {
+  font-family: var(--font-head);
+  font-size: var(--step-4);
+  font-weight: var(--wght-head-heavy);
+  line-height: 1;
+  color: var(--blue);
+}
+
+.notes__text {
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  line-height: var(--lh-text);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------------ tablet */
+@media (max-width: 1023px) {
+  .article__words,
+  .article__quotes {
+    grid-column: 1 / -1;
+  }
+
+  .article__quotes {
+    margin-top: var(--space-2);
+  }
+
+  .quotes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .quote:nth-child(n + 3) {
+    border-top: 0;
+  }
+
+  .quote:nth-child(3) {
+    padding-left: var(--space-4);
+  }
+
+  .quote:nth-child(3)::before {
+    content: '';
+    position: absolute;
+    top: var(--space-3);
+    bottom: var(--space-3);
+    left: 0;
+    border-left: var(--rule-hair) solid var(--ink-hair);
+  }
+
+  .try__main,
+  .try__facts,
+  .try__spread,
+  .try__open {
+    grid-column: 1 / -1;
+  }
+
+  .try__facts::before {
+    content: none;
+  }
+
+  .try__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .fact:first-child,
+  .fact:nth-child(2) {
+    padding-top: var(--space-3);
+  }
+
+  /* A liquidation line does not fit beside its label in half the card: it goes under it. */
+  .fact--small .fact__label {
+    flex-basis: 100%;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .history__quotes {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+
+  .history__chart {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .history__last {
+    margin-top: 0;
+    border-top: 0;
+    border-bottom: var(--rule-hair) solid var(--ink-hair);
+    box-shadow: inset var(--rule) 0 0 var(--ink);
+  }
+
+  .article__parts,
+  .article__notes,
+  .article__back.has-rewards .article__rewards {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ------------------------------------------------------------------ phone */
+@media (max-width: 639px) {
+  .article {
+    padding-top: var(--space-2);
+  }
+
+  .article__title {
+    font-size: var(--step-6);
+  }
+
+  .article__title--long {
+    font-size: var(--step-5);
+  }
+
+  .article__title-apps {
+    font-size: var(--step-3);
+  }
+
+  .article__deck {
+    font-size: var(--step-3);
+  }
+
+  /*
+   * The first screen answers: the three answers stand right under the headline, above the dated lede;
+   * the loop in a sentence and the byline follow. In the text the answers come just after the dated
+   * lede (which must open <main>), so `order` only lifts them one place, and keyboard focus (the jump
+   * to "Try it") still comes before the byline's links, as the eye meets them.
+   * The words' box dissolves into the head's grid so the answers can sit between its items; the grid's
+   * row gap is the words' gap. The figures at the highest leverage move under the slide rule.
+   */
+  .article__words {
+    display: contents;
+  }
+
+  .article__words > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .article__kicker {
+    order: 1;
+  }
+
+  .article__title {
+    order: 2;
+  }
+
+  .answers {
+    order: 3;
+  }
+
+  .article__asof,
+  .article__caution {
+    order: 4;
+  }
+
+  .article__deck {
+    order: 5;
+  }
+
+  .article__byline {
+    order: 6;
+  }
+
+  .article__quotes {
+    display: none;
+  }
+
+  .answers {
+    grid-column: 1 / -1;
+    display: grid;
+    min-width: 0;
+    justify-items: stretch;
+    margin-top: var(--space-1);
+  }
+
+  .answers__jump {
+    justify-self: start;
+  }
+
+  .try__quotes {
+    display: grid;
+  }
+
+  .try__quotes .try__subhead {
+    margin-bottom: 0;
+    padding-bottom: var(--space-2);
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .try .quote {
+    --flap-card: var(--sheet);
+  }
+
+  .quotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quote:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .quote:nth-child(odd)::before {
+    content: none;
+  }
+
+  .quote:nth-child(n + 3) {
+    border-top: var(--rule-hair) solid var(--ink-hair);
+  }
+
+  .quote__figure {
+    font-size: var(--step-4);
+  }
+
+  .try__head {
+    column-gap: var(--space-2);
+  }
+
+  .try {
+    padding: var(--space-5) var(--space-4);
+    row-gap: var(--space-5);
+  }
+
+  .try__scissors {
+    left: var(--space-4);
+  }
+
+  .try__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fact__figure,
+  .try__input {
+    font-size: var(--step-4);
+  }
+
+  .history__quotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .article__back.has-rewards .notes {
+    columns: 1;
+  }
+
+  /* A bonus on one mono line under its title: what is counted, the cut, when it ends. */
+  .rewards__counted {
+    display: inline;
+  }
+
+  .rewards__cut::before {
+    content: ' · ';
+    color: var(--ink-2);
+  }
+}
+
+/* Below 600 px the bonus hint goes, and the "Program" heading is left to screen readers. */
+@media (max-width: 599px) {
+  .article__rewards-hint {
+    display: none;
+  }
+
+  .rewards thead th:first-child > * {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .history--loading .history__message::after {
+    animation: none;
+  }
+
+  .history__average,
+  .try__field {
+    transition: none;
+  }
+}
+
+/* The smallest phones: a fact goes under its label. */
+@media (max-width: 374px) {
+  .fact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A phone sets the section figure a step smaller; a long one still scales down from there. */
+@media (max-width: 639px) {
+  .try__net .figure--section {
+    --numerals: calc(var(--step-6) * var(--fit, 1));
+  }
+}

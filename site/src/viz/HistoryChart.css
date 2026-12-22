@@ -1,0 +1,225 @@
+/* HistoryChart: a position's daily APR, printed like a business paper's price chart. */
+.hchart {
+  --hchart-card: var(--paper);
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink-2);
+}
+
+.hchart__plot {
+  position: relative;
+  aspect-ratio: var(--plot-ratio, 1000 / 280);
+  border-bottom: var(--rule) solid var(--ink);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+/*
+ * The plotter's strip of paper, pulled off to the right the first time the chart is seen. It keeps a
+ * transform in both states (scaleX(1) covered, scaleX(0) drawn): a switch to or from `none` would
+ * relayout the page for every chart that draws in.
+ */
+.hchart__plot::after {
+  content: '';
+  position: absolute;
+  inset: 0 calc(var(--space-2) * -1) 0 calc(var(--rule) * -1);
+  background: var(--hchart-card);
+  transform-origin: 100% 50%;
+  transform: scaleX(0);
+  transition: transform var(--dur-4) var(--ease-ink) var(--draw-delay, 0ms);
+  pointer-events: none;
+}
+
+html.draw-ready .hchart__plot:not(.is-drawn)::after {
+  transform: scaleX(1);
+  transition: none;
+}
+
+.hchart__plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hchart__grid {
+  stroke: var(--ink-hair);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.hchart__grid--zero {
+  stroke: var(--ink-3);
+}
+
+.hchart__area--up {
+  fill: url('#press-ht-blue');
+}
+
+.hchart__area--down {
+  fill: url('#press-ht-red');
+}
+
+.hchart__line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--stroke-chart);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.hchart__lone,
+.hchart__end {
+  fill: var(--ink);
+}
+
+.hchart__average {
+  stroke: var(--blue-deep);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.hchart__tick {
+  stroke: var(--ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.hchart__hover line {
+  stroke: var(--blue);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.hchart__hover rect {
+  fill: var(--blue);
+  stroke: var(--hchart-card);
+  stroke-width: 2;
+}
+
+/* The scale's figures: on the right, standing on their rules. */
+.hchart__tick-y {
+  position: absolute;
+  right: 0;
+  transform: translateY(calc(-100% - 2px));
+  padding-left: var(--space-1);
+  background: var(--hchart-card);
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/*
+ * The gutter's tags: the latest day in an ink tag, the picked average in a dashed blue tag (the
+ * dashed rule's key). Centred on their height.
+ */
+.hchart__tag {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  min-width: calc(var(--space-8) - var(--space-2));
+  padding: 0 var(--space-1);
+  line-height: calc(var(--space-4) - 2px);
+  font-weight: var(--wght-data-strong);
+  text-align: right;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hchart__tag--latest {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.hchart__tag--average {
+  color: var(--blue-deep);
+  background: var(--hchart-card);
+  outline: var(--rule) dashed var(--blue-deep);
+  outline-offset: calc(var(--rule) * -1);
+}
+
+/* The highest and lowest days, named in their lanes above and below the data. */
+.hchart__mark {
+  position: absolute;
+  transform: translateX(var(--anchor, -50%));
+  padding: var(--rule) var(--space-1);
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hchart__mark b {
+  font-weight: var(--wght-data-strong);
+  color: var(--ink);
+}
+
+/* The pencil's ring round a day: a small hand-drawn circle centred on the point. */
+.hchart__ring {
+  position: absolute;
+  width: var(--space-6);
+  height: var(--space-5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hchart__ring .annotation {
+  inset: 0;
+}
+
+.hchart__ring--risk .annotation {
+  color: var(--red);
+}
+
+.hchart__leader {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.hchart__callout {
+  position: absolute;
+  z-index: 2;
+  transform: translate(var(--anchor, -50%), -100%);
+  padding: var(--space-1) var(--space-2);
+  background: var(--sheet);
+  border: var(--rule) solid var(--ink);
+  border-top: var(--rule-heavy) solid var(--blue);
+  font-weight: var(--wght-data-strong);
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* The day labels under a ticked base line. */
+.hchart__axis {
+  position: relative;
+  height: calc(var(--step-1) * var(--lh-data) + var(--space-2));
+}
+
+.hchart__tick-x {
+  position: absolute;
+  top: 0;
+  padding-top: var(--space-2);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.hchart__tick-x::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: var(--space-1);
+  border-left: var(--rule) solid var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hchart__plot::after {
+    content: none;
+  }
+}

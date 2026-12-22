@@ -1,0 +1,132 @@
+/*
+ * The not-found page: a misprint. The figures "404" printed twice, the blue plate under the black
+ * one, arriving out of register and sliding into register once (transform only); at rest, and
+ * without scripts or with reduced motion, the plates sit in register, the blue a hair's edge.
+ */
+.notfound {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-6);
+  min-height: min(70vh, calc(var(--space-10) * 5));
+  padding-block: var(--space-7) var(--space-9);
+}
+
+.notfound--wait {
+  position: relative;
+}
+
+.notfound--wait::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: var(--rule-hair) dashed var(--ink-hair);
+}
+
+.notfound__misprint {
+  position: relative;
+  display: grid;
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(var(--step-7), 34vw, calc(var(--step-7) * 3.5));
+  font-weight: var(--wght-head-heavy);
+  line-height: 0.8;
+  letter-spacing: var(--track-label);
+}
+
+.notfound__plate {
+  grid-area: 1 / 1;
+}
+
+/* The blue plate prints off register and slides into it: it ends exactly under the ink, no fringe. */
+.notfound__plate--blue {
+  color: var(--blue);
+}
+
+.notfound__plate--ink {
+  color: var(--ink);
+  mix-blend-mode: var(--plate-blend);
+}
+
+html.js .notfound__plate--blue {
+  animation: notfound-register var(--dur-4) var(--ease-press) var(--dur-2) both;
+}
+
+@keyframes notfound-register {
+  from {
+    transform: translate(0.11em, -0.06em);
+  }
+}
+
+.notfound__words {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+
+.notfound__heading {
+  font-family: var(--font-head);
+  font-size: var(--step-6);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+}
+
+.notfound__text {
+  max-width: var(--measure);
+  font-family: var(--font-text);
+  font-size: var(--step-4);
+  font-style: italic;
+  line-height: var(--lh-deck);
+  color: var(--ink-2);
+}
+
+.notfound__text a {
+  color: var(--ink);
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-underline-offset: 0.18em;
+}
+
+.notfound__text a:hover {
+  color: var(--blue-deep);
+}
+
+@media (min-width: 1024px) {
+  .notfound {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--gutter);
+  }
+
+  .notfound__words {
+    margin-bottom: var(--space-5);
+  }
+}
+
+@media (max-width: 639px) {
+  /* The words and the two ways out come up the screen, within a thumb's reach: less air round the figures. */
+  .notfound {
+    gap: var(--space-5);
+    min-height: 0;
+    padding-block: var(--space-5) var(--space-7);
+  }
+
+  .notfound__heading {
+    font-size: var(--step-5);
+  }
+
+  .notfound__text a {
+    padding-block: var(--space-3);
+    margin-block: calc(var(--space-3) * -1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .notfound__plate--blue {
+    animation: none;
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "sui-lending-rates-site",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sukleta03/sui-lending-rates.git",
+    "directory": "site"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "postbuild": "node scripts/check-agent-view.mjs",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@napi-rs/canvas": "1.2.1",
+    "astro": "^7.4.14",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}

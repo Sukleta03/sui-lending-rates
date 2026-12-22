@@ -1,0 +1,17 @@
+/* A signer setup: one square per key, the ones that must sign filled. */
+.keymark {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--rule-heavy);
+  max-width: calc(6 * (var(--space-3) + var(--rule-heavy)));
+}
+
+.keymark__key {
+  width: var(--space-3);
+  height: var(--space-3);
+  box-shadow: inset 0 0 0 var(--rule) var(--ink);
+}
+
+.keymark__key.is-needed {
+  background: var(--ink);
+}

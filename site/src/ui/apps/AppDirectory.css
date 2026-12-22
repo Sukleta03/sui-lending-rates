@@ -1,0 +1,311 @@
+/* The apps directory: kinds of app, each a run of company-report lines across twelve columns. */
+.appdir {
+  display: grid;
+  row-gap: var(--band-gap);
+}
+
+.appdir__group {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.appdir__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-5);
+  row-gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+
+.appdir__text {
+  font-family: var(--font-text);
+  font-size: var(--step-3);
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.appdir__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* An entry: who it is, with the level and its meaning under it, then the facts and the year. */
+.appentry {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--space-3);
+  align-items: start;
+  padding-block: var(--space-5);
+  border-bottom: var(--rule-hair) solid var(--ink-hair);
+  --logo-ring: var(--paper);
+  transition: background-color var(--dur-1) var(--ease-ink);
+}
+
+.appentry:first-child {
+  border-top: var(--rule) solid var(--ink);
+}
+
+.appentry:hover {
+  background: var(--blue-08);
+}
+
+/* The name with its reading under it in the first four columns; the facts and the year in four each. */
+.appentry__who {
+  grid-column: 1 / span 4;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.appentry__name {
+  min-width: 0;
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  letter-spacing: var(--track-label);
+  overflow-wrap: anywhere;
+}
+
+.appentry__name a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 100%;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.appentry__name a > span {
+  min-width: 0;
+}
+
+/* The whole line is the link to the profile; the name is its accessible text. */
+.appentry__name a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.appentry__name a:focus-visible {
+  outline: none;
+}
+
+.appentry:focus-within {
+  outline: var(--rule-heavy) solid var(--blue);
+  outline-offset: calc(var(--rule-heavy) * -1);
+}
+
+.appentry:hover .appentry__name a {
+  color: var(--blue-deep);
+}
+
+.appentry__level {
+  position: relative;
+  grid-column: 1 / span 4;
+  grid-row: 2;
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+}
+
+.appentry__blocks {
+  --trust-w: var(--space-5);
+  --trust-h: var(--space-4);
+}
+
+.appentry__meaning {
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+.appentry__loses {
+  font-style: italic;
+}
+
+.appentry__losses {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.appentry__losses li {
+  position: relative;
+  padding-left: var(--space-3);
+  color: var(--ink);
+}
+
+.appentry__losses li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: var(--bullet);
+  height: var(--bullet);
+  background: var(--ink-2);
+}
+
+.appentry__facts {
+  grid-column: 5 / span 4;
+  grid-row: 1 / span 2;
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+}
+
+.appentry__fact {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-1);
+  border-bottom: var(--rule-hair) dotted var(--ink-hair);
+}
+
+.appentry__fact dt {
+  color: var(--ink-2);
+}
+
+.appentry__fact dd {
+  margin: 0;
+  text-align: right;
+  color: var(--ink);
+}
+
+.appentry__fact dd.is-figure {
+  font-weight: var(--wght-data-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.appentry__year {
+  grid-column: 9 / span 4;
+  grid-row: 1 / span 2;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.appentry__year-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--space-3);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.appentry__change {
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The head's box */
+.appshares .alloc__key {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+@media (max-width: 1023px) {
+  .appentry__who,
+  .appentry__level {
+    grid-column: 1 / span 6;
+  }
+
+  .appentry__facts {
+    grid-column: 7 / span 6;
+  }
+
+  .appentry__year {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
+
+/*
+ * A phone: the whole entry one link (the stretched name link, 44 px and more tall): the logo and name;
+ * the blocks with their name; what is held and its change over the year; what costs it points. The other
+ * facts and the area are the profile's (it prints them all). The hidden parts stay in the page's text.
+ */
+@media (max-width: 639px) {
+  .appentry {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--space-1);
+    padding-block: var(--space-3);
+  }
+
+  .appentry__who {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .appentry__name {
+    font-size: var(--step-4);
+  }
+
+  .appentry__level {
+    display: contents;
+  }
+
+  .appentry__blocks {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+    --trust-w: var(--space-4);
+    --trust-h: var(--space-3);
+  }
+
+  .appentry__meaning {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  .appentry__facts,
+  .appentry__year {
+    display: contents;
+  }
+
+  .appentry__fact {
+    display: none;
+  }
+
+  .appentry__fact--tvl {
+    display: flex;
+    grid-column: 1;
+    grid-row: 3;
+    justify-content: flex-start;
+    gap: var(--space-2);
+    padding-block: 0;
+    border-bottom: 0;
+  }
+
+  .appentry__year-words,
+  .appentry__year .tspark {
+    display: none;
+  }
+
+  .appentry__year-label {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+    font-weight: var(--wght-data);
+  }
+
+  .appshares .alloc__key {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

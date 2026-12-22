@@ -1,0 +1,11 @@
+/* AmountNote: one red line under an amount field; no space taken while it is empty. */
+.amount-note {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  color: var(--red-deep);
+}
+
+.amount-note:empty {
+  position: absolute;
+}

@@ -1,0 +1,60 @@
+---
+/**
+ * Borrow rates (/borrow): the head with the dated answer and the ways to dollar loans against SUI and bitcoin,
+ * every coin that can be borrowed with what each app charges and takes for it (BorrowTables), and
+ * what to know before a loan. All of it is in the built page; the tables follow the rates.
+ */
+import { buildTimeRates } from '../../core/data/build.ts';
+import { AGAINST_PAGES, BORROW_HERO, BORROW_NOTES, BORROW_PAGE } from '../../core/views/borrow.ts';
+import Paper from '../../layouts/Paper.astro';
+import { providePageRates } from '../../lib/page-rates.ts';
+import { typeset } from '../../lib/typeset.ts';
+import BorrowAsOf from '../../ui/borrow/BorrowAsOf.tsx';
+import BorrowNotes from '../../ui/borrow/BorrowNotes.tsx';
+import BorrowTables from '../../ui/borrow/BorrowTables.tsx';
+import { InkButton } from '../../ui/Links.tsx';
+import { Deck, Headline, Kicker } from '../../ui/Type.tsx';
+
+const rates = buildTimeRates();
+providePageRates(rates);
+---
+
+<Paper title={BORROW_PAGE.title} description={BORROW_PAGE.description} index={BORROW_PAGE.index} section="borrow" rates={rates}>
+  <div class="frame borrow">
+    <header class="borrow__head" data-enter="rise">
+      <Kicker>{BORROW_HERO.eyebrow}</Kicker>
+      <Headline level={1} size="front">{BORROW_HERO.heading}</Headline>
+      <p class="asof"><BorrowAsOf client:load /></p>
+      <Deck size="m">{typeset(BORROW_HERO.lead)}</Deck>
+      <p class="borrow__ways">{AGAINST_PAGES.map((page) => <InkButton href={page.path}>{page.heading}</InkButton>)}</p>
+    </header>
+    <BorrowTables client:idle />
+    <BorrowNotes notes={BORROW_NOTES} />
+  </div>
+</Paper>
+
+<style>
+  .borrow {
+    display: grid;
+    row-gap: var(--band-gap);
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .borrow__head {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .borrow__ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 639px) {
+    .borrow {
+      padding-block: var(--space-4) var(--space-7);
+    }
+  }
+</style>

@@ -1,0 +1,121 @@
+/* ResultLedger: a waterfall that is a ledger. Bars are one full-width plate each, cut by clip-path. */
+.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.ledger__line > * {
+  padding-block: var(--space-2);
+  border-bottom: var(--rule-hair) solid var(--ink-hair);
+  vertical-align: middle;
+}
+
+.ledger__label {
+  width: 11rem;
+  padding-right: var(--space-3);
+  font-weight: inherit;
+  text-align: left;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.ledger__bar {
+  width: auto;
+}
+
+.ledger__figure {
+  width: 7.5rem;
+  padding-left: var(--space-3);
+  text-align: right;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.ledger__track {
+  position: relative;
+  display: block;
+  height: var(--space-4);
+  overflow: hidden;
+}
+
+/*
+ * The bar: a plate the width of the track, cut down to its stretch (clip-path, so the screens and
+ * hatches keep their grain), sliding to its new stretch when the leverage moves.
+ */
+.ledger__ink {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc((1 - var(--to)) * 100%) 0 calc(var(--from) * 100%));
+  background: var(--ink);
+  transition: clip-path var(--dur-3) var(--ease-press);
+}
+
+.ledger__line--bonus .ledger__ink {
+  background-color: var(--blue-20);
+  background-image: radial-gradient(circle, var(--blue) 1.2px, transparent 1.6px);
+  background-size: 5px 5px;
+}
+
+.ledger__line--paid .ledger__ink {
+  background: repeating-linear-gradient(-45deg, var(--ink) 0 1.5px, transparent 1.5px 4px);
+}
+
+.ledger__line--paid .ledger__figure {
+  color: var(--ink-2);
+}
+
+/* The total under a heavy rule: what is kept, in blue from zero. */
+.ledger__line--net > * {
+  padding-top: var(--space-3);
+  border-top: var(--rule-heavy) solid var(--ink);
+  border-bottom: 0;
+}
+
+.ledger__line--net .ledger__label,
+.ledger__line--net .ledger__figure {
+  font-weight: var(--wght-data-strong);
+}
+
+.ledger__line--net .ledger__figure {
+  font-family: var(--font-head);
+  font-size: var(--step-4);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+}
+
+.ledger__line--net .ledger__track {
+  height: var(--space-5);
+}
+
+.ledger__line--net .ledger__ink {
+  background: var(--blue);
+}
+
+.ledger__line--net.is-negative .ledger__figure {
+  color: var(--red-deep);
+}
+
+@media (max-width: 639px) {
+  .ledger {
+    font-size: var(--step-1);
+  }
+
+  .ledger__label {
+    width: 8.5rem;
+    white-space: normal;
+  }
+
+  .ledger__figure {
+    width: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ledger__ink {
+    transition: none;
+  }
+}

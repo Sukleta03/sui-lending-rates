@@ -1,0 +1,23 @@
+---
+/**
+ * /report: how to report a problem. The form (the "Found a bug?" badge) needs scripts; this page is
+ * the way in without them: what to include and a mail draft. It is not in search (noindex, not in
+ * the sitemap) and carries no figures. Words: core/views/report.ts.
+ */
+import { buildTimeRates } from '../core/data/build.ts';
+import { SITE_NAME } from '../core/data/seo.ts';
+import { REPORT_WORDS, reportPageView } from '../core/views/report.ts';
+import Paper from '../layouts/Paper.astro';
+import { providePageRates } from '../lib/page-rates.ts';
+import Prose from '../components/Prose.astro';
+
+const rates = buildTimeRates();
+providePageRates(rates);
+const view = reportPageView();
+---
+
+<Paper title={`${REPORT_WORDS.title} | ${SITE_NAME}`} description={`How to report a wrong figure or a broken page on ${SITE_NAME}.`} index={false} section="none" rates={rates}>
+  <Prose kicker={view.kicker} heading={view.heading} contentsHeading={view.contentsHeading} sections={view.sections}>
+    <p class="deck deck--m doc__lead">{view.summary}</p>
+  </Prose>
+</Paper>

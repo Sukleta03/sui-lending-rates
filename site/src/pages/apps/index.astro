@@ -1,0 +1,178 @@
+---
+/**
+ * Apps: the paper's directory. The section head (the heading, the core's lead) with the key to the
+ * three blocks boxed beside it (each level drawn, its name and plain meaning, the disclaimer) and
+ * each app's share of the money held; then the apps by kind, largest first, as company-report
+ * lines leading to their profiles, and DefiLlama credited for the logos. Rendered at build time;
+ * the islands follow the rates and the profiles, each given only the part of the profiles it reads.
+ */
+import { buildTimeProfiles, buildTimeRates } from '../../core/data/build.ts';
+import { stamp, stampIso } from '../../core/data/format.ts';
+import { BATTERY_DISCLAIMER, BATTERY_LEGEND, RATING_METHOD_LINK } from '../../core/views/apps/battery.ts';
+import { APPS_LIST_COPY, APPS_LIST_META, CREDIT_WORDS, DEFILLAMA_CREDIT } from '../../core/views/apps/copy.ts';
+import { appListProps, appSharesProps } from '../../core/views/apps/list.ts';
+import Paper from '../../layouts/Paper.astro';
+import { providePageRates } from '../../lib/page-rates.ts';
+import { typeset } from '../../lib/typeset.ts';
+import AppDirectory, { AppShares } from '../../ui/apps/AppDirectory.tsx';
+import TrustBlocks from '../../ui/TrustBlocks.tsx';
+import { Deck, Headline, Kicker } from '../../ui/Type.tsx';
+
+const rates = buildTimeRates();
+providePageRates(rates);
+const profiles = buildTimeProfiles();
+
+/** Design words of the page. */
+const WORDS = {
+  kicker: 'Directory',
+  key: 'The three blocks',
+  /** Before the time of the profiles' read, the figures' date. */
+  asOf: 'Figures as of ',
+};
+---
+
+<Paper title={APPS_LIST_META.title} description={APPS_LIST_META.description} index={APPS_LIST_META.index} section="apps" rates={rates} updatedAtMs={profiles.updatedAtMs}>
+  <div class="frame apage">
+    <header class="apage__head">
+      <div class="apage__words" data-enter="rise">
+        <Kicker>{WORDS.kicker}</Kicker>
+        <Headline level={1} size="front">{APPS_LIST_COPY.title}</Headline>
+        <p class="asof">{WORDS.asOf}<time datetime={stampIso(profiles.updatedAtMs)}>{stamp(profiles.updatedAtMs)}</time>.</p>
+        <Deck size="m">{typeset(APPS_LIST_COPY.lead)}</Deck>
+        <div class="apage__shares">
+          <AppShares client:load initialProfiles={appSharesProps(profiles)} />
+        </div>
+      </div>
+      <aside class="apage__key" aria-labelledby="key-title" data-enter="fade" style="--enter-delay: 120ms">
+        <h2 class="apage__key-title" id="key-title">{WORDS.key}</h2>
+        <ul class="apage__levels" role="list">
+          {
+            BATTERY_LEGEND.map((item) => (
+              <li class="apage__level">
+                <TrustBlocks battery={item.battery} className="apage__blocks" />
+                <p class="apage__level-text">{item.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="apage__fine">{BATTERY_DISCLAIMER} <a href={RATING_METHOD_LINK.href}>{RATING_METHOD_LINK.label}</a></p>
+      </aside>
+    </header>
+    <AppDirectory client:load initialProfiles={appListProps(profiles)} />
+    <p class="apage__credit">
+      {CREDIT_WORDS.logos}<a href={DEFILLAMA_CREDIT.href} target="_blank" rel="noopener noreferrer">{DEFILLAMA_CREDIT.label}</a>
+    </p>
+  </div>
+</Paper>
+
+<style>
+  .apage {
+    display: grid;
+    row-gap: var(--band-gap);
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .apage__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--space-6);
+    align-items: start;
+  }
+
+  .apage__words {
+    grid-column: 1 / span 8;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .apage__shares {
+    max-width: var(--measure);
+    padding-top: var(--space-4);
+    border-top: var(--rule-hair) solid var(--ink-hair);
+  }
+
+  .apage__key {
+    grid-column: 9 / -1;
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    background: var(--sheet);
+    border-top: var(--rule-heavy) solid var(--ink);
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .apage__key-title {
+    padding-bottom: var(--space-3);
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    font-weight: var(--wght-data-strong);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .apage__levels {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .apage__level {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+    border-top: var(--rule-hair) solid var(--ink-hair);
+  }
+
+  .apage__blocks {
+    --trust-w: var(--space-5);
+    --trust-h: var(--space-4);
+  }
+
+  .apage__level-text {
+    font-size: var(--step-2);
+    line-height: var(--lh-text);
+    color: var(--ink);
+  }
+
+  .apage__fine {
+    padding-top: var(--space-3);
+    border-top: var(--rule-hair) solid var(--ink-hair);
+    font-family: var(--font-text);
+    font-size: var(--step-2);
+    font-style: italic;
+    color: var(--ink-2);
+  }
+
+  /* The logos' credit, close under the list. */
+  .apage__credit {
+    margin-top: calc(var(--space-4) - var(--band-gap));
+    font-family: var(--font-text);
+    font-size: var(--step-2);
+    font-style: italic;
+    color: var(--ink-2);
+  }
+
+  .apage__credit a {
+    position: relative;
+    color: inherit;
+  }
+
+  .apage__credit a::before {
+    content: '';
+    position: absolute;
+    inset: calc(50% - var(--target) / 2) calc(var(--space-1) * -1);
+  }
+
+  @media (max-width: 1023px) {
+    .apage__words,
+    .apage__key {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .apage {
+      padding-block: var(--space-4) var(--space-7);
+    }
+  }
+</style>

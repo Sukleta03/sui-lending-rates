@@ -1,0 +1,376 @@
+{
+  "capturedAtMs": 1796768472186,
+  "reserves": [
+    {
+      "id": "0xab644b5fd11aa11e930d1c7bc903ef609a9feaf9ffe1b23532ad8441854fbfaf",
+      "name": 0,
+      "value": {
+        "borrow_balance": {
+          "total_supply": "14317691057371387",
+          "user_state": {
+            "id": "0xe7ff0daa9d090727210abe6a8b6c0c5cd483f3692a10610386e4dc9c57871ba7",
+            "size": "88369"
+          }
+        },
+        "borrow_cap_ceiling": "960000000000000000000000000",
+        "borrow_rate_factors": {
+          "base_rate": "10000000000000000000000000",
+          "jump_rate_multiplier": "1000000000000000000000000000",
+          "multiplier": "20000000000000000000000000",
+          "optimal_utilization": "900000000000000000000000000",
+          "reserve_factor": "200000000000000000000000000"
+        },
+        "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+        "current_borrow_index": "1251581903273472151810940526",
+        "current_borrow_rate": "25646065591807936045742329",
+        "current_supply_index": "1101687813564879899983809454",
+        "current_supply_rate": "16050400976849423218764454",
+        "id": 0,
+        "is_isolated": false,
+        "last_update_timestamp": "1796768472186",
+        "liquidation_factors": {
+          "bonus": "100000000000000000000000000",
+          "ratio": "350000000000000000000000000",
+          "threshold": "800000000000000000000000000"
+        },
+        "ltv": "750000000000000000000000000",
+        "oracle_id": 0,
+        "reserve_field_a": "0",
+        "reserve_field_b": "0",
+        "reserve_field_c": "0",
+        "supply_balance": {
+          "total_supply": "20792109195002495",
+          "user_state": {
+            "id": "0x589c83af4b035a3bc64c40d9011397b539b97ea47edf7be8f33d643606bf96f8",
+            "size": "865709"
+          }
+        },
+        "supply_cap_ceiling": "55000000000000000000000000000000000000000000",
+        "treasury_balance": "4355798491834",
+        "treasury_factor": "650000000000000000000000000"
+      }
+    },
+    {
+      "id": "0xd4fd7e094af9819b06ea3136c13a6ae8da184016b78cf19773ac26d2095793e2",
+      "name": 5,
+      "value": {
+        "borrow_balance": {
+          "total_supply": "358742535845124",
+          "user_state": {
+            "id": "0x8fa5eccbca2c4ba9aae3b87fd44aa75aa5f5b41ea2d9be4d5321379384974984",
+            "size": "16588"
+          }
+        },
+        "borrow_cap_ceiling": "150000000000000000000000000",
+        "borrow_rate_factors": {
+          "base_rate": "0",
+          "jump_rate_multiplier": "3200000000000000000000000000",
+          "multiplier": "133300000000000000000000000",
+          "optimal_utilization": "750000000000000000000000000",
+          "reserve_factor": "350000000000000000000000000"
+        },
+        "coin_type": "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+        "current_borrow_index": "1100427140060268293045995169",
+        "current_borrow_rate": "3886396532653136139048278",
+        "current_supply_index": "1022334188050936794230862005",
+        "current_supply_rate": "73650792992212358584507",
+        "id": 5,
+        "is_isolated": false,
+        "last_update_timestamp": "1796768472186",
+        "liquidation_factors": {
+          "bonus": "100000000000000000000000000",
+          "ratio": "350000000000000000000000000",
+          "threshold": "800000000000000000000000000"
+        },
+        "ltv": "750000000000000000000000000",
+        "oracle_id": 5,
+        "reserve_field_a": "0",
+        "reserve_field_b": "0",
+        "reserve_field_c": "0",
+        "supply_balance": {
+          "total_supply": "13244461996745465",
+          "user_state": {
+            "id": "0xe6457d247b6661b1cac123351998f88f3e724ff6e9ea542127b5dcb3176b3841",
+            "size": "68945"
+          }
+        },
+        "supply_cap_ceiling": "25000000000000000000000000000000000000000000",
+        "treasury_balance": "34628067131",
+        "treasury_factor": "650000000000000000000000000"
+      }
+    },
+    {
+      "id": "0x4c8a2c72a22ae8da803a8519798d312c86e74a9e0d6ec0eec2bfcf7e4b3fef5e",
+      "name": 10,
+      "value": {
+        "borrow_balance": {
+          "total_supply": "12607850171254479",
+          "user_state": {
+            "id": "0xb0b0c7470e96cabbb4f1e8d06bef2fbea65f4dbac52afae8635d9286b1ea9a09",
+            "size": "14596"
+          }
+        },
+        "borrow_cap_ceiling": "960000000000000000000000000",
+        "borrow_rate_factors": {
+          "base_rate": "47500000000000000000000000",
+          "jump_rate_multiplier": "4000000000000000000000000000",
+          "multiplier": "47500000000000000000000000",
+          "optimal_utilization": "900000000000000000000000000",
+          "reserve_factor": "200000000000000000000000000"
+        },
+        "coin_type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+        "current_borrow_index": "1260865514013930287046651859",
+        "current_borrow_rate": "186004063673041178837970300",
+        "current_supply_index": "1147903742994797125040744635",
+        "current_supply_rate": "137485054835868206907978975",
+        "id": 10,
+        "is_isolated": false,
+        "last_update_timestamp": "1796768472186",
+        "liquidation_factors": {
+          "bonus": "80000000000000000000000000",
+          "ratio": "350000000000000000000000000",
+          "threshold": "850000000000000000000000000"
+        },
+        "ltv": "800000000000000000000000000",
+        "oracle_id": 10,
+        "reserve_field_a": "0",
+        "reserve_field_b": "0",
+        "reserve_field_c": "0",
+        "supply_balance": {
+          "total_supply": "14988606628630030",
+          "user_state": {
+            "id": "0x08b5ce8574ac3bc9327e66ad5decd34d07ee798f724ad01058e8855ac9acb605",
+            "size": "23572"
+          }
+        },
+        "supply_cap_ceiling": "50000000000000000000000000000000000000000000",
+        "treasury_balance": "17890984361394",
+        "treasury_factor": "550000000000000000000000000"
+      }
+    }
+  ],
+  "prices": [
+    {
+      "id": "0xcabedb8323898122fcc6d32e8b11930c7cd0e13202544ec83662148ca18cd306",
+      "name": 0,
+      "value": {
+        "decimal": 9,
+        "timestamp": "1796768530745",
+        "value": "589656790"
+      }
+    },
+    {
+      "id": "0x465501ba8e04ff00b7ff1a03843abb911de3854da1a684c9dfd906d7d7449776",
+      "name": 5,
+      "value": {
+        "decimal": 9,
+        "timestamp": "1796768468624",
+        "value": "590659440"
+      }
+    },
+    {
+      "id": "0xed2b174f83a397ed865a32ed78ba3d647fe92f1666e4f153ccc68491b4570639",
+      "name": 10,
+      "value": {
+        "decimal": 6,
+        "timestamp": "1796768524502",
+        "value": "999859"
+      }
+    }
+  ],
+  "incentive": {
+    "borrow_fee_rate": "30",
+    "id": "0x62982dad27fb10bb314b3384d5de8d2ac2d72ab2dbeae5d801dbdb9efa816c80",
+    "pools": {
+      "contents": [
+        {
+          "key": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+          "value": {
+            "asset": 10,
+            "asset_coin_type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+            "id": "0x08c9d34f0080bc5ca59ddc446c08eb14ef60d588e7617cd9ebb50a6df301ddc5",
+            "rules": {
+              "contents": [
+                {
+                  "key": "0xae82946d6cae4d5e7a779325394959fd7c2505405de71b2c01a2aac6ec3ab9da",
+                  "value": {
+                    "enable": true,
+                    "global_index": "6965709344033019942829448",
+                    "id": "0xae82946d6cae4d5e7a779325394959fd7c2505405de71b2c01a2aac6ec3ab9da",
+                    "last_update_at": "1796768472217",
+                    "max_rate": "82671957671957671957671957671958",
+                    "option": 1,
+                    "rate": "0",
+                    "reward_coin_type": "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+                    "user_index": {
+                      "id": "0xdc67d8dab32ce53b72d203f2c1d401935cceb573bd683166d12d3ffa5b36bdec",
+                      "size": "26738"
+                    },
+                    "user_rewards_claimed": {
+                      "id": "0x9478e9f9149897faef90475f815ff3c65fda48cca5d48d6bfc7353105c0410b4",
+                      "size": "9983"
+                    },
+                    "user_total_rewards": {
+                      "id": "0x1386a523b18bb986a9ceb9be011889886c8b1c96a411fd86d1bc2d083fb89d34",
+                      "size": "26738"
+                    }
+                  }
+                },
+                {
+                  "key": "0xcff23ed914830f2ed00b649dc7f784575f91921b3aba40114e31bceef839318d",
+                  "value": {
+                    "enable": true,
+                    "global_index": "35121686994653636513321496",
+                    "id": "0xcff23ed914830f2ed00b649dc7f784575f91921b3aba40114e31bceef839318d",
+                    "last_update_at": "1796768472217",
+                    "max_rate": "82671957671957671957671957671958",
+                    "option": 3,
+                    "rate": "21784763558201058201058201058201",
+                    "reward_coin_type": "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+                    "user_index": {
+                      "id": "0x68efcdef7c5cf87a44eaa36069cf7e28ec3fe8261b6893238a2073903d5885f7",
+                      "size": "26686"
+                    },
+                    "user_rewards_claimed": {
+                      "id": "0xd9e94d2764bf4b47db81de0ea2a840d6cd6dc20a7d58e27fa008215b46004e5b",
+                      "size": "7562"
+                    },
+                    "user_total_rewards": {
+                      "id": "0xa5218a7940cde7af352f894efa89fe92d6f96a02314912f69ee7dbdf552d5d45",
+                      "size": "26686"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+          "value": {
+            "asset": 0,
+            "asset_coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+            "id": "0xd853f96edb076b383b20dd450f163797099eafac0c9b320ea9bbc2cb2ec529c7",
+            "rules": {
+              "contents": [
+                {
+                  "key": "0xd483f186fa678d5f93912f5960f97f29796c12902245b79b9b7a87a4ca407e5a",
+                  "value": {
+                    "enable": true,
+                    "global_index": "5367415473222662312439066",
+                    "id": "0xd483f186fa678d5f93912f5960f97f29796c12902245b79b9b7a87a4ca407e5a",
+                    "last_update_at": "1796768233162",
+                    "max_rate": "41335978835978835978835978835979",
+                    "option": 1,
+                    "rate": "2383721891534391534391534391534",
+                    "reward_coin_type": "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+                    "user_index": {
+                      "id": "0x91a450eaa89f98bd461be8e28f3905ec86ba47d26862010f33d4b59d803032da",
+                      "size": "54520"
+                    },
+                    "user_rewards_claimed": {
+                      "id": "0x500448c1e5d4515b57ef891e5bb69f97c31d508f331d4757de567ff2dc769d56",
+                      "size": "18620"
+                    },
+                    "user_total_rewards": {
+                      "id": "0x1bf352eaedbac9b3043070517079f3f2d7c63012873583c5b80038ac848500eb",
+                      "size": "54520"
+                    }
+                  }
+                },
+                {
+                  "key": "0x5b10e899f50236ab1b2ea4210fbc5d6026967115c80840bd111d52b6b5fbc437",
+                  "value": {
+                    "enable": true,
+                    "global_index": "73489372630409263911591332",
+                    "id": "0x5b10e899f50236ab1b2ea4210fbc5d6026967115c80840bd111d52b6b5fbc437",
+                    "last_update_at": "1796768233162",
+                    "max_rate": "124007936507936507936507936507937",
+                    "option": 3,
+                    "rate": "8187433862433862433862433862434",
+                    "reward_coin_type": "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+                    "user_index": {
+                      "id": "0x1e7b6e47993e7e28c2309dd02868d865d8640709a7268f4dd204adcdc9df3cef",
+                      "size": "52396"
+                    },
+                    "user_rewards_claimed": {
+                      "id": "0xa549c8b37673fa5597ad6c047f39c8944eb49308ae3f6312c7d27b8441359c0f",
+                      "size": "7504"
+                    },
+                    "user_total_rewards": {
+                      "id": "0x477b3cfefbb647d3f55564a34e0a0de080552b767e1e65aed4eebb91c859520d",
+                      "size": "52396"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "key": "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+          "value": {
+            "asset": 5,
+            "asset_coin_type": "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+            "id": "0x7eb67c5e53ca740645d91e64fe46c573ebc7bfeb225252b2019ea742b47ca0ba",
+            "rules": {
+              "contents": [
+                {
+                  "key": "0xda416fe656205ece152240771fe58b301d0c9a0ae43817b7f0cc0faa2742a60e",
+                  "value": {
+                    "enable": true,
+                    "global_index": "23487768069869601753253417",
+                    "id": "0xda416fe656205ece152240771fe58b301d0c9a0ae43817b7f0cc0faa2742a60e",
+                    "last_update_at": "1796768468624",
+                    "max_rate": "41335978835978835978835978835979",
+                    "option": 1,
+                    "rate": "5440790343915343915343915343915",
+                    "reward_coin_type": "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+                    "user_index": {
+                      "id": "0x867505a07f241b086bce035abcc1d57966dbc612e2f92ca419602fc258ef4cde",
+                      "size": "43296"
+                    },
+                    "user_rewards_claimed": {
+                      "id": "0x1b5038e22e0e389e89c0c464131591fbe0112e4f8e5015175f56f26e7636c820",
+                      "size": "21450"
+                    },
+                    "user_total_rewards": {
+                      "id": "0x03ad50ea5d7c9603a7591b3fd5c86110e27e1c6fce3ed33375ab63021db21581",
+                      "size": "43296"
+                    }
+                  }
+                },
+                {
+                  "key": "0x3f2610eb38a4ff44b9e6e6ba292c9ddcc3b5a75e4a99169f4fc3bdbcd0d69676",
+                  "value": {
+                    "enable": true,
+                    "global_index": "42476847169010102651840907",
+                    "id": "0x3f2610eb38a4ff44b9e6e6ba292c9ddcc3b5a75e4a99169f4fc3bdbcd0d69676",
+                    "last_update_at": "1796768468624",
+                    "max_rate": "1240079365079365079365079365079365",
+                    "option": 1,
+                    "rate": "0",
+                    "reward_coin_type": "a99b8952d4f7d947ea77fe0ecdcc9e5fc0bcab2841d6e2a5aa00c3044e5544b5::navx::NAVX",
+                    "user_index": {
+                      "id": "0xb48e808af3367803eda06ed28699520ebf3ddfdc5ab025f2a768825070a1fb60",
+                      "size": "43328"
+                    },
+                    "user_rewards_claimed": {
+                      "id": "0x30430194f489c61148f0b2230f99d9194ac38e47524e4d6a0f7bb759ee242489",
+                      "size": "20708"
+                    },
+                    "user_total_rewards": {
+                      "id": "0xe60bddf7d68f1af1cea09885bc6e819fb0fa5bf9a50f02fcd0c4140321dc727a",
+                      "size": "43328"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "version": "17"
+  }
+}

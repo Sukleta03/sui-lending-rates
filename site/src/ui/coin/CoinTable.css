@@ -1,0 +1,147 @@
+/* CoinTable: one coin's offers or loans as a plain listing on the paper (see ui/earn/CoinTable.tsx). */
+
+.ctable__app {
+  display: grid;
+  grid-template-columns: var(--space-5) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--space-2);
+}
+
+.ctable__rank {
+  font-family: var(--font-head);
+  font-size: var(--step-4);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  color: var(--blue);
+}
+
+/* The name, and the way into the app at the column's end or, where there is no room, under it. */
+.ctable__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+/* Under the name: what a side market is and what backs its loans. */
+.ctable__market {
+  flex-basis: 100%;
+  font-size: var(--step-1);
+  color: var(--ink-2);
+}
+
+.ctable__name {
+  justify-self: start;
+  gap: var(--space-2);
+  font-family: var(--font-head);
+  font-size: var(--step-3);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-deck);
+  letter-spacing: var(--track-label);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.ctable__name:hover {
+  color: var(--blue-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.ctable__part,
+.ctable__room {
+  display: block;
+  line-height: calc(var(--step-3) * var(--lh-deck));
+}
+
+.ctable__part--rewards {
+  color: var(--blue-deep);
+}
+
+/* The place that pays the most on a large deposit. */
+.ctable__part--best {
+  font-weight: var(--wght-data-strong);
+  color: var(--blue);
+}
+
+.ctable__room {
+  color: var(--ink-2);
+}
+
+.ctable__total {
+  font-size: var(--step-3);
+  font-weight: var(--wght-data-strong);
+  line-height: var(--lh-deck);
+  color: var(--ink);
+}
+
+.ctable__total.is-best {
+  color: var(--blue);
+}
+
+.ctable__figure {
+  display: block;
+}
+
+/* What the app pays today, where a bonus is counted in part. */
+.ctable__today {
+  display: block;
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+/* When the rewards end, or what a loan takes as collateral: words rather than figures, set in the text face. */
+.ctable__ends {
+  display: block;
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* On touch the link's target reaches past its frame: keep it off the name above. */
+@media (pointer: coarse) {
+  .ctable__who {
+    row-gap: var(--space-3);
+  }
+}
+
+/* Phones: a fact reads on one line with its label ("interest 4.27%"), as ListingTable sets them. */
+@media (max-width: 639px) {
+  /* Shares the line with the rate: the way into the app goes under a long name instead. */
+  .ctable .ctable__app {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .ctable__who {
+    justify-content: flex-start;
+  }
+
+  .ctable .listing__row {
+    row-gap: var(--space-1);
+  }
+
+  .ctable__part,
+  .ctable__room,
+  .ctable__ends {
+    display: inline;
+  }
+
+  .ctable__part,
+  .ctable__room {
+    line-height: inherit;
+  }
+
+  .ctable__ends {
+    white-space: normal;
+  }
+
+  /* Without rewards there is no end to tell. */
+  .ctable .listing__in:has(.ctable__ends.is-none) {
+    display: none;
+  }
+}

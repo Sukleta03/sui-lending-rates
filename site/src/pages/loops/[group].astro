@@ -1,0 +1,164 @@
+---
+/**
+ * A family's section front: where you are, the section head in capitals (it morphs from the front
+ * page's story or from the hot picks of another family), the dated answer in a sentence under it
+ * (the best loop, the count and range of the listing), the deck, and beside them the figure of
+ * the family's loops with the loop behind it and its chart; under that the hot picks as a top strip
+ * (the family switch), and the market: section tabs, the map and the listing of every loop.
+ * Everything is rendered at build time; the islands then follow the rates every minute.
+ */
+import { buildTimeHistory, buildTimeRates } from '../../core/data/build.ts';
+import { breadcrumbs, indexable } from '../../core/data/seo.ts';
+import { loopsOf, type Group } from '../../core/data/strategy.ts';
+import { groupPagePaths, groupPageView } from '../../core/views/loop-table.ts';
+import { pastAverages } from '../../core/views/loop/history.ts';
+import { groupBlocksView } from '../../core/views/home/view.ts';
+import Paper from '../../layouts/Paper.astro';
+import { builtFamilySeries, familySeries, type FamilySeries } from '../../lib/edition.ts';
+import { providePageRates } from '../../lib/page-rates.ts';
+import { typeset } from '../../lib/typeset.ts';
+import Crumbs from '../../ui/Crumbs.tsx';
+import FamilyAsOf from '../../ui/family/FamilyAsOf.tsx';
+import FamilyCount from '../../ui/family/FamilyCount.tsx';
+import FamilyLead from '../../ui/family/FamilyLead.tsx';
+import FamilyMarket from '../../ui/family/FamilyMarket.tsx';
+import FamilyStrip from '../../ui/family/FamilyStrip.tsx';
+import GoneNotice from '../../ui/family/GoneNotice.tsx';
+import { Deck, Headline } from '../../ui/Type.tsx';
+
+export function getStaticPaths() {
+  return groupPagePaths();
+}
+
+const rates = buildTimeRates();
+providePageRates(rates);
+const site = indexable() ? Astro.site : undefined;
+const id = Astro.params.group as Group['id'];
+const page = groupPageView(id, rates);
+const block = groupBlocksView(rates, { current: id, compact: true }).blocks.find((candidate) => candidate.current);
+const history = buildTimeHistory();
+const found = history ? familySeries(rates, history)[id] : undefined;
+const series: FamilySeries | null = found ? builtFamilySeries(found) : null;
+const averages = pastAverages(loopsOf(page.group, rates), rates, history);
+---
+
+<Paper title={page.title} description={page.description} index={page.index} data={[breadcrumbs(site, page.breadcrumbSteps)]} section="loops" rates={rates}>
+  <div class="frame family">
+    <Crumbs crumbs={page.crumbs} label={page.crumbsLabel} separator={page.crumbSeparator} />
+    <GoneNotice client:load loops={page.index} />
+    <header class:list={['family__head', { 'family__head--alone': !block }]}>
+      <div class="family__words">
+        <FamilyCount client:load groupId={id} />
+        <Headline level={1} size="front" shared={`family-${page.group.id}`}>{page.heading}</Headline>
+        <p class="asof"><FamilyAsOf client:load groupId={id} /></p>
+      </div>
+      <div class="family__deck">
+        <Deck size="m">{typeset(page.lead)}</Deck>
+      </div>
+      <div class="family__figure">
+        <FamilyLead client:load groupId={id} series={series} averages={averages} />
+      </div>
+    </header>
+
+    <div class="family__strip">
+      <FamilyStrip client:load current={id} heading={page.hotPicksHeading} />
+    </div>
+
+    <section class="family__market" aria-labelledby="market-title">
+      <Headline level={2} size="section" id="market-title">{page.tableHeading}</Headline>
+      <FamilyMarket client:load groupId={id} caption={page.tableHeading} averages={averages} />
+      {/*
+        A full load of an address with `all=1` (Back from another site, a reopened tab) opens the
+        phone listing as soon as it is parsed, before the scroll is restored; the layout
+        (Paper.astro) does the same for the router's page swaps.
+      */}
+      <script is:inline>
+        if (new URL(location.href).searchParams.get('all') === '1') document.querySelector('.market .listing.is-folded')?.classList.remove('is-folded');
+      </script>
+    </section>
+  </div>
+</Paper>
+
+<style>
+  .family {
+    padding-block: var(--space-4) var(--space-8);
+  }
+
+  /*
+   * The head: the section's name across the page; under it the deck in the first four columns and
+   * the family's figure, facts and leading loop in the other eight, ruled off from it.
+   */
+  .family__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--space-5);
+    padding-block: var(--space-4) var(--space-7);
+  }
+
+  .family__words {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .family__deck {
+    grid-column: 1 / span 4;
+    align-self: start;
+    max-width: var(--measure-deck);
+  }
+
+  .family__figure {
+    position: relative;
+    grid-column: 5 / -1;
+  }
+
+  .family__figure::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--gutter) / -2);
+    border-left: var(--rule-hair) solid var(--ink-hair);
+  }
+
+  .family__head--alone .family__deck {
+    grid-column: 1 / span 6;
+  }
+
+  .family__head--alone .family__figure {
+    display: none;
+  }
+
+  .family__strip {
+    margin-bottom: var(--band-gap);
+  }
+
+  .family__market {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (max-width: 1023px) {
+    .family__deck,
+    .family__head--alone .family__deck,
+    .family__figure {
+      grid-column: 1 / -1;
+    }
+
+    .family__figure {
+      padding-top: var(--space-4);
+      border-top: var(--rule) solid var(--ink);
+    }
+
+    .family__figure::before {
+      content: none;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .family__head {
+      padding-block: var(--space-2) var(--space-6);
+    }
+  }
+</style>

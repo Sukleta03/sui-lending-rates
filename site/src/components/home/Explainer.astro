@@ -1,0 +1,599 @@
+---
+/**
+ * "How a loop works": the three steps of the home view (HOW_HEADING, STEPS) as a strip of three
+ * engraved plates of one scene. The lending app is a bank's front, drawn like an engraving: a
+ * hatched pediment, a frieze of dentils, fluted columns, an open arched door with a dark (halftone)
+ * hall, steps, a ground line. Coins are drawn in perspective, stacked: ink for your own, blue for
+ * what is borrowed, dashed for what is still to come.
+ * 1: your stack hops up the steps into the door (its dashed ghost stays where it stood) and the
+ *    deposit starts to earn (blue marks rise in the hall).
+ * 2: the door is locked over your stack, and a blue coin comes out and down the steps, tied to it
+ *    by a string, tagged "Borrowed".
+ * 3: the blue coin goes back in over the same steps (the arc, "repeats" written beside it), lands
+ *    on top of your stack, and the next round is pencilled in above: the stack grows.
+ *
+ * Motion is scrubbed by the scroll, not played: runtime.ts sets --p (0..1) on each [data-scrub]
+ * figure as it rises through the window; each panel turns it into its own progress (--q; on wide
+ * screens the panels follow one another, stacked on phones each runs on its own), and each part of
+ * the drawing into its own (--t, between its --from and --to). Without scripts, with reduced
+ * motion, or once scrolled past, --p is 1: every panel shows its last frame.
+ *
+ * The stamp (COMING_NEXT) is pressed at the foot of the strip, right, under the third panel: what
+ * comes next is a way to do step 3 in one go.
+ */
+import { COMING_NEXT, HOW_HEADING, STEPS } from '../../core/views/home/copy.ts';
+import { LOOP_COPY } from '../../core/views/loop/copy.ts';
+import Stamp from '../../ui/Stamp.tsx';
+import { Headline } from '../../ui/Type.tsx';
+
+/** The tag on the borrowed coin: the loop page's own word for the borrowed side. */
+const BORROWED = 'Borrowed';
+
+/** A part of a panel's drawing that moves between --from and --to of the panel's progress. */
+const part = (from: number, to: number, extra = '') => `--from: ${from}; --to: ${to};${extra ? ` ${extra}` : ''}`;
+
+// ---------- the drawing's geometry ----------
+
+/** The viewBox of each panel. */
+const VIEW_W = 240;
+const VIEW_H = 160;
+
+/** A coin in perspective: its top face centred on (cx, cy), its edge below it. */
+const R = 16;
+const RY = 5.2;
+const EDGE = 6;
+const coinEdge = (cx: number, cy: number) =>
+  `M${cx - R} ${cy}A${R} ${RY} 0 0 0 ${cx + R} ${cy}V${cy + EDGE}A${R} ${RY} 0 0 1 ${cx - R} ${cy + EDGE}Z`;
+/** The milled edge of a coin: short upright strokes round the front of its edge, closer at the sides. */
+const reeding = (cx: number, cy: number) => {
+  let d = '';
+  for (let a = 0.12; a < Math.PI; a += Math.PI / 11) {
+    const x = cx - R * Math.cos(a);
+    const y = cy + RY * Math.sin(a);
+    d += `M${x.toFixed(2)} ${(y + 0.6).toFixed(2)}V${(y + EDGE - 0.4).toFixed(2)}`;
+  }
+  return d;
+};
+/** The tops of a stack of `n` coins standing on `floor`, bottom first. */
+const stack = (cx: number, floor: number, n: number, from = 0) => Array.from({ length: n }, (_, k) => ({ cx, cy: floor - EDGE - EDGE * (k + from) }));
+
+/** The hall's floor (top of the stylobate) and the ground in front of the steps. */
+const HALL = 130;
+const GROUND = 146;
+const DOOR_X = 168;
+const OUT_X = 58;
+/** Where the "Borrowed" tag hangs: its foot is the top of the string down to the borrowed coin. */
+const TAG_Y = 116;
+
+/** The frieze's dentils and the columns' fluting, generated once. */
+const dentils = Array.from({ length: 20 }, (_, i) => `M${108.5 + i * 6.25} 56.5V60`).join('');
+const COLUMNS = [112, 132, 194, 214];
+const fluting = COLUMNS.map((x) => `M${x + 3} 65V128M${x + 5} 65V128M${x + 7} 65V128`).join('');
+const capitals = COLUMNS.map((x) => `M${x - 2} 60H${x + 12}V63.5H${x - 2}Z`).join('');
+const shafts = COLUMNS.map((x) => `M${x} 63.5V130M${x + 10} 63.5V130`).join('');
+
+const ink = stack(DOOR_X, HALL, 3);
+const home = stack(48, GROUND, 3);
+const out = { cx: OUT_X, cy: GROUND - EDGE };
+const topOfInk = stack(DOOR_X, HALL, 1, 3)[0]!;
+const pencilled = stack(DOOR_X, HALL, 2, 4);
+---
+
+<section class="explainer" aria-labelledby="how-title">
+  <header class="explainer__head">
+    <Headline level={2} size="section" id="how-title">{HOW_HEADING}</Headline>
+    <div class="explainer__stamp">
+      <Stamp label={COMING_NEXT.label} text={COMING_NEXT.text} />
+    </div>
+  </header>
+  <ol class="explainer__steps" role="list">
+    {
+      STEPS.map((step, i) => (
+        <li class="explainer__step" style={`--panel: ${i}`}>
+          <p class="explainer__number" aria-hidden="true" data-n={step.number} />
+          <div class="explainer__figure" data-scrub="">
+            <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} aria-hidden="true" focusable="false">
+              {/* The ground, engraved: a firm line and a few strokes of texture under it. */}
+              <path class="ex-line" d={`M2 ${GROUND}H240`} />
+              <path class="ex-fine" d="M8 151H62M76 151H86M132 151H238M22 156H48M168 156H230" />
+
+              {/* The bank: pediment (hatched), frieze with dentils, columns, the arched door, steps. */}
+              <path class="ex-hatch" d="M116 47L168 27.5L220 47Z" />
+              <path class="ex-line" d="M100 50L168 22L236 50Z" />
+              <rect class="ex-paper ex-line" x="104" y="50" width="128" height="10" />
+              <path class="ex-fine" d={dentils} />
+              <path class="ex-paper ex-line" d={capitals} />
+              <path class="ex-line" d={shafts} />
+              <path class="ex-fine" d={fluting} />
+              <path class="ex-hall" d={`M148 ${HALL}V82A20 16 0 0 1 188 82V${HALL}Z`} />
+              <path class="ex-line" d={`M148 ${HALL}V82A20 16 0 0 1 188 82V${HALL}`} />
+              <rect class="ex-paper ex-line" x="100" y={HALL} width="136" height="4" />
+              <rect class="ex-paper ex-line" x="97" y={HALL + 4} width="142" height="6" />
+              <rect class="ex-step ex-line" x="94" y={HALL + 10} width="146" height="6" />
+
+              {
+                i === 0 && (
+                  <>
+                    {/* Where your coins stood: a pencilled ghost. */}
+                    <g class="ex-part ex-appear" style={part(0.45, 0.8)}>
+                      {home.map((coin) => (
+                        <path class="ex-ghost" d={coinEdge(coin.cx, coin.cy)} />
+                      ))}
+                      <ellipse class="ex-ghost" cx={home[2]!.cx} cy={home[2]!.cy} rx={R} ry={RY} />
+                    </g>
+                    <path class="ex-pen ex-pen--blue ex-part" pathLength="1" d="M48 118C62 66 126 58 156 98" style={part(0, 0.62)} />
+                    <path class="ex-pen ex-pen--blue ex-part" pathLength="1" d="M146.6 95.6L157 99.5L158 88.4" style={part(0.58, 0.68)} />
+                    {/* Your stack hops up the steps into the hall. */}
+                    <g class="ex-part ex-fly" style={part(0.05, 0.7, '--dx: -120px; --dy: 16px; --hop: 44px;')}>
+                      {ink.map((coin) => (
+                        <g>
+                          <path class="ex-edge ex-edge--ink" d={coinEdge(coin.cx, coin.cy)} />
+                          <path class="ex-reed" d={reeding(coin.cx, coin.cy)} />
+                          <ellipse class="ex-top ex-top--ink" cx={coin.cx} cy={coin.cy} rx={R} ry={RY} />
+                          <ellipse class="ex-rim ex-rim--ink" cx={coin.cx} cy={coin.cy} rx={R * 0.62} ry={RY * 0.62} />
+                        </g>
+                      ))}
+                    </g>
+                    {/* It earns: interest rises in the hall. */}
+                    <g class="ex-part ex-rise" style={part(0.74, 1, '--dy: 14px;')}>
+                      <text class="ex-interest" x={DOOR_X + 7} y="96" text-anchor="middle">+%</text>
+                    </g>
+                  </>
+                )
+              }
+
+              {
+                i === 1 && (
+                  <>
+                    {ink.map((coin) => (
+                      <g>
+                        <path class="ex-edge ex-edge--ink" d={coinEdge(coin.cx, coin.cy)} />
+                          <path class="ex-reed" d={reeding(coin.cx, coin.cy)} />
+                        <ellipse class="ex-top ex-top--ink" cx={coin.cx} cy={coin.cy} rx={R} ry={RY} />
+                        <ellipse class="ex-rim ex-rim--ink" cx={coin.cx} cy={coin.cy} rx={R * 0.62} ry={RY * 0.62} />
+                      </g>
+                    ))}
+                    {/* The door is locked over your stack while you owe. */}
+                    <g class="ex-part ex-rise" style={part(0.62, 0.85, '--dy: -8px;')}>
+                      <path class="ex-shackle" d="M162.5 92V87.5A5.5 5.5 0 0 1 173.5 87.5V92" />
+                      <rect class="ex-paper ex-line" x="160" y="92" width="16" height="12" />
+                      <path class="ex-keyhole" d="M168 96.2V100.2" />
+                    </g>
+                    {/* The string from your stack to the loan. */}
+                    <path class="ex-pen ex-pen--string ex-part" pathLength="1" d={`M152 116C128 138 98 147 ${OUT_X + 12} ${GROUND - 3}`} style={part(0.15, 0.7)} />
+                    {/* A blue coin comes out of the door and down the steps. */}
+                    <g class="ex-part ex-fly ex-show" style={part(0.05, 0.7, `--dx: ${DOOR_X - OUT_X}px; --dy: -34px; --hop: 18px;`)}>
+                      <path class="ex-edge ex-edge--blue" d={coinEdge(out.cx, out.cy)} />
+                      <ellipse class="ex-top ex-top--blue" cx={out.cx} cy={out.cy} rx={R} ry={RY} />
+                      <ellipse class="ex-rim ex-rim--blue" cx={out.cx} cy={out.cy} rx={R * 0.62} ry={RY * 0.62} />
+                    </g>
+                    <path class="ex-pen ex-pen--ink ex-part" pathLength="1" d={`M${OUT_X} ${TAG_Y}V${out.cy - RY - 2}`} style={part(0.72, 0.84)} />
+                  </>
+                )
+              }
+
+              {
+                i === 2 && (
+                  <>
+                    {/* Where the loan stood, pencilled. */}
+                    <g class="ex-part ex-appear" style={part(0.4, 0.75)}>
+                      <path class="ex-ghost ex-ghost--blue" d={coinEdge(out.cx, out.cy)} />
+                      <ellipse class="ex-ghost ex-ghost--blue" cx={out.cx} cy={out.cy} rx={R} ry={RY} />
+                    </g>
+                    <path class="ex-pen ex-pen--blue ex-part" pathLength="1" d="M58 124C70 70 128 58 156 92" style={part(0, 0.6)} />
+                    <path class="ex-pen ex-pen--blue ex-part" pathLength="1" d="M146.2 90.2L156.8 93.4L157 82.2" style={part(0.56, 0.66)} />
+                    {ink.map((coin) => (
+                      <g>
+                        <path class="ex-edge ex-edge--ink" d={coinEdge(coin.cx, coin.cy)} />
+                          <path class="ex-reed" d={reeding(coin.cx, coin.cy)} />
+                        <ellipse class="ex-top ex-top--ink" cx={coin.cx} cy={coin.cy} rx={R} ry={RY} />
+                        <ellipse class="ex-rim ex-rim--ink" cx={coin.cx} cy={coin.cy} rx={R * 0.62} ry={RY * 0.62} />
+                      </g>
+                    ))}
+                    {/* The loan goes back in and lands on your stack. */}
+                    <g class="ex-part ex-fly" style={part(0.05, 0.72, `--dx: ${OUT_X - DOOR_X}px; --dy: ${out.cy - topOfInk.cy}px; --hop: 46px;`)}>
+                      <path class="ex-edge ex-edge--blue" d={coinEdge(topOfInk.cx, topOfInk.cy)} />
+                      <ellipse class="ex-top ex-top--blue" cx={topOfInk.cx} cy={topOfInk.cy} rx={R} ry={RY} />
+                      <ellipse class="ex-rim ex-rim--blue" cx={topOfInk.cx} cy={topOfInk.cy} rx={R * 0.62} ry={RY * 0.62} />
+                    </g>
+                    {/* The next round, pencilled in: the stack grows. */}
+                    <g class="ex-part ex-rise" style={part(0.78, 1, '--dy: 6px;')}>
+                      {pencilled.map((coin) => (
+                        <>
+                          <path class="ex-ghost ex-ghost--next" d={coinEdge(coin.cx, coin.cy)} />
+                          <ellipse class="ex-ghost ex-ghost--next" cx={coin.cx} cy={coin.cy} rx={R} ry={RY} />
+                        </>
+                      ))}
+                    </g>
+                    {/* A taller stack earns: interest rises above it. */}
+                    <g class="ex-part ex-rise" style={part(0.86, 1, '--dy: 10px;')}>
+                      <text class="ex-interest" x={DOOR_X + 7} y="80" text-anchor="middle">+%</text>
+                    </g>
+                  </>
+                )
+              }
+            </svg>
+            {
+              i === 1 && (
+                <span class="ex-tag ex-part ex-appear" style={`left: ${(OUT_X / VIEW_W) * 100}%; --tag-y: ${TAG_Y / VIEW_H}; ${part(0.72, 0.9)}`}>
+                  {BORROWED}
+                </span>
+              )
+            }
+            {
+              i === 2 && (
+                <span class="ex-word ex-part ex-appear" style={`left: ${(2 / VIEW_W) * 100}%; --word-top: ${(64 / VIEW_H) * 100}%; ${part(0.25, 0.55)}`}>
+                  {LOOP_COPY.repeats}
+                </span>
+              )
+            }
+          </div>
+          <h3 class="explainer__title">
+            <span class="sr-only">{step.number}. </span>
+            {step.title}
+          </h3>
+          <p class="explainer__text">{step.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .explainer {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  /* The head holds the headline and the stamp; the stamp is laid out with the strip (order). */
+  .explainer__head {
+    display: contents;
+  }
+
+  /*
+   * The stamp closes the strip: pressed at its foot, right, under the third step (what comes next is
+   * a way to do it in one go), like an editor's "continued" mark on a proof. In the flow, clear of
+   * every rule, with room for its slant and its press (it lands from 118 %).
+   */
+  .explainer__stamp {
+    order: 2;
+    justify-self: end;
+    width: var(--stamp-size);
+    margin-top: calc(var(--space-3) * -1);
+    margin-right: calc(var(--stamp-size) * 0.09);
+  }
+
+  .explainer__steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The number is printed in the top left corner of its plate, where the drawing leaves sky. */
+  .explainer__step {
+    --number-size: var(--step-7);
+    position: relative;
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    align-content: start;
+    gap: var(--space-3);
+  }
+
+  .explainer__number,
+  .explainer__figure {
+    grid-area: 1 / 1;
+  }
+
+  .explainer__number {
+    position: relative;
+    z-index: var(--layer-raised);
+    align-self: start;
+  }
+
+  .explainer__step + .explainer__step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--gutter) / -2);
+    border-left: var(--rule-hair) solid var(--ink-hair);
+  }
+
+  /* The step's number, printed in a blue halftone screen inside an ink outline. */
+  .explainer__number {
+    font-family: var(--font-head);
+    font-size: var(--number-size);
+    font-weight: var(--wght-head-heavy);
+    line-height: var(--lh-tight);
+    color: transparent;
+    -webkit-text-stroke: var(--rule-heavy) var(--ink);
+    background-image:
+      radial-gradient(circle, var(--blue) 1.35px, transparent 1.6px),
+      radial-gradient(circle, var(--blue) 1.35px, transparent 1.6px);
+    background-size: var(--space-2) var(--space-2);
+    background-position:
+      0 0,
+      calc(var(--space-2) / 2) calc(var(--space-2) / 2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    justify-self: start;
+    padding-right: 0.04em;
+  }
+
+  /* The number is drawn from data-n: the step's text copy is the sr-only "1. " in its title. */
+  .explainer__number::before {
+    content: attr(data-n);
+  }
+
+  /*
+   * Scrub: --p from the runtime (1 by default), --q the panel's own progress, --t each part's.
+   * Wide: the panels run one after another; stacked (phones): each runs on its own.
+   */
+  .explainer__figure {
+    --p: 1;
+    --lag: calc(var(--panel) * 0.22);
+    --span: 0.56;
+    --q: clamp(0, calc((var(--p) - var(--lag)) / var(--span)), 1);
+    --sky: var(--space-5);
+    position: relative;
+    padding-top: var(--sky);
+    color: var(--ink);
+  }
+
+  .explainer__figure svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .ex-part {
+    --t: clamp(0, calc((var(--q) - var(--from)) / (var(--to) - var(--from))), 1);
+  }
+
+  /* The engraver's two weights: a firm outline and a fine line. */
+  .ex-line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.3;
+    stroke-linejoin: miter;
+  }
+
+  .ex-fine {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 0.6;
+  }
+
+  .ex-paper {
+    fill: var(--paper);
+  }
+
+  .ex-hatch {
+    fill: url('#press-hatch-ink');
+    stroke: none;
+  }
+
+  .ex-step {
+    fill: url('#press-hatch-ink');
+  }
+
+  /* The open door: the hall behind it in a dense ink screen. */
+  .ex-hall {
+    fill: url('#press-ht-ink');
+    stroke: none;
+  }
+
+  /* Coins: a top face and an edge; ink for yours, blue for borrowed, dashed for what is to come. */
+  .ex-edge {
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+
+  .ex-edge--ink {
+    fill: var(--paper);
+    stroke: var(--ink);
+  }
+
+  .ex-reed {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 0.7;
+  }
+
+  .ex-edge--blue {
+    fill: var(--blue);
+    stroke: var(--blue);
+  }
+
+  .ex-top {
+    stroke-width: 1;
+  }
+
+  .ex-top--ink {
+    fill: var(--paper);
+    stroke: var(--ink);
+  }
+
+  .ex-top--blue {
+    fill: var(--blue-20);
+    stroke: var(--blue);
+  }
+
+  .ex-rim {
+    fill: none;
+    stroke-width: 0.6;
+  }
+
+  .ex-rim--ink {
+    stroke: var(--ink);
+  }
+
+  .ex-rim--blue {
+    stroke: var(--blue);
+  }
+
+  .ex-ghost {
+    fill: none;
+    stroke: var(--ink-3);
+    stroke-width: 0.8;
+    stroke-dasharray: 2 2;
+  }
+
+  .ex-ghost--blue,
+  .ex-ghost--next {
+    stroke: var(--blue);
+  }
+
+  .ex-ghost--next {
+    stroke-width: 1;
+  }
+
+  /* "+%": interest, in the blue spot, cut out of the dark hall by a paper outline. */
+  .ex-interest {
+    fill: var(--blue);
+    stroke: var(--paper);
+    stroke-width: 2.4;
+    paint-order: stroke;
+    font-family: var(--font-head);
+    font-size: 15px;
+    font-weight: var(--wght-head-heavy);
+  }
+
+  .ex-shackle {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+
+  .ex-keyhole {
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+
+  /* A pen line drawn by the scroll: the dash is uncovered as --t runs 0..1. */
+  .ex-pen {
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: calc(1 - var(--t));
+  }
+
+  .ex-pen--blue {
+    stroke: var(--blue);
+  }
+
+  .ex-pen--ink {
+    stroke: var(--ink);
+    stroke-width: 1;
+  }
+
+  .ex-pen--string {
+    stroke: var(--ink);
+    stroke-width: 0.9;
+  }
+
+  /*
+   * Coins hop: drawn where they land, they start --dx/--dy away and travel there on a parabola of
+   * height --hop (the 4t(1 − t) term), transform only.
+   */
+  .ex-fly {
+    transform: translate(
+      calc((1 - var(--t)) * var(--dx, 0px)),
+      calc((1 - var(--t)) * var(--dy, 0px) - 4 * var(--t) * (1 - var(--t)) * var(--hop, 0px))
+    );
+  }
+
+  /* A coin that comes out of the door appears as it leaves it. */
+  .ex-show {
+    opacity: clamp(0, calc(var(--t) * 6), 1);
+  }
+
+  .ex-rise {
+    transform: translateY(calc((1 - var(--t)) * var(--dy, 0px)));
+    opacity: var(--t);
+  }
+
+  .ex-appear {
+    opacity: var(--t);
+  }
+
+  /* The tag on the borrowed coin and the word beside the arc: set in the data face. */
+  .ex-tag,
+  .ex-word {
+    position: absolute;
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    font-weight: var(--wght-data-strong);
+    line-height: 1;
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* The tag stands on its string: its foot at --tag-y of the drawing, which starts under the sky. */
+  .ex-tag {
+    top: calc(var(--sky) + (100% - var(--sky)) * var(--tag-y));
+    transform: translate(-50%, -100%);
+    padding: var(--space-1) var(--space-2);
+    background: var(--paper);
+    border: var(--rule) solid var(--ink);
+    color: var(--ink);
+  }
+
+  /*
+   * The word stands under the step's number: on a short (narrow) plate it drops below the number's
+   * line. There it meets the foot of the arc, which passes behind it (a paper halo round the letters).
+   */
+  .ex-word {
+    top: max(var(--word-top), calc(var(--number-size) * var(--lh-tight)));
+    color: var(--blue-deep);
+    -webkit-text-stroke: calc(var(--rule-heavy) * 2) var(--paper);
+    paint-order: stroke fill;
+  }
+
+  .explainer__title {
+    padding-top: var(--space-3);
+    border-top: var(--rule) solid var(--ink);
+    font-family: var(--font-head);
+    font-size: var(--step-4);
+    font-weight: var(--wght-head);
+  }
+
+  .explainer__text {
+    max-width: var(--measure-deck);
+    font-size: var(--step-3);
+  }
+
+  /* Phones: the plates one under another, each scrubbed on its own. */
+  @media (max-width: 639px) {
+    .explainer__stamp {
+      margin-top: 0;
+    }
+
+    .explainer__steps {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-5);
+    }
+
+    .explainer__figure {
+      --lag: 0;
+      --span: 1;
+      --sky: var(--space-2);
+    }
+
+    .explainer__step + .explainer__step::before {
+      content: none;
+    }
+
+    .explainer__step {
+      --number-size: var(--step-6);
+    }
+  }
+</style>

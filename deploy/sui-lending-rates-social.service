@@ -1,0 +1,39 @@
+[Unit]
+Description=Sui lending rates social bot (drafts X posts to the owner's Telegram, posts through Buffer)
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/srv/sui-lending-rates
+
+[Service]
+Type=simple
+User=lendingrates
+Group=lendingrates
+WorkingDirectory=/srv/sui-lending-rates/app
+EnvironmentFile=/etc/sui-lending-rates/social.env
+Environment=HOME=/srv/sui-lending-rates/run/social SOCIAL_STATE_DIR=/srv/sui-lending-rates/run/social
+ExecStart=/srv/sui-lending-rates/node/bin/node src/cli/social.ts run
+Restart=always
+RestartSec=60
+
+# It sleeps on Telegram most of the time: small and out of the way of whatever else runs
+# on the host.
+MemoryMax=512M
+CPUQuota=50%
+CPUWeight=10
+Nice=19
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=true
+ReadWritePaths=/srv/sui-lending-rates/run/social
+InaccessiblePaths=-/srv/sui-lending-rates/pgdata -/srv/sui-lending-rates/backups
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,562 @@
+/*
+ * Finder: the calculator of the deposit rates, a clipping on a lighter sheet. Twelve columns: the ask
+ * in the first five, the answer in the other seven, the offers across the full width under them.
+ */
+.finder {
+  --flap-card: var(--sheet);
+  --listing-ground: var(--sheet);
+  --logo-ring: var(--sheet);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--space-6);
+  padding: var(--space-6);
+  background: var(--sheet);
+  border: var(--rule) dashed var(--ink);
+}
+
+/* A jump from a #finder link lands with the head clear of the running head. */
+.finder:target {
+  scroll-margin-top: calc(var(--runninghead-h) + var(--space-5));
+}
+
+.finder__scissors {
+  position: absolute;
+  top: 0;
+  left: var(--space-6);
+  display: inline-flex;
+  padding-inline: var(--space-1);
+  background: var(--paper);
+  font-size: var(--step-4);
+  color: var(--ink);
+  transform: translateY(-50%);
+}
+
+.finder__head {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--rule-heavy) solid var(--ink);
+}
+
+.finder__kicker {
+  font-family: var(--font-text);
+  font-size: var(--step-4);
+  font-style: italic;
+  color: var(--blue-deep);
+}
+
+.finder__title {
+  font-family: var(--font-head);
+  font-size: var(--step-4);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ---------- the ask */
+.finder__ask {
+  grid-column: 1 / span 5;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.finder__label {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.finder__field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  border-bottom: var(--rule-heavy) solid var(--ink);
+  transition: border-color var(--dur-1) var(--ease-ink);
+}
+
+.finder__field:focus-within {
+  border-bottom-color: var(--blue);
+}
+
+/* The site's focus ring, drawn round the whole field (coin, figure, symbol) instead of the input. */
+.finder__field:has(.finder__input:focus-visible) {
+  outline: var(--focus-ring) solid var(--blue);
+  outline-offset: var(--focus-gap);
+  border-radius: var(--radius);
+}
+
+.finder__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: calc(var(--target) + var(--space-3));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-numerals);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink);
+}
+
+.finder__input:focus-visible {
+  outline: none;
+}
+
+.finder__symbol {
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  font-weight: var(--wght-data-strong);
+  color: var(--ink-2);
+}
+
+.finder__coins {
+  margin-top: var(--space-2);
+}
+
+/* In capitals like every choice, but a coin keeps its case: wBTC and WBTC are two coins. */
+.finder__coin {
+  text-transform: none;
+}
+
+/* ---------- the answer */
+.finder__answer {
+  position: relative;
+  grid-column: 6 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-content: start;
+  column-gap: var(--gutter);
+  row-gap: var(--space-3);
+}
+
+.finder__answer::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--gutter) / -2);
+  border-left: var(--rule-hair) solid var(--ink-hair);
+}
+
+.finder__figure {
+  grid-column: 1 / -1;
+}
+
+.finder__figure .figure__before {
+  color: var(--ink-2);
+}
+
+.finder__where {
+  grid-column: 1 / -1;
+  margin-top: calc(var(--space-2) * -1);
+  font-family: var(--font-text);
+  font-size: var(--step-4);
+  font-style: italic;
+  line-height: var(--lh-deck);
+  color: var(--ink-2);
+}
+
+/* What the best place paid over the last month, beside today's rate. */
+.finder__month {
+  grid-column: 1 / -1;
+  margin-top: calc(var(--space-2) * -1);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+/* Our rating of the app the best place is on, under its name. */
+.finder__rating {
+  grid-column: 1 / -1;
+  margin-top: calc(var(--space-2) * -1);
+}
+
+/* A higher rate passed over because its pool is too full for the amount: one plain line. */
+.finder__skipped {
+  grid-column: 1 / -1;
+  margin-top: calc(var(--space-2) * -1);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  color: var(--ink-2);
+}
+
+.finder__app {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-head);
+  font-style: normal;
+  font-weight: var(--wght-head-heavy);
+  letter-spacing: var(--track-label);
+  color: var(--ink);
+  text-decoration-thickness: var(--rule);
+  text-underline-offset: 0.18em;
+}
+
+/* What the amount earns: the ask's answer, a pull figure under the coins. */
+.finder__earn {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--rule) solid var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--step-4);
+  font-style: italic;
+  line-height: var(--lh-deck);
+  color: var(--ink-2);
+}
+
+.finder__earned {
+  display: block;
+  margin-block: var(--space-1);
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-style: normal;
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  letter-spacing: var(--track-numerals);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.finder__usd {
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  font-style: normal;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.finder__split {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  --split-h: var(--space-3);
+}
+
+.finder__split-text {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  color: var(--ink-2);
+}
+
+.finder__go {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+/* The deposit button and "Share" side by side, wrapping on a narrow column. */
+.finder__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.finder__note {
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+/* The coin's notes: facts to read before depositing, across the answer under a hairline. */
+.finder__coin-notes {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) 0 0;
+  list-style: none;
+  border-top: var(--rule-hair) solid var(--ink-hair);
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+  color: var(--ink);
+  max-width: var(--measure);
+}
+
+.finder__coin-notes li {
+  position: relative;
+  padding-left: var(--space-4);
+}
+
+.finder__coin-notes li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: var(--bullet);
+  height: var(--bullet);
+  background: var(--blue);
+}
+
+/* ---------- every app's offer */
+.finder__offers {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.finder__offers-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-5);
+}
+
+/* In capitals like every head of the paper; the coin symbol keeps its case (.headline__keep). */
+.finder__offers-title {
+  font-family: var(--font-head);
+  font-size: var(--step-4);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+}
+
+.finder__key {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  color: var(--ink-2);
+}
+
+.finder__swatch {
+  display: inline-block;
+  width: var(--space-4);
+  height: var(--space-2);
+  margin-left: var(--space-3);
+}
+
+.finder__swatch--ink {
+  margin-left: 0;
+  background: var(--ink);
+}
+
+.finder__swatch--blue {
+  background: var(--blue);
+}
+
+.finder__swatch--sui {
+  background: var(--sui);
+}
+
+/* The rows of offers. */
+.offer__app {
+  display: grid;
+  grid-template-columns: var(--space-5) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-2);
+}
+
+.offer__rank {
+  grid-row: span 2;
+  align-self: start;
+  font-family: var(--font-head);
+  font-size: var(--step-4);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  font-variant-numeric: tabular-nums;
+  color: var(--blue);
+}
+
+.offer__name {
+  font-family: var(--font-head);
+  font-size: var(--step-3);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-deck);
+  letter-spacing: var(--track-label);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.offer__name:hover {
+  color: var(--blue-deep);
+}
+
+.offer__room {
+  grid-column: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--step-1);
+  color: var(--ink-2);
+}
+
+/* Under the room: what a side market is. */
+.offer__market {
+  flex-basis: 100%;
+}
+
+.offer__bar {
+  display: block;
+  padding-top: var(--space-3);
+  --split-h: var(--space-3);
+}
+
+.offer__part {
+  display: block;
+  line-height: calc(var(--step-3) * var(--lh-deck));
+}
+
+.offer__part--rewards {
+  color: var(--blue-deep);
+}
+
+.offer__part--growth {
+  color: var(--ink-2);
+}
+
+.offer__total {
+  font-size: var(--step-3);
+  font-weight: var(--wght-data-strong);
+  line-height: var(--lh-deck);
+  color: var(--ink);
+}
+
+.offer__total.is-best {
+  color: var(--blue);
+}
+
+.offer__figure {
+  display: block;
+  text-align: right;
+}
+
+/* What the app pays today, where a bonus is counted in part. */
+.offer__today {
+  display: block;
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+@media (max-width: 1439px) {
+  .finder__answer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1023px) {
+  .finder {
+    padding: var(--space-5);
+    row-gap: var(--space-5);
+  }
+
+  .finder__ask,
+  .finder__answer {
+    grid-column: 1 / -1;
+  }
+
+  .finder__answer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-top: var(--space-5);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .finder__answer::before {
+    content: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .finder {
+    margin-inline: calc(var(--space-2) * -1);
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .finder__scissors {
+    left: var(--space-4);
+  }
+
+  .finder__input {
+    font-size: var(--step-4);
+  }
+
+  .finder__answer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .finder__where {
+    font-size: var(--step-3);
+  }
+
+  /* Offers as entries: app and rate; the bar across; the parts and the room. */
+  .offers .listing__row {
+    padding-block: var(--space-2) var(--space-3);
+    row-gap: var(--space-1);
+  }
+
+  .offers .offer__app {
+    display: contents;
+  }
+
+  .offers .listing__cell .offer__rank,
+  .offers .listing__cell .offer__app .logo {
+    order: 1;
+    align-self: center;
+  }
+
+  /* Two digits wide for everyone, so the logos and names line up from 1 to 15. */
+  .offers .listing__cell .offer__rank {
+    min-width: 2ch;
+    font-size: var(--step-3);
+    text-align: right;
+  }
+
+  .offers .listing__cell .offer__name {
+    order: 1;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .offers .listing__cell .offer__figure {
+    order: 2;
+    margin-left: auto;
+  }
+
+  /* The bar runs from edge to edge: no square before it and no gap after it. */
+  .offers .listing__cell:nth-child(2) > .listing__in {
+    display: block;
+    flex-basis: 100%;
+    margin-inline: 0;
+    padding-left: 0;
+    background: none;
+  }
+
+  .offers .offer__bar {
+    padding-top: var(--space-1);
+  }
+
+  /* The room left stands on a line of its own, so a lone dot never opens a wrapped line. */
+  .offers .listing__cell .offer__room {
+    order: 30;
+    flex: 1 1 100%;
+  }
+
+  .offer__part {
+    display: inline;
+    line-height: var(--lh-data);
+  }
+}

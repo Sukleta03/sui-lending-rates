@@ -1,0 +1,59 @@
+/* Stamp: blue ink, a slight slant, uneven ink (a halftone screen over the solid). */
+.stamp {
+  width: var(--stamp-size);
+  aspect-ratio: 1;
+  color: var(--blue);
+  transform: rotate(-8deg);
+  /* Type sizes in the units of the stamp's 200-unit drawing (it scales with --stamp-size). */
+  --stamp-ring-type: 15px;
+  --stamp-text-type: 19px;
+}
+
+.stamp svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.stamp__edge {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+}
+
+.stamp__inner {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.stamp__ring {
+  fill: currentColor;
+  font-family: var(--font-data);
+  font-size: var(--stamp-ring-type);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: 0.12em;
+}
+
+.stamp__text {
+  fill: currentColor;
+  font-family: var(--font-head);
+  font-size: var(--stamp-text-type);
+  font-weight: var(--wght-head-heavy);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Pressed once when first seen: it lands, no bounce. */
+.stamp {
+  transition:
+    transform var(--dur-2) var(--ease-press),
+    opacity var(--dur-1) linear;
+}
+
+html.draw-ready .stamp:not(.is-drawn) {
+  opacity: 0;
+  transform: rotate(-8deg) scale(1.18);
+  transition: none;
+}

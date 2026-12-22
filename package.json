@@ -1,0 +1,39 @@
+{
+  "name": "sui-lending-rates",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Lending rate aggregator for Sui: supply and borrow rates, limits and risk parameters across protocols.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sukleta03/sui-lending-rates.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "snapshot": "node --env-file-if-exists=.env src/cli/snapshot.ts",
+    "export-site": "node --env-file-if-exists=.env src/cli/export-site.ts",
+    "history": "node --env-file-if-exists=.env src/cli/history.ts",
+    "profiles": "node --env-file-if-exists=.env src/cli/profiles.ts",
+    "migrate": "node --env-file-if-exists=.env src/cli/migrate.ts",
+    "collect": "node --env-file-if-exists=.env src/cli/collect.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@mysten/sui": "^3.1.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-socket": "^0.3.3",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

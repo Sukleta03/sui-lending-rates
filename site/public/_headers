@@ -1,0 +1,16 @@
+# Response headers for the static host (Cloudflare Pages reads this file; Netlify uses the same format).
+# Built scripts, styles and fonts carry a content hash in their names, so they never change.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The data files change after every collector pass and are not pages to show in search. Any site
+# may read them from a browser (they are public, CC BY 4.0: see /about).
+/*.json
+  Cache-Control: public, max-age=60
+  X-Robots-Tag: noindex
+  Access-Control-Allow-Origin: *
+
+# The pages' link previews, drawn anew by every build from its rates: a share card fetched now may
+# be a build behind, never older.
+/og/*
+  Cache-Control: public, max-age=3600

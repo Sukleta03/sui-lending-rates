@@ -1,0 +1,296 @@
+{
+ "checkpoint": 354404516,
+ "objectId": "0x3770ed2af038458498d1a5eb6f4baf4a1db9711a52b8cece46d6f5659e1529fe",
+ "type": "0x3777fbddf314316bb4b3618538255b09eff5460de094f5084f21edbeacbec9a8::vault_pool::VaultPool<0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC,0x582b755899267f8de4815ccca368fb424f228a946687a9491e7d8f724ab9f300::USDCVaultLPT::USDCVAULTLPT>",
+ "json": {
+  "id": "0x3770ed2af038458498d1a5eb6f4baf4a1db9711a52b8cece46d6f5659e1529fe",
+  "name": "USDC",
+  "allocations": {
+   "contents": [
+    {
+     "key": 255,
+     "value": {
+      "protocol_id": 255,
+      "can_supply": true,
+      "can_withdraw": true,
+      "deposited_amount": "96054260436",
+      "current_balance": "96585231076",
+      "last_sync_ms": "1796900201021",
+      "target_ratio_bps": "500",
+      "deposit_cap": "0",
+      "min_deposit": "0",
+      "dust_recorded_value": "0"
+     }
+    },
+    {
+     "key": 6,
+     "value": {
+      "protocol_id": 6,
+      "can_supply": true,
+      "can_withdraw": true,
+      "deposited_amount": "1342293812244",
+      "current_balance": "1352193235070",
+      "last_sync_ms": "1796898611558",
+      "target_ratio_bps": "7000",
+      "deposit_cap": "0",
+      "min_deposit": "0",
+      "dust_recorded_value": "0"
+     }
+    },
+    {
+     "key": 4,
+     "value": {
+      "protocol_id": 4,
+      "can_supply": true,
+      "can_withdraw": true,
+      "deposited_amount": "370940717392",
+      "current_balance": "378800440973",
+      "last_sync_ms": "1796898611558",
+      "target_ratio_bps": "2000",
+      "deposit_cap": "0",
+      "min_deposit": "0",
+      "dust_recorded_value": "0"
+     }
+    },
+    {
+     "key": 2,
+     "value": {
+      "protocol_id": 2,
+      "can_supply": true,
+      "can_withdraw": true,
+      "deposited_amount": "102698225278",
+      "current_balance": "104125714409",
+      "last_sync_ms": "1796898611558",
+      "target_ratio_bps": "500",
+      "deposit_cap": "0",
+      "min_deposit": "0",
+      "dust_recorded_value": "0"
+     }
+    },
+    {
+     "key": 5,
+     "value": {
+      "protocol_id": 5,
+      "can_supply": false,
+      "can_withdraw": false,
+      "deposited_amount": "0",
+      "current_balance": "1",
+      "last_sync_ms": "1796898611558",
+      "target_ratio_bps": "0",
+      "deposit_cap": "0",
+      "min_deposit": "0",
+      "dust_recorded_value": "0"
+     }
+    }
+   ]
+  },
+  "protocol_configs": {
+   "contents": [
+    {
+     "key": 6,
+     "value": {
+      "ids": [
+       "0x3770ed2af038458498d1a5eb6f4baf4a1db9711a52b8cece46d6f5659e1529fe",
+       "0xd4395f77a48f6d64af2008280c8dc06ee0fe69953a141e683935f6086d849177",
+       "0x41f3d76aee8b20e53f7d0d395fdc09e241e683c7bc5d0f69674b545ee42549df",
+       "0x53785858526d8ed3826cfc245b0fd53f16179036f38fc024c3851ef07b1538d7",
+       "0x7aca2c7d1aa11640f8de16c4b6a2c3a672eb69872eddd59ed22a073908840e1a"
+      ],
+      "values": [
+       "0"
+      ],
+      "type_bytes": {
+       "contents": [
+        {
+         "key": 0,
+         "value": "MHhmZTFkODkyOWQxM2IwMGFhZWNkNzY0MmRlYzFjNmQ0MWNhYjgyODgyYTFiMTM5ZWZhNDZiZjYxZGZkNjM4MGJmOjptYXJrZXRfdHlwZTo6TWFpbk1hcmtldA=="
+        },
+        {
+         "key": 1,
+         "value": "MHhkYmEzNDY3MmUzMGNiMDY1YjFmOTNlM2FiNTUzMTg3NjhmZDZmZWY2NmMxNTk0MmM5ZjdjYjg0NmUyZjkwMGU3Ojp1c2RjOjpVU0RD"
+        },
+        {
+         "key": 2,
+         "value": "ZmNmZDlhZmZiZTJiYjUyNTE0NGM5ZTdjMjhkYjU1ZDcxMzU1NTNmNDkyMTZhMWQ1MTg0YTJlMDgyNjU5OGZkMjo6Y3VycmVudF9lbnRyeTo6Q3VycmVudExlZ0F1dGg="
+        }
+       ]
+      },
+      "typed_ids": {
+       "contents": []
+      }
+     }
+    },
+    {
+     "key": 4,
+     "value": {
+      "ids": [
+       "0x3770ed2af038458498d1a5eb6f4baf4a1db9711a52b8cece46d6f5659e1529fe",
+       "0xbb4e2f4b6205c2e2a2db47aeb4f830796ec7c005f88537ee775986639bc442fe",
+       "0xa3582097b4c57630046c0c49a88bfc6b202a3ec0a9db5597c31765f7563755a8",
+       "0xf87a8acb8b81d14307894d12595541a73f19933f88e1326d5be349c7a6f7559c",
+       "0x62982dad27fb10bb314b3384d5de8d2ac2d72ab2dbeae5d801dbdb9efa816c80",
+       "0x1568865ed9a0b5ec414220e8f79b3d04c77acc82358f6e5ae4635687392ffbef"
+      ],
+      "values": [
+       "10"
+      ],
+      "type_bytes": {
+       "contents": [
+        {
+         "key": 0,
+         "value": ""
+        },
+        {
+         "key": 1,
+         "value": "MHhkYmEzNDY3MmUzMGNiMDY1YjFmOTNlM2FiNTUzMTg3NjhmZDZmZWY2NmMxNTk0MmM5ZjdjYjg0NmUyZjkwMGU3Ojp1c2RjOjpVU0RD"
+        },
+        {
+         "key": 2,
+         "value": "OWQ0MTNhYjlhZTZjYjU4YmExMTg5ZGU2NWFjMzliMjAxYTVhZGEzOTAxODg0MGVlODhlY2ZlMjVhODU2OTIzZTo6bmF2aV9lbnRyeTo6TmF2aUxlZ0F1dGg="
+        }
+       ]
+      },
+      "typed_ids": {
+       "contents": [
+        {
+         "key": "NTQ5ZThiNjkyNzBkZWZiZmFmZDRmOTRlMTdlYzQ0Y2RiZGQ5OTgyMGIzM2JkYTIyNzhkZWEzYjlhMzJkM2Y1NTo6Y2VydDo6Q0VSVA==",
+         "value": "0x7093cf7549d5e5b35bfde2177223d1050f71655c7f676a5e610ee70eb4d93b5c"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": 2,
+     "value": {
+      "ids": [
+       "0x3770ed2af038458498d1a5eb6f4baf4a1db9711a52b8cece46d6f5659e1529fe",
+       "0x84030d26d85eaa7035084a057f2f11f701b7e2e4eda87551becbc7c97505ece1",
+       "0x6ddfc6f9921e55998cbc2e68f78eba897981d79ac17f66c5277bc38954a2a3f8"
+      ],
+      "values": [
+       "7"
+      ],
+      "type_bytes": {
+       "contents": [
+        {
+         "key": 0,
+         "value": "MHhmOTViMDYxNDFlZDRhMTc0ZjIzOTQxNzMyM2JkZTNmMjA5Yjk3MmY1OTMwZDg1MjFlYTM4YTUyYWZmM2E2ZGRmOjpzdWlsZW5kOjpNQUlOX1BPT0w="
+        },
+        {
+         "key": 1,
+         "value": "MHhkYmEzNDY3MmUzMGNiMDY1YjFmOTNlM2FiNTUzMTg3NjhmZDZmZWY2NmMxNTk0MmM5ZjdjYjg0NmUyZjkwMGU3Ojp1c2RjOjpVU0RD"
+        },
+        {
+         "key": 2,
+         "value": "MTkxMzc1OWJhYzI3M2FjMDdjNjI1ZGJjZGM3YzljOGQwMjZiMGViYzk1Yjg2NGFhYzk0M2I0MmNjMmM4ZWQ1Mzo6c3VpbGVuZF9lbnRyeTo6U3VpbGVuZExlZ0F1dGg="
+        }
+       ]
+      },
+      "typed_ids": {
+       "contents": []
+      }
+     }
+    },
+    {
+     "key": 5,
+     "value": {
+      "ids": [
+       "0x3770ed2af038458498d1a5eb6f4baf4a1db9711a52b8cece46d6f5659e1529fe",
+       "0x01d9cf05d65fa3a9bb7163095139120e3c4e414dfbab153a49779a7d14010b93"
+      ],
+      "values": [
+       "6"
+      ],
+      "type_bytes": {
+       "contents": [
+        {
+         "key": 0,
+         "value": ""
+        },
+        {
+         "key": 1,
+         "value": "MHhkYmEzNDY3MmUzMGNiMDY1YjFmOTNlM2FiNTUzMTg3NjhmZDZmZWY2NmMxNTk0MmM5ZjdjYjg0NmUyZjkwMGU3Ojp1c2RjOjpVU0RD"
+        },
+        {
+         "key": 2,
+         "value": "YjVlZmNlODAwMjcwNTRjMDNkNmY5MjljY2Y4N2JlMWYwNTBhMzljNWU3YjNhN2JkNmZhNDY1ZWJmMDIyYzJlMjo6YWxwaGFsZW5kX2VudHJ5OjpBbHBoYUxlbmRMZWdBdXRo"
+        }
+       ]
+      },
+      "typed_ids": {
+       "contents": []
+      }
+     }
+    }
+   ]
+  },
+  "share_treasury": {
+   "id": "0x5dbacc69ad6d2b67896b8a300d7b68c23985f396043a7db77a3baeed6c429cc0",
+   "total_supply": {
+    "value": "1894894052886"
+   }
+  },
+  "asset_decimals": 6,
+  "paused": false,
+  "min_deposit": "1000000",
+  "deposit_cap": "5000000000000",
+  "supply_queue": "/wYEAg==",
+  "withdraw_queue": "/wQCBg==",
+  "fee_recipient": "0x24ce5d3bf7adc559befdf0e9a3f58e68853e5a4e4901f0f9a1bc336f75db8bb9",
+  "fee_recipient_shares": "4089629352",
+  "performance_fee_bps": "1000",
+  "management_fee_bps": "0",
+  "management_fee_cap_bps": "500",
+  "last_fee_collection_ms": "1796900217541",
+  "last_total_assets": "1931704621529",
+  "fee_accrual_state": {
+   "management_share_remainder": "0",
+   "performance_asset_remainder": "7000",
+   "performance_pending_assets": "0"
+  },
+  "acl": {
+   "roles": {
+    "contents": [
+     {
+      "key": "0x2adceab0ed88f01862c1712c1048846ab5eb73c54cdfcd5fbe51fe20518cfd3c",
+      "value": "1"
+     },
+     {
+      "key": "0x876eef9ae6ff65052be20dc89fd347df83838433c4e638e31e69efcff6736f46",
+      "value": "2"
+     },
+     {
+      "key": "0xbc4a58d074c089d117c2e3f6ba08c315daa60425abff1425ace1a50c4d0c33c7",
+      "value": "2"
+     },
+     {
+      "key": "0x24ce5d3bf7adc559befdf0e9a3f58e68853e5a4e4901f0f9a1bc336f75db8bb9",
+      "value": "1"
+     }
+    ]
+   },
+   "role_counts": {
+    "contents": [
+     {
+      "key": "1",
+      "value": "2"
+     },
+     {
+      "key": "2",
+      "value": "2"
+     }
+    ]
+   }
+  },
+  "last_rebalance_ms": "1796898611558",
+  "min_rebalance_interval_ms": "60000",
+  "min_rebalance_deviation_bps": "100",
+  "max_sync_deviation_bps": "100",
+  "max_accounted_value_gap_bps": "5",
+  "operation_in_progress": false,
+  "max_balance_age_ms": "7200000",
+  "min_shares": "100000",
+  "min_real_shares_guard": "100000"
+ }
+}

@@ -1,0 +1,41 @@
+[Unit]
+Description=Sui lending rates collector (reads the local node, writes its own database)
+After=network-online.target postgresql@16-rates.service
+Wants=network-online.target
+Requires=postgresql@16-rates.service
+RequiresMountsFor=/srv/sui-lending-rates
+
+[Service]
+Type=simple
+User=lendingrates
+Group=lendingrates
+WorkingDirectory=/srv/sui-lending-rates/app
+EnvironmentFile=/etc/sui-lending-rates/collector.env
+Environment=HOME=/srv/sui-lending-rates/app
+ExecStart=/srv/sui-lending-rates/node/bin/node src/cli/collect.ts
+Restart=always
+RestartSec=5
+
+# Small and out of the way of whatever else runs on the host.
+MemoryMax=1G
+CPUQuota=100%
+CPUWeight=20
+Nice=10
+
+# Isolation: read-only system, no home dirs, the database files out of sight. What else to hide
+# depends on the host: see host-isolation.conf.example.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=true
+ReadWritePaths=/srv/sui-lending-rates/app /srv/sui-lending-rates/run
+InaccessiblePaths=-/srv/sui-lending-rates/pgdata
+
+[Install]
+WantedBy=multi-user.target

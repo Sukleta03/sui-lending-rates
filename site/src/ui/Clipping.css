@@ -1,0 +1,38 @@
+/* Clipping: a coupon to cut out. The cut line is a dashed 1 px ink border; the scissors sit on it. */
+.clipping {
+  position: relative;
+  padding: var(--space-6);
+  background: var(--sheet);
+  border: var(--rule) dashed var(--ink);
+}
+
+.clipping__scissors {
+  position: absolute;
+  top: 0;
+  left: var(--space-6);
+  display: inline-flex;
+  padding-inline: var(--space-1);
+  background: var(--paper);
+  font-size: var(--step-4);
+  color: var(--ink);
+  transform: translateY(-50%);
+}
+
+.clipping__label {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+@media (max-width: 639px) {
+  .clipping {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .clipping__scissors {
+    left: var(--space-4);
+  }
+}

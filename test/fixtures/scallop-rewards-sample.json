@@ -1,0 +1,360 @@
+{
+ "capturedAtMs": 1796841051247,
+ "rewards": {
+  "incentiveConfig": {
+   "enabled": true,
+   "id": "0xdf5d04b4691cc67e82fd4db8394d89ff44823a9de29716c924f74bb4f11cc1f7",
+   "version": "3"
+  },
+  "incentivePoolEntries": [
+   {
+    "id": "0x98242014681e0957046a42e402e73c2514ef2e4d10022dcb93d6173e0cc02e2f",
+    "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "value": {
+     "max_stakes": "50000000000000000",
+     "min_stakes": "10000000000",
+     "points": {
+      "id": "0xe9c8aaf752492fc2fc5ea640547af8b649443697ffeef8736b545d1f96e66432",
+      "size": "4"
+     },
+     "points_list": [
+      "7016aae72cfc67f2fadf55769c0a7dd54291a583b63051a5ed71081cce836ac6::sca::SCA",
+      "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "aafc4f740de0dd0dde642a31148fb94517087052f19afb0f7bed1dc41a50c77b::scallop_sui::SCALLOP_SUI",
+      "5ca17430c1d046fae9edeaa8fd76c7b4193a00d764a0ecfa9418d733ad27bc1e::scallop_sca::SCALLOP_SCA"
+     ],
+     "pool_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+     "stakes": "723018633464117"
+    }
+   },
+   {
+    "id": "0x666f76d686cf2e3be64f5ddb277bfd16e87b481288cc77468e06ba379d20cfca",
+    "name": "bde4ba4c2e274a60ce15c1cfff9e5c42e41654ac8b6d906a57efa4bd3c29f47d::hasui::HASUI",
+    "value": {
+     "max_stakes": "10000000000000000",
+     "min_stakes": "10000000000",
+     "points": {
+      "id": "0x78b1efb4f8e8945c894b5b68280f767db2203cd5410584b867909bbf5acc9d76",
+      "size": "1"
+     },
+     "points_list": [
+      "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI"
+     ],
+     "pool_type": "bde4ba4c2e274a60ce15c1cfff9e5c42e41654ac8b6d906a57efa4bd3c29f47d::hasui::HASUI",
+     "stakes": "6213600934085"
+    }
+   },
+   {
+    "id": "0x009eb296a856a3947e0a2c33a34b41629863479aff2cdb0f8d874285efeda5eb",
+    "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+    "value": {
+     "max_stakes": "100000000000000",
+     "min_stakes": "10000",
+     "points": {
+      "id": "0x32186901ea765e2f9279ecd7273288205ced765713b1b849de5f538d15843844",
+      "size": "4"
+     },
+     "points_list": [
+      "7016aae72cfc67f2fadf55769c0a7dd54291a583b63051a5ed71081cce836ac6::sca::SCA",
+      "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "aafc4f740de0dd0dde642a31148fb94517087052f19afb0f7bed1dc41a50c77b::scallop_sui::SCALLOP_SUI",
+      "5ca17430c1d046fae9edeaa8fd76c7b4193a00d764a0ecfa9418d733ad27bc1e::scallop_sca::SCALLOP_SCA"
+     ],
+     "pool_type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+     "stakes": "386999603338"
+    }
+   },
+   {
+    "id": "0x6c8689fd020a705cf87ff27a6c01c92e386e602a6389c6d27ca7cd3223085ada",
+    "name": "e44df51c0b21a27ab915fa1fe2ca610cd3eaa6d9666fe5e62b988bf7f0bd8722::musd::MUSD",
+    "value": {
+     "max_stakes": "1000000000000000000",
+     "min_stakes": "10000000000",
+     "points": {
+      "id": "0x2178b480ba85d5d138e90fc961fc56029a71dbe33427cc3bc7f412d847332a3a",
+      "size": "2"
+     },
+     "points_list": [
+      "aafc4f740de0dd0dde642a31148fb94517087052f19afb0f7bed1dc41a50c77b::scallop_sui::SCALLOP_SUI",
+      "7bae0b3b7b6c3da899fe3f4af95b7110633499c02b8c6945110d799d99deaa68::mpoints::MPOINTS"
+     ],
+     "pool_type": "e44df51c0b21a27ab915fa1fe2ca610cd3eaa6d9666fe5e62b988bf7f0bd8722::musd::MUSD",
+     "stakes": "346538852112"
+    }
+   },
+   {
+    "id": "0x428b6ec7112c606251fc98410f65fb3d9871bdf91bc8ba5fa37f7e3bc911b400",
+    "name": "f22da9a24ad027cccb5f2d496cbe91de953d363513db08a3a734d361c7c17503::LOFI::LOFI",
+    "value": {
+     "max_stakes": "500000000000000000",
+     "min_stakes": "10000000000",
+     "points": {
+      "id": "0xfbf8265c6352278512416c273c948705e2fb519afa8757d7fb3922661c09e453",
+      "size": "1"
+     },
+     "points_list": [
+      "5ca17430c1d046fae9edeaa8fd76c7b4193a00d764a0ecfa9418d733ad27bc1e::scallop_sca::SCALLOP_SCA"
+     ],
+     "pool_type": "f22da9a24ad027cccb5f2d496cbe91de953d363513db08a3a734d361c7c17503::LOFI::LOFI",
+     "stakes": "0"
+    }
+   }
+  ],
+  "incentivePointEntries": [
+   {
+    "id": "0x8ec90936a392446734e15a8e8a61c7a055eb7faedd6fd24a56f66cbaee15b9ea",
+    "name": "7016aae72cfc67f2fadf55769c0a7dd54291a583b63051a5ed71081cce836ac6::sca::SCA",
+    "value": {
+     "base_weight": "250000000000",
+     "created_at": "1711382266",
+     "distributed_point": "5423200000000000",
+     "distributed_point_per_period": "2718295749",
+     "index": "16517259565",
+     "last_update": "1796840627",
+     "point_distribution_time": "10",
+     "points": "0",
+     "weighted_amount": "266061835222827"
+    }
+   },
+   {
+    "id": "0x064f590854004b33da415299d95f2797267129ee2d517d81dae025948356807f",
+    "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "value": {
+     "base_weight": "500000000000",
+     "created_at": "1712585261",
+     "distributed_point": "2107055860000000",
+     "distributed_point_per_period": "600900431",
+     "index": "1132014526",
+     "last_update": "1796840621",
+     "point_distribution_time": "10",
+     "points": "0",
+     "weighted_amount": "418397513598370"
+    }
+   },
+   {
+    "id": "0x9a846527236a8de8a8df26a87b3de76d1c70f4a4a7444348e62031d17adc12e3",
+    "name": "aafc4f740de0dd0dde642a31148fb94517087052f19afb0f7bed1dc41a50c77b::scallop_sui::SCALLOP_SUI",
+    "value": {
+     "base_weight": "250000000000",
+     "created_at": "1734372782",
+     "distributed_point": "1202521599148745",
+     "distributed_point_per_period": "8791520",
+     "index": "1265749992",
+     "last_update": "1796840622",
+     "point_distribution_time": "10",
+     "points": "0",
+     "weighted_amount": "265254355564116"
+    }
+   },
+   {
+    "id": "0xa7f0ce01fca5527c1e31bcd4e1f47ccebcf55aadaefd203761013a8612fae595",
+    "name": "5ca17430c1d046fae9edeaa8fd76c7b4193a00d764a0ecfa9418d733ad27bc1e::scallop_sca::SCALLOP_SCA",
+    "value": {
+     "base_weight": "250000000000",
+     "created_at": "1734372782",
+     "distributed_point": "11935130662445637",
+     "distributed_point_per_period": "1837862255",
+     "index": "9411842055",
+     "last_update": "1796840622",
+     "point_distribution_time": "10",
+     "points": "86998885596794",
+     "weighted_amount": "263125500227211"
+    }
+   },
+   {
+    "id": "0xa9336ac6bc6cce57e0aa778063555b8c13c8e475b9e580ba22341ce4ef52705a",
+    "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "value": {
+     "base_weight": "1000000000000",
+     "created_at": "1713794049",
+     "distributed_point": "294984825000000",
+     "distributed_point_per_period": "341779197",
+     "index": "1132757542",
+     "last_update": "1796840620",
+     "point_distribution_time": "10",
+     "points": "0",
+     "weighted_amount": "6213600934085"
+    }
+   },
+   {
+    "id": "0x951839ce2b930ebb56dc51b0e25b94a7caf75e8edec2671dcf6e274cb591dedf",
+    "name": "7016aae72cfc67f2fadf55769c0a7dd54291a583b63051a5ed71081cce836ac6::sca::SCA",
+    "value": {
+     "base_weight": "250000000000",
+     "created_at": "1728393897",
+     "distributed_point": "2200000000000000",
+     "distributed_point_per_period": "3737656655",
+     "index": "274747206067",
+     "last_update": "1796840628",
+     "point_distribution_time": "10",
+     "points": "0",
+     "weighted_amount": "156978209735"
+    }
+   },
+   {
+    "id": "0x32012be90291413d290c30b76c090618153d545ec3016fceab94b9c581cfa125",
+    "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "value": {
+     "base_weight": "500000000000",
+     "created_at": "1731936956",
+     "distributed_point": "40843000000000",
+     "distributed_point_per_period": "260370595",
+     "index": "6516267500",
+     "last_update": "1796840626",
+     "point_distribution_time": "10",
+     "points": "0",
+     "weighted_amount": "233652007603"
+    }
+   },
+   {
+    "id": "0xd3fab6f4f44064840f58d5f29965896873c3c9f81187a537015c7114d658b408",
+    "name": "aafc4f740de0dd0dde642a31148fb94517087052f19afb0f7bed1dc41a50c77b::scallop_sui::SCALLOP_SUI",
+    "value": {
+     "base_weight": "250000000000",
+     "created_at": "1734372782",
+     "distributed_point": "501962834854774",
+     "distributed_point_per_period": "7384998",
+     "index": "84842194517",
+     "last_update": "1796840622",
+     "point_distribution_time": "10",
+     "points": "0",
+     "weighted_amount": "158915528747"
+    }
+   },
+   {
+    "id": "0x872653ae8fa5c2912d172713473cddb11d1963ff0df196111858f09556745715",
+    "name": "5ca17430c1d046fae9edeaa8fd76c7b4193a00d764a0ecfa9418d733ad27bc1e::scallop_sca::SCALLOP_SCA",
+    "value": {
+     "base_weight": "250000000000",
+     "created_at": "1734372782",
+     "distributed_point": "16756554785731532",
+     "distributed_point_per_period": "2695531307",
+     "index": "12148797135784",
+     "last_update": "1796840622",
+     "point_distribution_time": "10",
+     "points": "127598365492640",
+     "weighted_amount": "156978209735"
+    }
+   },
+   {
+    "id": "0x603ebb20ee90ae6a03af35f6c8f4a0191f8b8fe6a64da69f9d0d58c7a025c107",
+    "name": "aafc4f740de0dd0dde642a31148fb94517087052f19afb0f7bed1dc41a50c77b::scallop_sui::SCALLOP_SUI",
+    "value": {
+     "base_weight": "250000000000",
+     "created_at": "1739960642",
+     "distributed_point": "25313023829759",
+     "distributed_point_per_period": "2103027",
+     "index": "1184381968",
+     "last_update": "1796840621",
+     "point_distribution_time": "10",
+     "points": "0",
+     "weighted_amount": "86646076838"
+    }
+   },
+   {
+    "id": "0x457e9c25e499269a2120036ced91f86241bea0c98441cde7766bb15e4be507c3",
+    "name": "7bae0b3b7b6c3da899fe3f4af95b7110633499c02b8c6945110d799d99deaa68::mpoints::MPOINTS",
+    "value": {
+     "base_weight": "1000000000000",
+     "created_at": "1742223833",
+     "distributed_point": "18001750000",
+     "distributed_point_per_period": "92322",
+     "index": "1004908846",
+     "last_update": "1796837883",
+     "point_distribution_time": "3600",
+     "points": "0",
+     "weighted_amount": "346522840769"
+    }
+   },
+   {
+    "id": "0x9eb97a9719d1cd4070cc809f29a3e1eea632d45148e43df2aceeb1b2d34dfe01",
+    "name": "5ca17430c1d046fae9edeaa8fd76c7b4193a00d764a0ecfa9418d733ad27bc1e::scallop_sca::SCALLOP_SCA",
+    "value": {
+     "base_weight": "250000000000",
+     "created_at": "1759840180",
+     "distributed_point": "1445242012578",
+     "distributed_point_per_period": "35609373",
+     "index": "1092412783",
+     "last_update": "1796840628",
+     "point_distribution_time": "10",
+     "points": "554580380185",
+     "weighted_amount": "0"
+    }
+   }
+  ],
+  "spools": [
+   {
+    "spool": {
+     "created_at": "1692352045",
+     "distributed_point": "3504532207243542",
+     "distributed_point_per_period": "0",
+     "id": "0x4f0ba970d3c11db05c8f40c64a15b6a33322db3702d634ced6536960ab6f3ee4",
+     "index": "1191219615",
+     "last_update": "1796767321",
+     "max_distributed_point": "3588112800000000",
+     "max_stakes": "100000000000000000",
+     "point_distribution_time": "10",
+     "stake_type": "efe8b36d5b2e43728cc323298626b83177803521d195cfb11e15b910e892fddf::reserve::MarketCoin<0000000000000000000000000000000000000000000000000000000000000002::sui::SUI>",
+     "stakes": "642926296196628"
+    },
+    "rewardsPool": {
+     "claimed_rewards": "3588112800000000",
+     "exchange_rate_denominator": "1",
+     "exchange_rate_numerator": "1",
+     "id": "0x162250ef72393a4ad3d46294c4e1bdfcb03f04c869d390e7efbfc995353a7ee9",
+     "rewards": "0",
+     "spool_id": "0x4f0ba970d3c11db05c8f40c64a15b6a33322db3702d634ced6536960ab6f3ee4"
+    },
+    "rewardsPoolType": "0xe87f1b2d498106a2c61421cec75b7b5c5e348512b0dc263949a0e7a3c256571a::rewards_pool::RewardsPool<0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI>"
+   },
+   {
+    "spool": {
+     "created_at": "1692352078",
+     "distributed_point": "3093313080000000",
+     "distributed_point_per_period": "397672671",
+     "id": "0x4ace6648ddc64e646ba47a957c562c32c9599b3bba8f5ac1aadb2ae23a2f8ca0",
+     "index": "237451336094",
+     "last_update": "1793959051",
+     "max_distributed_point": "3093313080000000",
+     "max_stakes": "100000000000000",
+     "point_distribution_time": "10",
+     "stake_type": "efe8b36d5b2e43728cc323298626b83177803521d195cfb11e15b910e892fddf::reserve::MarketCoin<5d4b302506645c37ff133b98c4b50a5ae14841659738d6d733d59d0d217a93bf::coin::COIN>",
+     "stakes": "133264943945"
+    },
+    "rewardsPool": {
+     "claimed_rewards": "3079241686295332",
+     "exchange_rate_denominator": "1",
+     "exchange_rate_numerator": "1",
+     "id": "0xf4268cc9b9413b9bfe09e8966b8de650494c9e5784bf0930759cfef4904daff8",
+     "rewards": "0",
+     "spool_id": "0x4ace6648ddc64e646ba47a957c562c32c9599b3bba8f5ac1aadb2ae23a2f8ca0"
+    },
+    "rewardsPoolType": "0xe87f1b2d498106a2c61421cec75b7b5c5e348512b0dc263949a0e7a3c256571a::rewards_pool::RewardsPool<0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI>"
+   },
+   {
+    "spool": {
+     "created_at": "1709447500",
+     "distributed_point": "1000000000",
+     "distributed_point_per_period": "100000000",
+     "id": "0xac1bb13bf4472a637c18c2415fb0e3c1227ea2bcf35242e50563c98215bd298e",
+     "index": "2000000000",
+     "last_update": "1789858629",
+     "max_distributed_point": "1000000000",
+     "max_stakes": "10000000000000000",
+     "point_distribution_time": "10",
+     "stake_type": "efe8b36d5b2e43728cc323298626b83177803521d195cfb11e15b910e892fddf::reserve::MarketCoin<06864a6f921804860930db6ddbe2e16acdf8504495ea7481637a1c8b9a8fe54b::cetus::CETUS>",
+     "stakes": "19864322568158"
+    },
+    "rewardsPool": {
+     "claimed_rewards": "1000000000",
+     "exchange_rate_denominator": "1",
+     "exchange_rate_numerator": "1",
+     "id": "0x6835c1224126a45086fc6406adc249e3f30df18d779ca4f4e570e38716a17f3f",
+     "rewards": "0",
+     "spool_id": "0xac1bb13bf4472a637c18c2415fb0e3c1227ea2bcf35242e50563c98215bd298e"
+    },
+    "rewardsPoolType": "0xe87f1b2d498106a2c61421cec75b7b5c5e348512b0dc263949a0e7a3c256571a::rewards_pool::RewardsPool<0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI>"
+   }
+  ]
+ }
+}

@@ -1,0 +1,325 @@
+/*
+ * RuledSlider: a slide rule. Figures over an engraved rule, tone bands and a second scale under
+ * it, a cursor (an ink post with a blue head) across both. The native input lies over the whole
+ * track, transparent; the drawing is inset by half a thumb on each side so the input's thumb and
+ * the cursor meet the same figures. Geometry inside the scale is the drawing's own (bespoke).
+ */
+.ruled {
+  --ruled-figures: 16px; /* a row of mono figures */
+  --ruled-engraving: 44px; /* the svg: ticks above the rule (0..22), bands under it (24..40) */
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.ruled__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.ruled__label {
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.ruled__value {
+  --flap-card: var(--ruled-ground, var(--paper));
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-weight: var(--wght-head);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.ruled__track {
+  position: relative;
+  min-height: var(--target);
+  margin-top: var(--space-2);
+}
+
+.ruled__scale {
+  position: relative;
+  margin-inline: calc(var(--thumb) / 2);
+  pointer-events: none;
+}
+
+.ruled__figures {
+  position: relative;
+  height: var(--ruled-figures);
+  line-height: var(--ruled-figures);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.ruled__figure {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  transform: translateX(-50%);
+}
+
+/* The figures at the ends stand inside the rule: the first from its mark, the last up to it. */
+.ruled__figure:first-child {
+  transform: translateX(-2px);
+}
+
+.ruled__figure:last-child:not(:first-child) {
+  transform: translateX(calc(-100% + 2px));
+}
+
+.ruled__figures--upper .ruled__figure {
+  color: var(--ink);
+  font-weight: var(--wght-data-strong);
+}
+
+.ruled__figures--lower .ruled__figure {
+  color: var(--blue-deep);
+}
+
+.ruled__engraving {
+  display: block;
+  width: 100%;
+  height: var(--ruled-engraving);
+  overflow: visible;
+}
+
+.ruled__tick {
+  stroke: var(--ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.ruled__tick--minor {
+  stroke: var(--ink-3);
+}
+
+.ruled__tick--scale {
+  stroke: var(--blue);
+}
+
+.ruled__rule {
+  stroke: var(--ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The run of the rule up to the value: the blue fill, a transform of the whole rule. */
+.ruled__fill {
+  fill: var(--blue);
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(var(--at));
+  transition: transform var(--dur-2) var(--ease-press);
+}
+
+/* Tone bands under the rule (watch in an ink hatch, tight in the risk red) and, in the same box, their words. */
+.ruled__zones,
+.ruled__zone-words {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--ruled-figures) + 24px);
+  height: 16px;
+}
+
+.ruled__zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--from) * 100%);
+  width: calc((var(--to) - var(--from)) * 100%);
+  border-top: var(--rule) solid currentColor;
+}
+
+/* A band at the end of the rule is drawn however short it is: it grows to the left. */
+.ruled__zone.is-last {
+  left: auto;
+  right: calc((1 - var(--to)) * 100%);
+  min-width: 6px;
+}
+
+.ruled__zone--watch {
+  color: var(--ink-2);
+  background: repeating-linear-gradient(-45deg, var(--ink-hair) 0 1px, transparent 1px 4px);
+}
+
+.ruled__zone--tight {
+  color: var(--red);
+  background: repeating-linear-gradient(-45deg, var(--red-hair) 0 1px, transparent 1px 4px);
+  border-top-width: var(--rule-heavy);
+}
+
+.ruled__zone-word {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: 50%;
+  padding-inline: var(--space-1);
+  transform: translate(var(--space-1), -50%);
+  background: var(--ruled-ground, var(--paper));
+  font-weight: var(--wght-data-strong);
+  line-height: 1.2;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ruled__zone-word--watch {
+  color: var(--ink-2);
+}
+
+.ruled__zone-word--tight {
+  color: var(--red-deep);
+}
+
+/* With a second scale, its figures hang under the bands. */
+.ruled--scaled .ruled__figures--lower {
+  margin-top: calc(var(--space-1) * -1);
+}
+
+/* The cursor: an ink post with a blue head across both scales, moved by transform. */
+.ruled__rail {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+}
+
+/* The post starts under the figures (its head over the ticks, never over a figure). */
+.ruled__cursor {
+  position: absolute;
+  top: calc(var(--ruled-figures) + var(--space-3));
+  bottom: calc(var(--space-1) * -1);
+  left: 0;
+  width: var(--rule-heavy);
+  margin-left: calc(var(--rule-heavy) / -2);
+  background: var(--ink);
+  transform: translateX(calc(var(--at) * 100cqw));
+  transition: transform var(--dur-2) var(--ease-press);
+}
+
+.ruled__cursor::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-2) * -1);
+  left: 50%;
+  width: var(--space-4);
+  height: var(--space-3);
+  margin-left: calc(var(--space-4) / -2);
+  background: var(--blue);
+  transition: transform var(--dur-1) var(--ease-press);
+}
+
+/* With a lower scale the post stops on the bands: it never crosses a figure, top or bottom. */
+.ruled--scaled .ruled__cursor {
+  bottom: calc(var(--ruled-figures) - var(--space-1));
+}
+
+.ruled.is-dragging .ruled__cursor,
+.ruled.is-dragging .ruled__fill {
+  transition: none;
+}
+
+.ruled.is-dragging .ruled__cursor::before {
+  transform: translateY(var(--rule-heavy));
+}
+
+/* The native input: over the whole track, transparent; its thumb as wide as the inset. */
+.ruled__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+  opacity: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.ruled__input::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.ruled__input::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.ruled__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--thumb);
+  height: var(--target);
+  border: 0;
+  border-radius: 0;
+}
+
+.ruled__input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--target);
+  border: 0;
+  border-radius: 0;
+}
+
+/* Focus: the ring goes round the whole rule (the input itself is invisible). */
+.ruled__track:has(.ruled__input:focus-visible) {
+  outline: var(--focus-ring) solid var(--blue);
+  outline-offset: var(--focus-gap);
+}
+
+.ruled__track:has(.ruled__input:focus-visible) .ruled__cursor::before {
+  background: var(--blue-deep);
+}
+
+.ruled__track:hover .ruled__cursor::before {
+  background: var(--blue-deep);
+}
+
+.ruled__legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.ruled__legend-key {
+  width: var(--space-3);
+  border-top: var(--rule) solid var(--blue);
+}
+
+.ruled.is-disabled {
+  color: var(--ink-3);
+}
+
+.ruled.is-disabled .ruled__figures--upper .ruled__figure,
+.ruled.is-disabled .ruled__value {
+  color: var(--ink-2);
+}
+
+.ruled.is-disabled .ruled__fill,
+.ruled.is-disabled .ruled__cursor::before {
+  fill: var(--ink-3);
+  background: var(--ink-3);
+}
+
+.ruled.is-disabled .ruled__cursor {
+  background: var(--ink-3);
+}
+
+.ruled.is-disabled .ruled__input {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruled__cursor,
+  .ruled__fill,
+  .ruled__cursor::before {
+    transition: none;
+  }
+}

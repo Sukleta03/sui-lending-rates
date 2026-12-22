@@ -1,0 +1,163 @@
+/* LoanAgainst: the loan calculator and the app-and-coin cells (see LoanAgainst.tsx). */
+
+.loan {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5);
+  background: var(--sheet);
+  border-top: var(--rule-heavy) solid var(--ink);
+  border-bottom: var(--rule) solid var(--ink);
+}
+
+.loan__title {
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  color: var(--ink);
+}
+
+.loan__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 20rem));
+  gap: var(--space-5);
+}
+
+.loan__ask {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.loan__label {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.loan__field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  border-bottom: var(--rule-heavy) solid var(--ink);
+  transition: border-color var(--dur-1) var(--ease-ink);
+}
+
+.loan__field:focus-within {
+  border-bottom-color: var(--blue);
+}
+
+/* The site's focus ring, drawn round the whole field instead of the input. */
+.loan__field:has(.loan__input:focus-visible) {
+  outline: var(--focus-ring) solid var(--blue);
+  outline-offset: var(--focus-gap);
+  border-radius: var(--radius);
+}
+
+.loan__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: calc(var(--target) + var(--space-2));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink);
+}
+
+.loan__input:focus-visible {
+  outline: none;
+}
+
+.loan__unit {
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  font-weight: var(--wght-data-strong);
+  color: var(--ink-2);
+}
+
+.loan__app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+}
+
+/* As in the coins' tables: on touch the link's target stays off the name above, and on phones the rate keeps the first line. */
+@media (pointer: coarse) {
+  .loan__app {
+    row-gap: var(--space-3);
+  }
+}
+
+@media (max-width: 639px) {
+  .ctable .loan__app {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+.loan__coin {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  color: var(--ink-2);
+}
+
+/* The tabs set capitals; wBTC and WBTC are different coins. */
+.loan__choice {
+  text-transform: none;
+}
+
+/* Phones only: elsewhere the column's heading says it. */
+.loan__per {
+  display: none;
+}
+
+.loan__refusal {
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+@media (max-width: 639px) {
+  .loan {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .loan__fields {
+    gap: var(--space-3);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .loan__input {
+    font-size: var(--step-4);
+  }
+
+  /* "You get $26.76" is wide: "a year" goes under it, and the way into the app under the name, on every row alike. */
+  .loan .loan__open {
+    flex-basis: 100%;
+  }
+
+  .loan__per {
+    display: block;
+    text-align: right;
+    font-size: var(--step-1);
+    font-weight: var(--wght-data);
+    color: var(--ink-2);
+  }
+}

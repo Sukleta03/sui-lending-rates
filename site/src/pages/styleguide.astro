@@ -1,0 +1,469 @@
+---
+/**
+ * /styleguide: every part of the paper in every state, for whoever works on the pages. Not indexed,
+ * not in the menu. Figures are the build's real rates and history.
+ */
+import { LENDING_APPS } from '../core/data/apps.ts';
+import { buildTimeEpoch, buildTimeHistory, buildTimeProfiles, buildTimeRates } from '../core/data/build.ts';
+import { hrefOfGroup } from '../core/data/strategy.ts';
+import { batteryOfLevel } from '../core/views/apps/battery.ts';
+import { FOOTER_LINES, liveBadgeView, SITE_NAME } from '../core/views/chrome.ts';
+import { COMING_NEXT, HERO, RISKS } from '../core/views/home/copy.ts';
+import Wordmark from '../components/Wordmark.astro';
+import Paper from '../layouts/Paper.astro';
+import { familySeries, tickerFamilies } from '../lib/edition.ts';
+import { providePageRates } from '../lib/page-rates.ts';
+import { Annotation, PenNote } from '../ui/Annotation.tsx';
+import Clipping from '../ui/Clipping.tsx';
+import EditionBar from '../ui/EditionBar.tsx';
+import Flap from '../ui/Flap.tsx';
+import HealthMark from '../ui/HealthMark.tsx';
+import Pictogram from '../ui/home/Pictograms.tsx';
+import { Icon } from '../ui/Icon.tsx';
+import { ICONS, type IconName } from '../ui/icons.ts';
+import { InkButton, JumpLink } from '../ui/Links.tsx';
+import { LiveBadgeFace, LiveMark } from '../ui/LiveBadge.tsx';
+import { HEALTH_NOTE } from '../ui/home/TopLoops.tsx';
+import { AppIcon, CoinIcon, LogoRow } from '../ui/Logo.tsx';
+import Notice from '../ui/Notice.tsx';
+import Sparkline from '../ui/Sparkline.tsx';
+import SplitBar from '../ui/SplitBar.tsx';
+import Stamp from '../ui/Stamp.tsx';
+import { FlapDemo, LoopDemo, SliderDemo, TableDemo, TabsDemo } from '../ui/styleguide/Demos.tsx';
+import { AppsDemo, EarnDemo, VaultsDemo } from '../ui/styleguide/SectionDemos.tsx';
+import Crumbs from '../ui/Crumbs.tsx';
+import Figure from '../ui/Figure.tsx';
+import '../ui/styleguide/Styleguide.css';
+import Ticker from '../ui/Ticker.tsx';
+import TrustBlocks from '../ui/TrustBlocks.tsx';
+import { Deck, Headline, Kicker } from '../ui/Type.tsx';
+
+const rates = buildTimeRates();
+const profiles = buildTimeProfiles();
+providePageRates(rates);
+const epoch = buildTimeEpoch();
+const history = buildTimeHistory();
+const series = history ? familySeries(rates, history) : {};
+const families = tickerFamilies(rates);
+const lead = families[0]!;
+const leadRow = lead.rows[0]!;
+const second = families[1] ?? lead;
+const stableSeries = series[lead.group.id]?.points ?? null;
+const now = rates.updatedAtMs;
+const leadHref = hrefOfGroup(lead.group);
+
+// Each ink by day and in the night edition (tokens.css); the swatch shows the edition on screen.
+const colours = [
+  ['--paper', '#EEF2F5 · night #0C1522', 'The ground of every page.'],
+  ['--sheet', '#F8FAFB · night #121E2E', 'A lighter sheet: tables, boxed panels, the running head.'],
+  ['--ink', '#0A1524 · night #E3E9EF', 'The black plate: text and rules.'],
+  ['--ink-2', '#44546A · night #9FADBE', 'Secondary text (6.8:1 on paper, 8:1 at night).'],
+  ['--ink-3', '#7C8A9C · night #6F7E91', 'Not for text: ticks, disabled strokes.'],
+  ['--blue', '#1463DB · night #5AA2FF', 'The spot ink: links, key data, the highlighter.'],
+  ['--blue-deep', '#0D4FB8 · night #8CC0FF', 'Blue small type on blue tints.'],
+  ['--blue-20', '#D5E5FB · night #183660', 'The highlighter band, selected rows.'],
+  ['--blue-08', '#EAF2FD · night #112036', 'Hover wash, chart grounds.'],
+  ['--sui', '#4DA2FF', 'The lighter spot: halftones, accents on the ink band.'],
+  ['--red', '#E03A24 · night #FF6B55', 'Risk only: rules, marks, large type.'],
+  ['--red-deep', '#B42C19 · night #FF8F7D', 'Risk type at small sizes.'],
+  ['--red-10', '#FBE4E0 · night #301B1C', 'Risk tint.'],
+  ['--ink-hair', 'ink 25 % · night 24 %', 'Hairlines: rows, column rules.'],
+  ['--reverse', 'ink · night #1A3358', 'The reverse: the ticker band, a pressed tab, callouts. Stays dark at night.'],
+  ['--on-reverse', 'paper · night #EEF2F5', 'Type on the reverse.'],
+];
+
+const steps = [
+  ['--step-lead', 'clamp(120, 17vw, 260)', 'Front-page lead numerals', 'head', `${leadRow.aprText}%`],
+  ['--step-7', '120 px', 'Section fronts; the nameplate is lettered (Wordmark)', 'wordmark', SITE_NAME],
+  ['--step-6', '64 px', 'Secondary numerals, big heads', 'head', lead.group.title],
+  ['--step-5', '36 px', 'Story heads, section heads', 'head', second.group.title],
+  ['--step-4', '24 px', 'Decks m, brief heads', 'deck', lead.group.blurb],
+  ['--step-3', '18 px', 'Running text (17 on phones)', 'text', HERO.lead],
+  ['--step-2', '13 px', 'Mono data, captions, cells', 'data', `${leadRow.title} ${leadRow.aprText}% ${leadRow.leverageText} ${leadRow.healthText}`],
+  ['--step-1', '11 px', 'Mono labels, kickers, edition line', 'label', 'Epoch 1336 edition'],
+];
+
+const motion = [
+  ['--ease-press', 'cubic-bezier(.7, 0, .2, 1)', 'Mechanical and decisive: plates, wipes, flaps.'],
+  ['--ease-ink', 'cubic-bezier(.4, 0, .1, 1)', 'Ink spreading: strokes drawing, bars filling.'],
+  ['--dur-1', '90 ms', 'Hover and press feedback.'],
+  ['--dur-2', '180 ms', 'Small state changes, the running head.'],
+  ['--dur-3', '360 ms', 'Entrances, each column of the page wipe.'],
+  ['--dur-4', '720 ms', 'Strokes that draw, charts.'],
+  ['--dur-flap', '76 ms', 'One flap of a split-flap character.'],
+  ['--stagger-flap', '36 ms', 'Between the characters of a flapping word.'],
+  ['--stagger', '40 ms', 'Between wipe columns and listed items.'],
+  ['--plate-offset', '7 px', 'How far the plates sit out of register at first.'],
+  ['--dur-plates', '320 ms', 'The plates sliding into register.'],
+  ['--delay-plates', '40 ms', 'Load: the lead figure\u2019s plates start (0\u2013360 ms).'],
+  ['--delay-rattle', '380 ms', 'Load: the lead figure\u2019s digits rattle (CSS, before scripts).'],
+  ['--delay-tape', '760 ms', 'Load: the ticker tape comes in last.'],
+  ['--spark-run', '60', 'Px a second the sparkline\u2019s rate line runs at 100 % APR.'],
+  ['--p (data-scrub)', '0\u20131', 'Scroll progress of a scrubbed drawing (runtime.ts); 1 without scripts.'],
+];
+
+const halftones = ['press-ht-blue-light', 'press-ht-blue', 'press-ht-blue-dense', 'press-ht-sui', 'press-ht-ink-light', 'press-ht-ink', 'press-ht-red-light', 'press-ht-red'];
+const coins = ['USDC', 'USDT', 'USDSUI', 'SUI', 'vSUI', 'sSUI', 'WAL', 'DEEP', 'xBTC', 'wBTC', 'hBTC'];
+const apps = Object.keys(LENDING_APPS);
+const icons = Object.keys(ICONS) as IconName[];
+const risk = RISKS[0]!;
+---
+
+<Paper title={`Styleguide | ${SITE_NAME}`} description={`The parts of the ${SITE_NAME} paper.`} index={false} section="none" rates={rates}>
+  <div class="frame sg">
+    <header class="sg-section">
+      <Kicker>Styleguide</Kicker>
+      <Headline level={1} size="lead">The paper's parts</Headline>
+      <Deck size="l">Every primitive of the press edition in each of its states, set with the build's own figures.</Deck>
+    </header>
+
+    <section class="sg-section" aria-labelledby="sg-colour">
+      <h2 id="sg-colour">Inks and paper</h2>
+      <div class="sg-grid">
+        {
+          colours.map(([name, value, use]) => (
+            <div class="sg-cell">
+              <span class="sg-swatch" style={`background: var(${name})`} />
+              <span class="sg-code">{name}</span>
+              <span class="sg-label">{value}</span>
+              <span class="sg-note">{use}</span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-type">
+      <h2 id="sg-type">Type</h2>
+      <p class="sg-intro">Sofia Sans Extra Condensed for heads and numerals, Newsreader for text and italic decks, IBM Plex Mono for data. Figures are tabular everywhere.</p>
+      <div>
+        {
+          steps.map(([name, size, use, face, sample]) => (
+            <div class="sg-type">
+              <div>
+                <p class="sg-code">{name}</p>
+                <p class="sg-label">{size}</p>
+                <p class="sg-note">{use}</p>
+              </div>
+              {face === 'head' && (
+                <p class="sg-figure" style={`font-size: var(${name}); text-transform: ${name === '--step-7' ? 'uppercase' : 'none'}`}>
+                  {sample}
+                </p>
+              )}
+              {face === 'wordmark' && (
+                <div class="sg-wordmark">
+                  <Wordmark crop />
+                </div>
+              )}
+              {face === 'deck' && <Deck size="m">{sample}</Deck>}
+              {face === 'text' && <p class="prose">{sample}</p>}
+              {face === 'data' && <p class="mono">{sample}</p>}
+              {face === 'label' && <p class="label">{sample}</p>}
+            </div>
+          ))
+        }
+      </div>
+      <div class="sg-grid sg-grid--wide">
+        <div class="sg-cell">
+          <p class="sg-label">Kickers: blue, ink, risk</p>
+          <Kicker>{lead.group.name} · {leadRow.tag}</Kicker>
+          <Kicker tone="ink">{lead.group.name}</Kicker>
+          <Kicker tone="risk">{risk.title}</Kicker>
+        </div>
+        <div class="sg-cell">
+          <p class="sg-label">Headlines: section, story (caps: a family), brief (a loop: as written)</p>
+          <Headline level={3} size="section">{lead.group.title}</Headline>
+          <Headline level={3} size="story" caps>{second.group.title}</Headline>
+          <Headline level={3} size="brief">{leadRow.title}</Headline>
+        </div>
+        <div class="sg-cell">
+          <p class="sg-label">Decks: s, m, l</p>
+          <Deck size="s">{second.group.blurb}</Deck>
+          <Deck size="m">{second.group.blurb}</Deck>
+          <Deck size="l">{second.group.blurb}</Deck>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-spacing">
+      <h2 id="sg-spacing">Spacing</h2>
+      <div class="sg-grid sg-grid--wide">
+        <div class="sg-cell">
+          <p class="sg-label">Space: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128</p>
+          <div class="sg-space">
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <span style={`width: var(--space-${n}); height: var(--space-${n})`} />)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-motion">
+      <h2 id="sg-motion">Motion</h2>
+      <div>
+        {
+          motion.map(([name, value, use]) => (
+            <div class="sg-type">
+              <p class="sg-code">{name}</p>
+              <p class="sg-note">
+                <span class="mono">{value}</span> · {use}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-flap">
+      <h2 id="sg-flap">Flaps</h2>
+      <div class="sg-grid sg-grid--wide">
+        <div class="sg-cell">
+          <p class="sg-label">Static (as printed, no script)</p>
+          <p class="sg-figure" style="font-size: var(--step-6)"><Flap value={`${second.rows[0]?.aprText ?? leadRow.aprText}%`} cut className="flap--head" /></p>
+        </div>
+        <div class="sg-cell">
+          <p class="sg-label">Rattle on first view (mount="view"), with plates</p>
+          <p class="sg-figure" style="font-size: var(--step-6)"><Flap client:visible value={`${leadRow.aprText}%`} mount="view" plates cut className="flap--head" /></p>
+        </div>
+        <div class="sg-cell">
+          <p class="sg-label">Data size, in a sentence</p>
+          <p class="mono">Max APR <Flap value={`${leadRow.aprText}%`} className="flap--data" /> at <Flap value={leadRow.leverageText} className="flap--data" /></p>
+        </div>
+      </div>
+      <p class="sg-label">Change of value: one flap per character, left to right</p>
+      <FlapDemo client:visible />
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-edition">
+      <h2 id="sg-edition">Edition line, live badge, ticker</h2>
+      <EditionBar epoch={epoch} />
+      <div class="sg-grid sg-grid--wide">
+        <div class="sg-cell">
+          <p class="sg-label">Before the clock starts (server, no script)</p>
+          <LiveBadgeFace badge={liveBadgeView(rates.updatedAtMs, null)} />
+        </div>
+        <div class="sg-cell">
+          <p class="sg-label">Fresh: the age of the rates, the fuse burning</p>
+          <LiveBadgeFace badge={liveBadgeView(rates.updatedAtMs, now + 42_000)} />
+        </div>
+        <div class="sg-cell">
+          <p class="sg-label">Stale: a dated snapshot</p>
+          <LiveBadgeFace badge={liveBadgeView(rates.updatedAtMs, now + 86_400_000)} />
+        </div>
+        <div class="sg-cell">
+          <p class="sg-label">Live mark: waiting, live, stale (clock)</p>
+          <p class="sg-legend">
+            <span><LiveMark state="waiting" /> waiting</span>
+            <span><LiveMark state="live" /> live</span>
+            <span><LiveMark state="stale" /> stale</span>
+          </p>
+        </div>
+        <div class="sg-cell">
+          <p class="sg-label">Health mark: three blocks, the word for screen readers</p>
+          <p class="sg-legend">
+            {(['calm', 'watch', 'tight'] as const).map((tone) => (
+              <span>
+                <HealthMark tone={tone} word />
+              </span>
+            ))}
+          </p>
+        </div>
+      </div>
+      <p class="sg-label">Ticker: pauses on hover and focus; Tab reaches the static list</p>
+      <Ticker client:visible label="Ticker specimen" />
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-pencil">
+      <h2 id="sg-pencil">Blue pencil</h2>
+      <div class="sg-grid sg-grid--wide">
+        <div class="sg-cell">
+          <p class="sg-label">Pen note over a table head (risk ink)</p>
+          <p class="mono" style="margin-top: var(--space-8); text-align: right">
+            <span style="position: relative; display: inline-block">
+              HEALTH AT MAX
+              <PenNote text={HEALTH_NOTE} tone="risk" delay={200} />
+            </span>
+          </p>
+        </div>
+        <div class="sg-cell">
+          <p class="sg-label">Arrows: down-right, down-left, up-right, up-left</p>
+          <div class="sg-arrows">
+            {(['down-right', 'down-left', 'up-right', 'up-left'] as const).map((direction, i) => (
+              <div class="sg-arrow">
+                <Annotation kind="arrow" direction={direction} delay={i * 120} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-halftone">
+      <h2 id="sg-halftone">Halftones (45°)</h2>
+      <div class="sg-grid">
+        {
+          halftones.map((id) => (
+            <div class="sg-cell">
+              <svg class="sg-halftone" aria-hidden="true">
+                <rect width="100%" height="100%" fill={`url(#${id})`} />
+              </svg>
+              <span class="sg-code">#{id}</span>
+            </div>
+          ))
+        }
+      </div>
+      <div class="sg-grid">
+        {
+          [0, 1, 2, 3].map((index) => (
+            <div class="sg-cell">
+              <span style="width: var(--space-9); height: var(--space-9); display: block">
+                <Pictogram index={index} />
+              </span>
+              <span class="sg-note">{RISKS[index]?.title}</span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-table">
+      <h2 id="sg-table">Listing tables</h2>
+      <p class="sg-intro">Columns in twelfths, a sticky head that keeps its rule, sort by head click (the arrow hangs outside the words), rows slide to their places as opaque plates (FLIP), one highlighter band behind the whole row on hover and focus while the APR flaps once, a press adds an ink rule. The row is one link. Phones: listed entries of three lines.</p>
+      <TableDemo client:visible />
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-charts">
+      <h2 id="sg-charts">Charts and bars</h2>
+      <div class="sg-grid sg-grid--wide">
+        <div class="sg-cell"><p class="sg-label">Ready</p><Sparkline points={stableSeries} days={90} title={leadRow.title} idPrefix="sg-spark-ready" /></div>
+        <div class="sg-cell"><p class="sg-label">Loading</p><Sparkline points={undefined} title={leadRow.title} idPrefix="sg-spark-loading" /></div>
+        <div class="sg-cell"><p class="sg-label">Failed</p><Sparkline points={null} title={leadRow.title} idPrefix="sg-spark-failed" /></div>
+        <div class="sg-cell"><p class="sg-label">Empty</p><Sparkline points={[]} title={leadRow.title} idPrefix="sg-spark-empty" /></div>
+      </div>
+      <div class="sg-grid sg-grid--wide">
+        <div class="sg-cell">
+          <p class="sg-label">Split: interest and bonus rewards</p>
+          <SplitBar parts={[{ key: 'interest', value: 0.208 }, { key: 'rewards', value: 0.0244 }]} scale={0.2324} />
+        </div>
+        <div class="sg-cell">
+          <p class="sg-label">Split with a third part, on a common scale</p>
+          <SplitBar parts={[{ key: 'interest', value: 0.05 }, { key: 'rewards', value: 0.0334 }, { key: 'third', value: 0.02 }]} scale={0.2324} />
+        </div>
+        <div class="sg-cell">
+          <p class="sg-label">Interest only</p>
+          <SplitBar parts={[{ key: 'interest', value: 0.1103 }, { key: 'rewards', value: 0 }]} scale={0.2324} />
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-figures">
+      <h2 id="sg-figures">Big figures</h2>
+      <p class="sg-intro">One split-flap figure in four sizes: lead (the front page), section (a family's head and the loop's net APR), story and brief. Plates slide into register on load; a negative figure prints in the risk red.</p>
+      <div class="sg-grid sg-grid--wide">
+        <div class="sg-cell"><p class="sg-label">Section, with plates</p><Figure value={leadRow.aprText} label={leadRow.aprText + '%'} before="Up to" size="section" plates /></div>
+        <div class="sg-cell"><p class="sg-label">Story</p><Figure value={second.rows[0]?.aprText ?? leadRow.aprText} size="story" /></div>
+        <div class="sg-cell"><p class="sg-label">Brief</p><Figure value={lead.rows[1]?.aprText ?? leadRow.aprText} size="brief" /></div>
+        <div class="sg-cell"><p class="sg-label">Risk: below zero</p><Figure value="-1.20" label="-1.20%" size="story" risk /></div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-market">
+      <h2 id="sg-market">Family market: tabs, crumbs</h2>
+      <p class="sg-intro">Filters are section tabs: an ink plate slides to the pressed one (aria-pressed buttons in a labelled group); the coin you hold is a row of chips.</p>
+      <Crumbs crumbs={[{ label: 'Loops', href: '/' }, { label: lead.group.title, href: leadHref }, { label: leadRow.title, href: null }]} label="Breadcrumbs" separator="›" />
+      <TabsDemo client:visible />
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-loop">
+      <h2 id="sg-loop">Loop page drawings</h2>
+      <p class="sg-intro">The slide rule (arrows ±0.1, Page keys ±1, Home and End), the money path with its coins in transit (more and faster with leverage, still under reduced motion), the result as a printed waterfall bar with its ledger, and the history as a halftone with a real axis, the average as a dashed rule, highest and lowest labelled, one pen note on the latest day, gaps left open. The history's loading, failed and empty states are the article's message box.</p>
+      <LoopDemo client:visible />
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-sections">
+      <h2 id="sg-sections">Rates table, funds, directory</h2>
+      <p class="sg-intro">The section pages' own drawings. Deposit rates: the finder's coin over 90 days as 7-day averages, one app in focus in blue with its last figure at its end, the others a faint ground (hover or arrow keys read a day). Vaults: every vault on one plate of rate against size (log), names placed where they fit; allocations as one stacked bar in the inks with idle left bare. Apps: money held over a year as a halftone area with its first and last day under it; who signs as k of n keys.</p>
+      <EarnDemo client:visible />
+      <VaultsDemo client:visible />
+      <AppsDemo client:visible profiles={profiles} />
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-controls">
+      <h2 id="sg-controls">Controls and links</h2>
+      <SliderDemo client:visible />
+      <div class="sg-grid sg-grid--wide">
+        <div class="sg-cell">
+          <p class="sg-label">Jump line: rest, hover, press</p>
+          <JumpLink href={leadHref}>{lead.group.title}</JumpLink>
+          <JumpLink href={leadHref} className="is-hover">{lead.group.title}</JumpLink>
+          <JumpLink href={leadHref} className="is-active is-hover">{lead.group.title}</JumpLink>
+        </div>
+        <div class="sg-cell">
+          <p class="sg-label">Ink button: rest, hover, press</p>
+          <InkButton href="/earn">Deposit rates</InkButton>
+          <InkButton href="/earn" className="is-hover">Deposit rates</InkButton>
+          <InkButton href="/earn" className="is-active is-hover">Deposit rates</InkButton>
+        </div>
+        <div class="sg-cell">
+          <p class="sg-label">Ink button to another site: rest, hover (new tab, noopener)</p>
+          <InkButton href={LENDING_APPS.navi.url} external>Open NAVI</InkButton>
+          <InkButton href={LENDING_APPS.navi.url} external className="is-hover">Open NAVI</InkButton>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-boxes">
+      <h2 id="sg-boxes">Notices, clippings, the stamp, trust</h2>
+      <div class="sg-grid sg-grid--wide">
+        <Notice number={1} title={risk.title}>
+          <Pictogram slot="picture" index={0} />
+          <p>{risk.text}</p>
+        </Notice>
+        <Notice number={2} title={RISKS[1]?.title ?? risk.title} tone="plain">
+          <p>{RISKS[1]?.text ?? risk.text}</p>
+        </Notice>
+        <div class="sg-cell">
+          <p class="sg-label">The one round stamp (--stamp-size)</p>
+          <Stamp label={COMING_NEXT.label} text={COMING_NEXT.text} />
+        </div>
+      </div>
+      <Clipping label="Deposit rates">
+        <p class="sg-note">{FOOTER_LINES[1]}</p>
+      </Clipping>
+      <div class="sg-grid">
+        {([3, 2, 1] as const).map((level) => (
+          <div class="sg-cell">
+            <TrustBlocks battery={batteryOfLevel(level)} />
+            <span class="sg-note">{batteryOfLevel(level).text}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="sg-section" aria-labelledby="sg-logos">
+      <h2 id="sg-logos">Logos and icons</h2>
+      <div class="sg-grid sg-grid--wide">
+        <div class="sg-cell">
+          <p class="sg-label">Coins, s / m / l</p>
+          <LogoRow label={lead.group.name}>{coins.map((symbol) => <CoinIcon symbol={symbol} size="s" />)}</LogoRow>
+          <LogoRow label={lead.group.name}>{coins.map((symbol) => <CoinIcon symbol={symbol} size="m" />)}</LogoRow>
+          <LogoRow label={lead.group.name}>{coins.map((symbol) => <CoinIcon symbol={symbol} size="l" />)}</LogoRow>
+        </div>
+        <div class="sg-cell">
+          <p class="sg-label">Apps; a stacked row with more</p>
+          <LogoRow label="Apps">{apps.map((protocol) => <AppIcon protocol={protocol} size="m" />)}</LogoRow>
+          <LogoRow stack more="+2">{coins.slice(0, 4).map((symbol) => <CoinIcon symbol={symbol} size="m" decorative />)}</LogoRow>
+        </div>
+      </div>
+      <div class="sg-icons">
+        {
+          icons.map((name) => (
+            <div class="sg-cell">
+              <Icon name={name} />
+              <span class="sg-code">{name}</span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Paper>

@@ -1,0 +1,104 @@
+/*
+ * Figure: a big figure on flaps. The numerals in one column; the unit (half size, hung from the top
+ * of the figures) and the word after it (on the figures' baseline) stacked in a second column, a
+ * fixed gap from the last digit at every size; the word before it on its own line above.
+ */
+.figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  color: var(--ink);
+}
+
+.figure__before,
+.figure__after {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  line-height: var(--lh-data);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.figure__before {
+  flex-basis: 100%;
+}
+
+.figure__numerals {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  column-gap: var(--figure-gap, var(--space-2));
+  font-family: var(--font-head);
+  font-size: var(--numerals, var(--step-5));
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-numerals);
+}
+
+.figure__unit {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: start;
+}
+
+.figure__pct {
+  grid-row: 1;
+  font-size: 0.5em;
+  line-height: var(--lh-tight);
+  margin-top: 0.04em;
+}
+
+.figure__after {
+  grid-row: 3;
+  margin-bottom: var(--after-lift, 0.9em);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.figure--lead {
+  --numerals: var(--step-lead);
+  --figure-gap: var(--space-3);
+  --after-lift: calc(var(--numerals) * 0.11);
+}
+
+.figure--lead .figure__numerals {
+  margin-block: -0.02em -0.06em;
+}
+
+.figure--lead .figure__after {
+  font-size: var(--step-2);
+}
+
+/* A section front's figure: the nameplate's size. */
+.figure--section {
+  --numerals: var(--step-7);
+  --figure-gap: var(--space-2);
+  --after-lift: calc(var(--numerals) * 0.1);
+}
+
+.figure--story {
+  --numerals: var(--step-6);
+  --after-lift: calc(var(--numerals) * 0.1);
+}
+
+.figure--brief {
+  --numerals: var(--step-5);
+  --figure-gap: var(--space-1);
+  --after-lift: calc(var(--numerals) * 0.1);
+}
+
+.figure--brief .figure__before {
+  flex-basis: auto;
+}
+
+/* A figure in the risk ink (a warning stands on it). */
+.figure--risk .figure__numerals {
+  color: var(--red-deep);
+}
+
+@media (max-width: 639px) {
+  .figure--section {
+    --numerals: var(--step-6);
+  }
+}

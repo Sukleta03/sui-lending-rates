@@ -1,0 +1,32 @@
+---
+/**
+ * A legal page: the privacy policy or the terms of use. The paper's page of running text
+ * (components/Prose.astro) with the day the words last changed, printed first as a <time> (it is
+ * the page's WebPage dateModified and its sitemap lastmod) and the page in short under it. All
+ * words are the core's (core/views/legal.ts).
+ */
+import { buildTimeRates } from '../core/data/build.ts';
+import { stampIso } from '../core/data/format.ts';
+import { dayLabel, type LegalPage, type LegalView } from '../core/views/legal.ts';
+import Paper from '../layouts/Paper.astro';
+import { providePageRates } from '../lib/page-rates.ts';
+import Prose from './Prose.astro';
+
+interface Props {
+  page: LegalPage;
+  view: LegalView;
+}
+const { page, view } = Astro.props;
+
+const rates = buildTimeRates();
+providePageRates(rates);
+---
+
+<Paper title={page.title} description={page.description} index={page.index} section="none" rates={rates} updatedAtMs={page.updatedMs}>
+  <Prose kicker={view.kicker} heading={view.heading} contentsHeading={view.contentsHeading} sections={view.sections}>
+    <p class="doc__updated">
+      {view.updated.before}<time datetime={stampIso(view.updated.atMs)}>{dayLabel(view.updated.atMs)}</time>
+    </p>
+    <p class="deck deck--m doc__lead">{view.summary}</p>
+  </Prose>
+</Paper>

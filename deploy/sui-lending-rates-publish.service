@@ -1,0 +1,35 @@
+[Unit]
+Description=Sui lending rates: build the site from fresh data and publish it to Cloudflare
+After=network-online.target sui-lending-rates-collector.service
+Wants=network-online.target
+RequiresMountsFor=/srv/sui-lending-rates
+
+[Service]
+Type=oneshot
+User=lendingrates
+Group=lendingrates
+# The Cloudflare account id and, optionally, an API token; without one wrangler uses its own
+# login, kept under run/wrangler-home.
+EnvironmentFile=-/etc/sui-lending-rates/cloudflare.env
+ExecStart=/srv/sui-lending-rates/app/deploy/publish-site.sh
+TimeoutStartSec=30min
+
+# A build is a few CPU-minutes: kept well behind whatever else runs on the host.
+Nice=19
+IOSchedulingClass=idle
+CPUQuota=100%
+CPUWeight=10
+MemoryMax=3G
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=true
+ReadWritePaths=/srv/sui-lending-rates/app/site /srv/sui-lending-rates/run
+InaccessiblePaths=-/srv/sui-lending-rates/pgdata -/srv/sui-lending-rates/backups

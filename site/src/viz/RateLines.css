@@ -1,0 +1,232 @@
+/* RateLines: rates on one scale, one line in focus in blue with its last figure at its end. */
+.rlines {
+  /* The gutter right of the plot, where the focus line's last figure stands ("15.06%", "7-day avg"). */
+  --rlines-gutter: 4.75rem;
+  --rlines-card: var(--paper);
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink-2);
+}
+
+/* The heights are RateLines.tsx's H and H_PHONE: the drawing is stretched to them, so the build's markup fits any width. */
+.rlines__plot {
+  position: relative;
+  height: 300px;
+  margin-right: var(--rlines-gutter);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.rlines__ink {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.rlines__plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.rlines__grid {
+  stroke: var(--ink-hair);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The field: thin ink at a fifth of its strength. */
+.rlines__line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.2;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transition:
+    stroke-dashoffset var(--dur-4) var(--ease-ink),
+    stroke var(--dur-2) var(--ease-ink),
+    stroke-opacity var(--dur-2) var(--ease-ink),
+    stroke-width var(--dur-2) var(--ease-ink);
+}
+
+.rlines__lone {
+  fill: var(--ink);
+  fill-opacity: 0.2;
+}
+
+/* The line in focus: Sui blue, heavy. */
+.rlines__series.is-focus .rlines__line {
+  stroke: var(--blue);
+  stroke-opacity: 1;
+  stroke-width: 2.8;
+}
+
+.rlines__series.is-focus .rlines__lone {
+  fill: var(--blue);
+  fill-opacity: 1;
+}
+
+/* Its end: a dot on the last day and the figure beside it, in the gutter. */
+.rlines__dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.rlines__end {
+  position: absolute;
+  transform: translate(var(--space-2), -50%);
+  font-weight: var(--wght-data-strong);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--blue-deep);
+  pointer-events: none;
+}
+
+/* What the figure is ("7-day avg"), under it: the figure stays level with the dot. */
+.rlines__unit {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 0;
+  font-weight: var(--wght-data);
+  color: var(--ink-2);
+}
+
+/* Lines are drawn from the left once seen (and again for a new coin): only with scripts, when the drawing has its real size. */
+html.draw-ready .rlines__line {
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 0;
+}
+
+html.draw-ready .rlines__ink:not(.is-drawn) .rlines__line {
+  stroke-dashoffset: 1.02;
+  transition: none;
+}
+
+html.draw-ready .rlines__ink:not(.is-drawn) .rlines__lone,
+html.draw-ready .rlines__ink:not(.is-drawn) .rlines__dot,
+html.draw-ready .rlines__ink:not(.is-drawn) .rlines__end {
+  opacity: 0;
+  transition: none;
+}
+
+.rlines__lone,
+.rlines__dot,
+.rlines__end {
+  transition: opacity var(--dur-2) var(--ease-ink) var(--dur-4);
+}
+
+.rlines__hover line {
+  stroke: var(--blue);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.rlines__hover rect {
+  fill: var(--ink-2);
+  stroke: var(--rlines-card);
+  stroke-width: 1.5;
+}
+
+.rlines__hover rect.is-focus {
+  fill: var(--blue);
+}
+
+/* The scale's figures: at the left, standing on their rules. */
+.rlines__tick-y {
+  position: absolute;
+  left: 0;
+  transform: translateY(calc(-100% - 2px));
+  padding-right: var(--space-1);
+  background: var(--rlines-card);
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* The day under the pointer, called out at the top of the plot. */
+.rlines__callout {
+  position: absolute;
+  top: 0;
+  z-index: var(--layer-raised);
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--reverse);
+  color: var(--on-reverse);
+  white-space: nowrap;
+  transform: translateX(var(--anchor, 0%));
+  pointer-events: none;
+}
+
+.rlines__callout b {
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--on-reverse-2);
+}
+
+.rlines__callout .is-focus {
+  color: var(--sui);
+}
+
+.rlines__axis {
+  position: relative;
+  height: calc(var(--step-1) * var(--lh-data) + var(--space-2));
+  margin-right: var(--rlines-gutter);
+  border-top: var(--rule) solid var(--ink);
+}
+
+.rlines__tick-x {
+  position: absolute;
+  top: var(--space-1);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.rlines__tick-x::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(var(--space-1) * -1 - var(--rule));
+  height: var(--space-1);
+  border-left: var(--rule) solid var(--ink);
+}
+
+.rlines--empty .rlines__empty {
+  padding-block: var(--space-6);
+  font-family: var(--font-text);
+  font-size: var(--step-3);
+  font-style: italic;
+  color: var(--ink-2);
+  border-block: var(--rule-hair) solid var(--ink-hair);
+}
+
+.rlines__plot:focus-visible {
+  outline-offset: var(--space-2);
+}
+
+@media (max-width: 639px) {
+  .rlines__plot {
+    height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rlines__line,
+  .rlines__lone,
+  .rlines__dot,
+  .rlines__end {
+    transition: none;
+  }
+}

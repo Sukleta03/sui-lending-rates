@@ -1,0 +1,46 @@
+/* HealthMark: three upright blocks; lit in the current colour, unlit as an outline; tight in red. */
+.health-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  vertical-align: baseline;
+}
+
+.health-mark__blocks {
+  display: inline-flex;
+  gap: var(--block-gap);
+}
+
+.health-mark__block {
+  width: var(--block-w);
+  height: var(--block-h);
+  box-shadow: inset 0 0 0 var(--rule) currentColor;
+  opacity: 0.45;
+}
+
+.health-mark__block.is-lit {
+  background: currentColor;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.health-mark--tight .health-mark__block.is-lit {
+  background: var(--red);
+}
+
+.health-mark__word {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.health-mark--tight .health-mark__word {
+  color: var(--red-deep);
+}
+
+/* A figure whose health is tight is printed in the risk ink (LoopListing, the lead's box). */
+.tone--tight {
+  color: var(--red-deep);
+}

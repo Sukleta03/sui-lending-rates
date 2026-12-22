@@ -1,0 +1,144 @@
+/* JumpLink, OpenLink and InkButton. Feedback is immediate: colour at once, the arrow within --dur-2. */
+.jump {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  justify-self: start;
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.jump > span {
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: var(--rule-hair);
+  text-underline-offset: 0.3em;
+}
+
+.jump__arrow {
+  font-size: var(--step-3);
+  color: var(--blue);
+  transition: transform var(--dur-2) var(--ease-press);
+}
+
+.jump:hover,
+.jump.is-hover {
+  color: var(--blue);
+}
+
+.jump:hover > span,
+.jump.is-hover > span {
+  text-decoration-thickness: var(--rule);
+}
+
+.jump:hover .jump__arrow,
+.jump.is-hover .jump__arrow {
+  transform: translateX(var(--space-1));
+}
+
+.jump:active .jump__arrow,
+.jump.is-active .jump__arrow {
+  transform: translateX(var(--space-2));
+}
+
+/*
+ * The way into an app from a row of figures; the row most likely wanted has it in ink. It stands above
+ * a row's own link, which covers the whole row (ListingTable).
+ */
+.openlink {
+  position: relative;
+  z-index: var(--layer-raised);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-inline: var(--space-2);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  line-height: var(--space-5);
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--blue);
+  box-shadow: inset 0 0 0 var(--rule-hair) currentColor;
+}
+
+/* On the lit row's blue band the plain blue is too pale for small type. */
+:where(.listing__row:is(:hover, :focus-within)) .openlink {
+  color: var(--blue-deep);
+}
+
+.openlink--main {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* On touch the target is taller than the frame drawn. */
+@media (pointer: coarse) {
+  .openlink::after {
+    content: '';
+    position: absolute;
+    inset: calc((var(--space-5) - var(--target)) / 2) 0;
+  }
+}
+
+.openlink:hover {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.ink-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  justify-self: start;
+  min-height: var(--target);
+  padding: var(--space-2) var(--space-4);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color var(--dur-1) var(--ease-ink);
+}
+
+.ink-button__arrow {
+  transition: transform var(--dur-2) var(--ease-press);
+}
+
+.ink-button:hover,
+.ink-button.is-hover {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.ink-button:hover .ink-button__arrow,
+.ink-button.is-hover .ink-button__arrow {
+  transform: translateX(var(--space-1));
+}
+
+.ink-button--out:hover .ink-button__arrow,
+.ink-button--out.is-hover .ink-button__arrow {
+  transform: translate(var(--space-1), calc(var(--space-1) * -1));
+}
+
+.ink-button:active,
+.ink-button.is-active {
+  background: var(--blue-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jump__arrow,
+  .ink-button__arrow {
+    transition: none;
+  }
+}

@@ -1,0 +1,23 @@
+---
+/**
+ * The not-found page. It is drawn in the browser only, since it depends on the address asked for
+ * (a loop newer than the build is drawn under /loop/); without scripts it prints the plain message.
+ */
+import { buildTimeRates } from '../core/data/build.ts';
+import { NOT_FOUND_DESCRIPTION, NOT_FOUND_INDEX, NOT_FOUND_TITLE } from '../core/views/not-found.ts';
+import Paper from '../layouts/Paper.astro';
+import { providePageRates } from '../lib/page-rates.ts';
+import NotFoundPage, { NotFoundMessage } from '../ui/NotFoundPage.tsx';
+
+const rates = buildTimeRates();
+providePageRates(rates);
+---
+
+<Paper title={NOT_FOUND_TITLE} description={NOT_FOUND_DESCRIPTION} index={NOT_FOUND_INDEX} section="none" rates={rates}>
+  <div class="frame">
+    <NotFoundPage client:only="react" />
+    <noscript>
+      <NotFoundMessage />
+    </noscript>
+  </div>
+</Paper>

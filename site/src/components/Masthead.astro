@@ -1,0 +1,190 @@
+---
+/**
+ * Masthead: the edition line, the nameplate, the sections and the ticker tape.
+ * - `front` (the home page): the lettered nameplate with its ear (slot "ear"), the thick-and-thin rule.
+ * - `inside` (every other page): the small nameplate beside the sections.
+ * The tape persists across page changes (transition:persist), so it keeps rolling.
+ *
+ * Load order (html.first only, base.css): the edition line and the nameplate are printed at once;
+ * the rules run out from 0, the sections and the ear follow, the lead's plates register and its
+ * digits rattle (Flap.css), and the tape is printed last (--delay-tape).
+ */
+import type { Section } from '../core/views/chrome.ts';
+import EditionBar from '../ui/EditionBar.tsx';
+import Ticker from '../ui/Ticker.tsx';
+import Nameplate from './Nameplate.astro';
+import SectionsNav from './SectionsNav.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  section: Section;
+  epoch: number | null;
+  variant?: 'front' | 'inside';
+}
+const { section, epoch, variant = 'inside' } = Astro.props;
+const hasEar = Astro.slots.has('ear');
+---
+
+<header class:list={['masthead', `masthead--${variant}`]} data-masthead>
+  <div class="frame">
+    <div class="masthead__edition">
+      <EditionBar client:load epoch={epoch} />
+      <ThemeToggle />
+    </div>
+    <span class="masthead__rule masthead__rule--top" data-enter="rule" style="--enter-delay: 0ms" aria-hidden="true"></span>
+    {
+      variant === 'front' ? (
+        <div class="masthead__plate">
+          <Nameplate variant="front" />
+          {hasEar && (
+            <div class="masthead__ear" data-enter="fade" style="--enter-delay: 100ms">
+              <slot name="ear" />
+            </div>
+          )}
+        </div>
+      ) : (
+        <div class="masthead__plate masthead__plate--inside">
+          <Nameplate variant="inside" />
+          <SectionsNav current={section} />
+        </div>
+      )
+    }
+    <span class="masthead__rule masthead__rule--double" data-enter="rule" style="--enter-delay: 40ms" aria-hidden="true"></span>
+    {
+      variant === 'front' && (
+        <div class="masthead__sections" data-enter="fade" style="--enter-delay: 60ms">
+          <SectionsNav current={section} />
+        </div>
+      )
+    }
+  </div>
+  <div class="masthead__tape" data-enter="fade" style="--enter-delay: var(--delay-tape)">
+    <Ticker client:load transition:persist="press-ticker" />
+  </div>
+</header>
+
+<style>
+  .masthead {
+    padding-top: var(--space-2);
+  }
+
+  /* The edition line, and the theme button at its right end. */
+  .masthead__edition {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--space-3);
+  }
+
+  .masthead__edition :global(.edition) {
+    min-width: 0;
+  }
+
+  .masthead__rule {
+    display: block;
+  }
+
+  .masthead__rule--top {
+    border-top: var(--rule-hair) solid var(--ink-hair);
+  }
+
+  /* The thick-and-thin rule under the nameplate. */
+  .masthead__rule--double {
+    height: calc(var(--rule-heavy) * 2 + var(--rule-double-gap) + var(--rule));
+    border-top: calc(var(--rule-heavy) * 2) solid var(--ink);
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .masthead__plate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    column-gap: var(--space-6);
+    row-gap: 0;
+  }
+
+  .masthead__plate--inside {
+    align-items: center;
+    padding-block: var(--space-1);
+  }
+
+  .masthead__ear {
+    flex: 0 1 24rem;
+    padding-bottom: var(--space-4);
+  }
+
+  .masthead__sections {
+    padding-block: var(--space-1);
+    border-bottom: var(--rule-hair) solid var(--ink-hair);
+  }
+
+  .masthead__tape {
+    margin-top: var(--space-4);
+  }
+
+  .masthead--inside .masthead__tape {
+    margin-top: var(--space-3);
+  }
+
+  @media (max-width: 639px) {
+    .masthead__ear {
+      flex-basis: 100%;
+      padding-bottom: var(--space-3);
+    }
+
+    .masthead__tape {
+      margin-top: var(--space-3);
+    }
+
+    .masthead--inside .masthead__tape {
+      margin-top: var(--space-2);
+    }
+  }
+
+  /*
+   * The inside pages on a phone: a compact masthead, so a page's own head starts near the top.
+   * - The rates' time on one line, "10 DEC · 17:01 UTC · 3 MIN AGO" (no epoch, no year: the year is in the
+   *   long date and in the page's first sentence). It fits in 360 px with the age in it, nowrap, and the
+   *   age is its last item, so its arrival (about a second after load, when rates.json answers) moves
+   *   nothing: the height is one line in every state and no item stands right of it to be pushed.
+   *   Narrower than 360 px the two deliberate lines of EditionBar.css stay.
+   * - The nameplate, then every section on a row of its own, set to fit (SectionsNav.astro).
+   * - No ticker: the tape belongs to the front page (hidden here, not unmounted: it persists across pages).
+   */
+  @media (max-width: 639px) {
+    .masthead--inside .masthead__tape {
+      display: none;
+    }
+
+    .masthead__plate--inside {
+      display: block;
+      padding-block: 0;
+    }
+
+    .masthead__plate--inside :global(.sections) {
+      border-top: var(--rule-hair) solid var(--ink-hair);
+    }
+  }
+
+  @media (min-width: 360px) and (max-width: 639px) {
+    .masthead--inside :global(.edition) {
+      min-height: calc(var(--space-5) + var(--space-1));
+    }
+
+    .masthead--inside :global(.edition__line) {
+      display: flex;
+      flex-wrap: nowrap;
+      column-gap: var(--space-2);
+      white-space: nowrap;
+    }
+
+    .masthead--inside :global(.edition__group) {
+      flex-wrap: nowrap;
+    }
+
+    .masthead--inside :global(.edition__group:not(:last-child)) {
+      display: none;
+    }
+  }
+</style>

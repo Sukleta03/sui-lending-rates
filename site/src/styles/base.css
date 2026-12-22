@@ -1,0 +1,503 @@
+/*
+ * SUI APR COMPASS / "press" — base: reset, type, links, focus, selection, scrollbar, the grid, utilities,
+ * the gates of the motion system and the page-to-page transition. Reads tokens.css only.
+ */
+
+/* ------------------------------------------------------------------ reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background-color: var(--paper);
+  /* Paper grain: a fixed noise tile at 3 %, nothing more. */
+  background-image: var(--grain);
+  color: var(--ink);
+  scrollbar-color: var(--ink) var(--paper);
+  scrollbar-width: thin;
+  scroll-padding-top: calc(var(--runninghead-h) + var(--space-4));
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-text);
+  font-size: var(--step-3);
+  font-weight: var(--wght-text);
+  line-height: var(--lh-text);
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  font-variant-numeric: lining-nums;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+img,
+svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--radius);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* ------------------------------------------------------------------ type */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-head);
+  font-weight: var(--wght-head);
+  line-height: var(--lh-head);
+  letter-spacing: var(--track-head);
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+em,
+i {
+  font-style: italic;
+}
+
+strong,
+b {
+  font-weight: var(--wght-text-strong);
+}
+
+small {
+  font-size: var(--step-2);
+}
+
+/* Data: tabular lining figures wherever numbers line up. */
+table,
+time,
+data {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/*
+ * A line of short items parted by blue squares. Every item carries its square on the left and the
+ * line is cut before its first text, so neither the line nor a wrapped part of it opens with one.
+ */
+.parted {
+  --part: calc(var(--bullet) + var(--space-3));
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
+  margin-left: calc(var(--part) * -1);
+  clip-path: inset(calc(var(--space-2) * -1) calc(var(--space-2) * -1) calc(var(--space-2) * -1) var(--part));
+}
+
+.parted > *::before {
+  content: '';
+  display: inline-block;
+  width: var(--bullet);
+  height: var(--bullet);
+  margin-right: var(--space-3);
+  vertical-align: 0.2em;
+  background: var(--blue);
+}
+
+/* ------------------------------------------------------------------ links */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition:
+    color var(--dur-1) var(--ease-ink),
+    text-decoration-color var(--dur-1) var(--ease-ink),
+    text-decoration-thickness var(--dur-1) var(--ease-ink);
+}
+
+a:hover {
+  color: var(--blue);
+  text-decoration-thickness: 2px;
+}
+
+a:active {
+  color: var(--blue-deep);
+}
+
+/*
+ * A small link that stands alone (an app's name in a label): on touch it is a target tall. Padding
+ * grows the box a tap hits and an equal negative margin keeps the layout; whatever comes after it
+ * on the page still wins where the two overlap.
+ */
+@media (pointer: coarse) {
+  .hit {
+    --hit: max(0px, (var(--target) - 1em) / 2);
+    padding-block: var(--hit);
+    margin-block: calc(var(--hit) * -1);
+  }
+}
+
+/* ------------------------------------------------------------------ focus, selection */
+:focus-visible {
+  outline: var(--focus-ring) solid var(--blue);
+  outline-offset: var(--focus-gap);
+  border-radius: var(--radius);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+::selection {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+/* The theme button changes every ink at once (ThemeToggle.astro): for that frame nothing eases on its own clock. */
+html.is-theming *,
+html.is-theming *::before,
+html.is-theming *::after {
+  transition: none !important;
+}
+
+/* ------------------------------------------------------------------ the page frame and grid */
+.frame {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+/* ------------------------------------------------------------------ utilities */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mono {
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.label {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  line-height: var(--lh-data);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+/* The dated answer over a page's content: when the rates or figures it was printed from are from. */
+.asof {
+  max-width: var(--measure);
+  font-family: var(--font-text);
+  font-size: var(--step-3);
+  line-height: var(--lh-text);
+  color: var(--ink-2);
+}
+
+/* The skip link: first stop of the keyboard. */
+.skip {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--layer-skip);
+  padding: var(--space-3) var(--space-4);
+  background: var(--reverse);
+  color: var(--on-reverse);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--space-4)));
+  transition: transform var(--dur-2) var(--ease-press);
+}
+
+.skip:focus-visible {
+  transform: none;
+  color: var(--on-reverse);
+}
+
+/* ------------------------------------------------------------------ motion gates
+ * `html.js` is set by an inline script in <head>: only then may an entrance hide anything.
+ * `html.first` marks the first paint of a hard load; client-side navigations drop it, so the
+ * load choreography plays once and the page wipe takes over afterwards.
+ * Every entrance below is a CSS animation that finishes on its own: no observer can strand it.
+ */
+@keyframes press-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-3));
+  }
+}
+
+@keyframes press-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes press-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes press-rule-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes press-set {
+  /* Type being set: the line is revealed from its baseline up. */
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(0.12em);
+  }
+}
+
+@keyframes press-wipe-x {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+html.js.first [data-enter] {
+  animation-duration: var(--dur-3);
+  animation-timing-function: var(--ease-press);
+  animation-fill-mode: both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+html.js.first [data-enter='rise'] {
+  animation-name: press-rise;
+}
+
+html.js.first [data-enter='fade'] {
+  animation-name: press-fade;
+}
+
+html.js.first [data-enter='set'] {
+  animation-name: press-set;
+}
+
+html.js.first [data-enter='wipe'] {
+  animation-name: press-wipe-x;
+  animation-duration: var(--dur-4);
+  animation-timing-function: var(--ease-ink);
+}
+
+html.js.first [data-enter='rule'] {
+  animation-name: press-rule;
+  transform-origin: left center;
+}
+
+html.js.first [data-enter='rule-down'] {
+  animation-name: press-rule-down;
+  transform-origin: center top;
+}
+
+/* ------------------------------------------------------------------ pen strokes
+ * Hand-drawn marks (annotations, the explainer's lines) are paths with pathLength="1" and the
+ * class .pen. With `draw-ready` on <html> (scripts on, motion welcome) they wait undrawn until
+ * their [data-draw] ancestor has been on screen (runtime.ts adds .is-drawn), then draw once.
+ * Without scripts, or if the runtime never starts (the head script drops `draw-ready` after 3 s),
+ * they are simply there.
+ */
+.pen {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--stroke-pen);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--dur-4) var(--ease-ink) var(--draw-delay, 0ms);
+}
+
+html.draw-ready [data-draw]:not(.is-drawn) .pen {
+  stroke-dashoffset: 1.02;
+  transition: none;
+}
+
+/* ------------------------------------------------------------------ the press bar
+ * A blue rule across the top of the window while the next page is fetched (runtime.ts).
+ */
+@keyframes press-going {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.85);
+  }
+}
+
+html.is-going::after {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--layer-skip);
+  height: var(--rule-heavy);
+  background: var(--blue);
+  transform-origin: left center;
+  animation: press-going 1.6s var(--ease-ink) forwards;
+  pointer-events: none;
+}
+
+@keyframes press-done {
+  from {
+    opacity: 1;
+    transform: scaleX(0.85);
+  }
+  to {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+html.is-going.is-done::after {
+  animation: press-done var(--dur-2) var(--ease-land) forwards;
+}
+
+/* ------------------------------------------------------------------ page-to-page: the column wipe
+ * The old page stays put; the new one is printed over it column by column (src/motion/wipe.ts
+ * animates the clip-path of ::view-transition-new(root)). The one named element of a navigation
+ * (a family's headline or a loop's title, named by runtime.ts on the matching pair only) morphs on
+ * its own above it.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--dur-3);
+  animation-timing-function: var(--ease-press);
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-timing-function: var(--ease-press);
+}
+
+/* ------------------------------------------------------------------ reduced motion
+ * Ambient, scroll-linked and entrance motion stops; state changes become instant (components
+ * that animate numbers read the same media query in JS).
+ */
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-enter] {
+    animation: none !important;
+  }
+
+  /* The wordmark's hinge cut (Defs.astro) shows on hover at once, without filling in. */
+  :root {
+    --wordmark-hinge-transition: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  html.is-going::after {
+    animation: none;
+    transform: scaleX(0.85);
+  }
+
+  /* Hover slides and the skip link appear at once. */
+  .skip,
+  .loopbox__arrow,
+  .index__section .icon {
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

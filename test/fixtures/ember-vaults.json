@@ -1,0 +1,153 @@
+{
+ "capturedAt": "2026-12-10T12:30Z",
+ "earn": {
+  "objectId": "0x0779d2a4e1a6d3412982404cfe5567aac8cea229f17622c7b72d198b22a22e37",
+  "type": "0xc83d5406fd355f34d3ce87b35ab2c0b099af9d309ba96c17e40309502a49976f::vault::Vault<0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC,0x34469c8accdd673df02600265cbbad3688577f0e716866e257f88d448d463492::eearn::EEARN>",
+  "json": {
+   "id": "0x0779d2a4e1a6d3412982404cfe5567aac8cea229f17622c7b72d198b22a22e37",
+   "name": "Ember Earn",
+   "admin": "0xe5e507ee4a78f51704ad6cce4f549c4878f0a73d8392d47ad87135bf11ff5af2",
+   "operator": "0xe0762d85832dc8d8894666ea420c36c4e4a4d6b6e0a3ced74f56c8d5e20c742f",
+   "blacklisted": [],
+   "paused": false,
+   "pending_withdrawals": {
+    "id": "0x37d423e490ab1613bf5fa3d5020ca82fb0b4bd85fe1197ac9c215326387c11f8",
+    "table": {
+     "id": "0xa9dccacf2ae708adccc9c7bd164f8f867514311eecc490c68c9a8ffde6811548",
+     "size": "16"
+    },
+    "head": "1",
+    "tail": "17"
+   },
+   "accounts": {
+    "id": "0x8dfa1bb5d995f25dc3bde4da08fcbfd2d3fb753cff08681446cdd97e34c7f815",
+    "size": "12"
+   },
+   "pending_shares_to_burn": "137659795699",
+   "sub_accounts": [
+    "0x1cc7c7adcd527b5994c9e49fa67cc2745ea0f830a73731fb3b2a8f7a5debd6a5"
+   ],
+   "rate": {
+    "value": "938055374",
+    "max_rate_change_per_update": "10000000",
+    "rate_update_interval": "86400000",
+    "last_updated_at": "1796764508965"
+   },
+   "fee_percentage": "0",
+   "balance": "7181125720",
+   "fee": {
+    "accrued": "0",
+    "last_charged_at": "1796836732949"
+   },
+   "min_withdrawal_shares": "100000",
+   "max_tvl": "15000000000000",
+   "receipt_token_treasury_cap": {
+    "id": "0x0217f609f9e15c1160ef0ee1a432e9374c40a09d38fddba731ca713c7180f684",
+    "total_supply": {
+     "value": "9316490032905"
+    }
+   },
+   "sequence_number": "16440"
+  }
+ },
+ "sui": {
+  "objectId": "0xfaf4d0ec9b76147c926c0c8b2aba39ea21ec991500c1e3e53b60d447b0e5f655",
+  "type": "0xc83d5406fd355f34d3ce87b35ab2c0b099af9d309ba96c17e40309502a49976f::vault::Vault<0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI,0x66629328922d609cf15af779719e248ae0e63fe0b9d9739623f763b33a9c97da::esui::ESUI>",
+  "json": {
+   "id": "0xfaf4d0ec9b76147c926c0c8b2aba39ea21ec991500c1e3e53b60d447b0e5f655",
+   "name": "Ember SUI",
+   "admin": "0xe5e507ee4a78f51704ad6cce4f549c4878f0a73d8392d47ad87135bf11ff5af2",
+   "operator": "0xe0762d85832dc8d8894666ea420c36c4e4a4d6b6e0a3ced74f56c8d5e20c742f",
+   "blacklisted": [],
+   "paused": false,
+   "pending_withdrawals": {
+    "id": "0xcb0136ed700d237d15444d12289fd8b94aa00e69dbefce9b06a8db99aacf1eec",
+    "table": {
+     "id": "0x02930a0805159eea414697e0c93cdbcc70ae9fbed5914cd41b98f598ffbf6b3e",
+     "size": "1"
+    },
+    "head": "0",
+    "tail": "1"
+   },
+   "accounts": {
+    "id": "0xc0e2be3a7ad79e4f30a802e8515c093e990d2c0aefc3b55460a5c6a28251ad39",
+    "size": "1"
+   },
+   "pending_shares_to_burn": "141286587",
+   "sub_accounts": [
+    "0xa2713e9d57aa9e99beb5d7f69fa8bde15413c8aac5a9df4043866d17946ff2bd"
+   ],
+   "rate": {
+    "value": "941910582",
+    "max_rate_change_per_update": "10000000",
+    "rate_update_interval": "86400000",
+    "last_updated_at": "1796764508965"
+   },
+   "fee_percentage": "0",
+   "balance": "150000000",
+   "fee": {
+    "accrued": "0",
+    "last_charged_at": "1796904841672"
+   },
+   "min_withdrawal_shares": "100000000",
+   "max_tvl": "30000000000000000",
+   "receipt_token_treasury_cap": {
+    "id": "0x55aa22ab6792bad79d35dcacb213a65d4b15e0202db395a973d58d85224e7d1e",
+    "total_supply": {
+     "value": "3729399624651610"
+    }
+   },
+   "sequence_number": "59886"
+  }
+ },
+ "acred": {
+  "objectId": "0xc73fc473135e790d62f31f64859f602c6fa136615e92e0f789427c8a11b1b744",
+  "type": "0xc83d5406fd355f34d3ce87b35ab2c0b099af9d309ba96c17e40309502a49976f::vault::Vault<0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC,0x88eb44ba72b24f31bcd022e6a0f85e149f533ee5319cb4891f2eab0ef37baa34::eacred::EACRED>",
+  "json": {
+   "id": "0xc73fc473135e790d62f31f64859f602c6fa136615e92e0f789427c8a11b1b744",
+   "name": "Ember Apollo ACRED",
+   "admin": "0xe5e507ee4a78f51704ad6cce4f549c4878f0a73d8392d47ad87135bf11ff5af2",
+   "operator": "0xe0762d85832dc8d8894666ea420c36c4e4a4d6b6e0a3ced74f56c8d5e20c742f",
+   "blacklisted": [],
+   "paused": false,
+   "pending_withdrawals": {
+    "id": "0xffca7226e9401a1ae7ac982ae222959fe6d8f4c204309e92eb08cd83b1273484",
+    "table": {
+     "id": "0x91d12b6c94d997a2dc9a21b6066bb0bb44148c8b18f7726ef03e223820386a91",
+     "size": "0"
+    },
+    "head": "0",
+    "tail": "0"
+   },
+   "accounts": {
+    "id": "0x7e9dbdfaeada05cb289e9974dbf8d17cab0d83f9c13e2f2f5756f6c8673851e6",
+    "size": "0"
+   },
+   "pending_shares_to_burn": "0",
+   "sub_accounts": [
+    "0x63c9703957a812cc566a97970976b33db3789208db9cc17b6ab3e0585b8035ed"
+   ],
+   "rate": {
+    "value": "903342",
+    "max_rate_change_per_update": "50000000",
+    "rate_update_interval": "86400000",
+    "last_updated_at": "1787951281465"
+   },
+   "fee_percentage": "10000000",
+   "balance": "0",
+   "fee": {
+    "accrued": "0",
+    "last_charged_at": "1796759829134"
+   },
+   "min_withdrawal_shares": "10000",
+   "max_tvl": "5000000000000",
+   "receipt_token_treasury_cap": {
+    "id": "0x975e5cce0f65e049ed126af697b65bd26488ef7fe9a536d7e7cbf6ae3cbaf774",
+    "total_supply": {
+     "value": "2989157"
+    }
+   },
+   "sequence_number": "293"
+  }
+ }
+}

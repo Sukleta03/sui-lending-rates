@@ -1,0 +1,172 @@
+---
+/**
+ * ThemeToggle: the masthead's theme button, at the right end of the edition line. One press steps
+ * Auto → the theme the system is not showing → the other → Auto (lib/theme.ts nextChoice); the choice
+ * is kept in localStorage and put on <html data-theme> before the first paint by the head script
+ * (Paper.astro), so the page never flashes the other theme, and carried onto the next page of a
+ * client-side navigation before it is swapped in.
+ *
+ * Its picture and word follow <html data-theme> in CSS (a half disc and AUTO, a moon and DARK, a sun
+ * and LIGHT), so they are right from the first paint; its name, "Theme: Dark", is set by the script,
+ * which also says the new theme in a polite live region. Phones show the picture alone, in a 44 px
+ * target that overhangs the compact edition line rather than heightening it. Without scripts the
+ * button could not work, so it is not shown.
+ */
+import { THEME_WORDS } from '../lib/theme.ts';
+import { Icon } from '../ui/Icon.tsx';
+---
+
+<button type="button" class="theme" data-theme-toggle aria-label={THEME_WORDS.label('auto')}>
+  <Icon name="auto" className="theme__icon theme__icon--auto" />
+  <Icon name="moon" className="theme__icon theme__icon--dark" />
+  <Icon name="sun" className="theme__icon theme__icon--light" />
+  <span class="theme__word" aria-hidden="true" data-auto={THEME_WORDS.auto} data-dark={THEME_WORDS.dark} data-light={THEME_WORDS.light}></span>
+</button>
+<p class="sr-only" aria-live="polite" data-theme-said></p>
+
+<style>
+  .theme {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--space-6);
+    padding-inline: var(--space-2);
+    margin-right: calc(var(--space-2) * -1); /* the word's right edge on the frame's, the padding outside it */
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    font-weight: var(--wght-data-strong);
+    letter-spacing: var(--track-caps);
+    line-height: var(--lh-data);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--ink);
+    transition: color var(--dur-1) var(--ease-ink);
+  }
+
+  :global(html.js) .theme {
+    display: inline-flex;
+  }
+
+  .theme:hover {
+    color: var(--blue);
+  }
+
+  .theme:active {
+    color: var(--blue-deep);
+  }
+
+  .theme :global(.theme__icon) {
+    width: var(--space-4);
+    height: var(--space-4);
+    vertical-align: 0;
+  }
+
+  /* The word is as wide as the longest (LIGHT), so the line does not move when it changes. */
+  .theme__word {
+    min-width: calc(5ch + 5 * var(--track-caps));
+    text-align: left;
+  }
+
+  .theme__word::before {
+    content: attr(data-auto);
+  }
+
+  .theme :global(.theme__icon--dark),
+  .theme :global(.theme__icon--light) {
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) .theme :global(.theme__icon--auto),
+  :global(html[data-theme='light']) .theme :global(.theme__icon--auto) {
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) .theme :global(.theme__icon--dark),
+  :global(html[data-theme='light']) .theme :global(.theme__icon--light) {
+    display: inline-block;
+  }
+
+  :global(html[data-theme='dark']) .theme__word::before {
+    content: attr(data-dark);
+  }
+
+  :global(html[data-theme='light']) .theme__word::before {
+    content: attr(data-light);
+  }
+
+  /* Phones: the picture alone, a full target that overhangs the edition line by 8 px above and below. */
+  @media (max-width: 639px) {
+    .theme {
+      position: relative;
+      z-index: var(--layer-raised);
+      width: var(--target);
+      min-height: var(--target);
+      margin-block: calc((var(--target) - var(--space-5) - var(--space-1)) / -2);
+      margin-right: calc((var(--target) - var(--icon)) / -2);
+      padding: 0;
+    }
+
+    .theme :global(.theme__icon) {
+      width: var(--icon);
+      height: var(--icon);
+    }
+
+    .theme__word {
+      display: none;
+    }
+
+    /* The target reaches the top of the page and into the margin: the ring is drawn inside it. */
+    .theme:focus-visible {
+      outline-offset: calc(var(--focus-ring) * -1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .theme {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { applyTheme, choiceOf, nextChoice, readChoice, storeChoice, THEME_KEY, THEME_WORDS, type ThemeChoice } from '../lib/theme.ts';
+
+  const root = document.documentElement;
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  /** Every theme button named by the choice in force. */
+  function name(): void {
+    const label = THEME_WORDS.label(choiceOf(root));
+    for (const button of document.querySelectorAll('[data-theme-toggle]')) button.setAttribute('aria-label', label);
+  }
+
+  /** The page turned to a choice at once: no colour eases on its own clock while the inks change (base.css). */
+  function turn(choice: ThemeChoice, say: boolean): void {
+    root.classList.add('is-theming');
+    applyTheme(document, choice);
+    name();
+    if (say) {
+      const said = document.querySelector('[data-theme-said]');
+      if (said) said.textContent = THEME_WORDS.said(choice);
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('is-theming')));
+  }
+
+  document.addEventListener('click', (event) => {
+    const button = event.target instanceof Element ? event.target.closest('[data-theme-toggle]') : null;
+    if (!button) return;
+    const choice = nextChoice(choiceOf(root), systemDark.matches);
+    storeChoice(choice);
+    turn(choice, true);
+  });
+
+  // A choice made in another tab of the site.
+  window.addEventListener('storage', (event) => {
+    if (event.key === THEME_KEY || event.key === null) turn(readChoice(), false);
+  });
+
+  // The next page of a client-side navigation arrives with the theme in force, before it is drawn.
+  document.addEventListener('astro:before-swap', (event) => applyTheme(event.newDocument, choiceOf(root)));
+  document.addEventListener('astro:page-load', name);
+</script>

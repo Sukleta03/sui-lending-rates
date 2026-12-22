@@ -1,0 +1,397 @@
+{
+ "takenAtMs": 1796904851093,
+ "usdc": {
+  "borrow_exchange_price": "1002480568277",
+  "borrow_positions": {
+   "id": "0xcdd172d2926b9944ad21727fdcf3cf8c6ecd4788d2c8f5bc488abb6f3fe9c1ca",
+   "size": "1"
+  },
+  "borrow_rate": "198",
+  "fee": "1000",
+  "id": "0x87b5457e6f842b7109554f93fead63077284f61f341f3a1b032d1462e105cda3",
+  "last_update_timestamp": {
+   "pos0": "1796904673"
+  },
+  "last_utilization": "4720",
+  "max_utilization": "9300",
+  "pause": {
+   "borrow": false,
+   "payback": false,
+   "supply": false,
+   "withdraw": false
+  },
+  "rate_data_version": 1,
+  "supply_exchange_price": "1001606171813",
+  "supply_positions": {
+   "id": "0xbb1a0cec848f21db0c23f2159bdafdaff17aedb3095b9808e52307b1436b1296",
+   "size": "1"
+  },
+  "total_borrow_interest_free": "0",
+  "total_borrow_with_interest": "8262235669162",
+  "total_supply_interest_free": "0",
+  "total_supply_with_interest": "17517786758031",
+  "vault": "9264591336699"
+ },
+ "btc": {
+  "borrow_exchange_price": "1000000000000",
+  "borrow_positions": {
+   "id": "0x47a4b5d85537803bbbe2db7cdea85c6ad82e317c1dd24a9ca1a55b3eb49f6a4e",
+   "size": "0"
+  },
+  "borrow_rate": "0",
+  "fee": "1000",
+  "id": "0xbdd8821616dbaefce589b5f53f89f90785e3113a4bfe51be43504cede376db02",
+  "last_update_timestamp": {
+   "pos0": "1796904085"
+  },
+  "last_utilization": "0",
+  "max_utilization": "10000",
+  "pause": {
+   "borrow": false,
+   "payback": false,
+   "supply": false,
+   "withdraw": false
+  },
+  "rate_data_version": 2,
+  "supply_exchange_price": "1000000000000",
+  "supply_positions": {
+   "id": "0xbb82fb0134b64c952058d773df60d09cd13bc0bd11e1703fc03febe96cfe0f48",
+   "size": "1"
+  },
+  "total_borrow_interest_free": "0",
+  "total_borrow_with_interest": "0",
+  "total_supply_interest_free": "0",
+  "total_supply_with_interest": "35004211016",
+  "vault": "35004211016"
+ },
+ "vault": {
+  "absorbed_col_amount": "0",
+  "absorbed_debt_amount": "0",
+  "absorbed_dust_debt": "0",
+  "borrow_rate_magnifier": {
+   "magnitude": 0,
+   "negative": false
+  },
+  "branch_liquidated": true,
+  "branches": {
+   "id": "0x8b9ea7593300c8f381b1ebecf0e4f09f27c9d06f75c4eba232436fcf53021a03",
+   "size": "1"
+  },
+  "col_decimals": 8,
+  "current_branch_id": "1",
+  "debt_decimals": 6,
+  "id": "0x1aa798a27078d82ec208910c3aebd2c68f41e4412ebba30c941107b4d372a624",
+  "last_update_timestamp": {
+   "pos0": "1796558402"
+  },
+  "liq_snaps": {
+   "id": "0x0a73ad37c22345faffcaec9f86dc6c33bfc43d19aa9e256ffd87358904229671",
+   "size": "0"
+  },
+  "liquidity_borrow_exchange_price": "1002232512839",
+  "liquidity_program": "0xddeb96aeff09698e7fdcdefb6923642d0e2da1febcaf656371cf7e55bb339a0a",
+  "liquidity_supply_exchange_price": "1000000000000",
+  "oracle": "0x6f745622c8cdddf8bf285bd57c394dab718f224adbe51d068e3b702939653784",
+  "risk": {
+   "borrow_fee": 0,
+   "collateral_factor": 730,
+   "liquidation_max_limit": 850,
+   "liquidation_penalty": 600,
+   "liquidation_threshold": 790,
+   "withdraw_gap": 50
+  },
+  "supply_rate_magnifier": {
+   "magnitude": 0,
+   "negative": false
+  },
+  "tick_bitmap": {
+   "id": "0x9a48b175a3740623735329d34173fa83751d389e672822e1eab152329e5b70f8",
+   "size": "20"
+  },
+  "ticks": {
+   "id": "0xc50e082a058057eeededcecd7faa63935a62d71e3eaeadfd36703933c3f4999d",
+   "size": "260"
+  },
+  "topmost_tick": {
+   "mag": 6926,
+   "neg": false
+  },
+  "total_borrow": "8262236263698890",
+  "total_branch_id": "1",
+  "total_supply": "350042108362",
+  "vault_borrow_exchange_price": "1002232512839",
+  "vault_id": "1",
+  "vault_supply_exchange_price": "1000000000000",
+  "vault_type": 1
+ },
+ "ftoken": {
+  "id": "0x11bacb8b84491e096083f871496099d5522dfc115a0314199121e7d9f3ecb5de",
+  "last_update_s": {
+   "pos0": "1796904492"
+  },
+  "liquidity_exchange_price": "1001606139419",
+  "reserve_id": "0x87b5457e6f842b7109554f93fead63077284f61f341f3a1b032d1462e105cda3",
+  "rewards_writer": null,
+  "supply": {
+   "value": "17517786754427"
+  },
+  "token_exchange_price": "1001606138206"
+ },
+ "oracle": {
+  "guard": {
+   "feed_id": "5i32yLSoX+GmfbRNwS3l2zMPesZrctxliv7fD0pBW0M=",
+   "invert": false,
+   "source_type": {
+    "@variant": "Pyth"
+   }
+  },
+  "id": "0x6f745622c8cdddf8bf285bd57c394dab718f224adbe51d068e3b702939653784",
+  "main": {
+   "feed_id": "QlRDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+   "invert": false,
+   "source_type": {
+    "@variant": "Redstone",
+    "adapter_id": "0x22794c3a37c5320e5acb6b9cdba6e256bc08867e9de8afd2a4b5d8ea7061fea3"
+   }
+  },
+  "nonce": 1
+ },
+ "adapter": {
+  "config": {
+   "max_timestamp_ahead_ms": "60000",
+   "max_timestamp_delay_ms": "180000",
+   "min_interval_between_updates_ms": "172800000",
+   "signer_count_threshold": 3,
+   "signers": [
+    "i7jzLfBMi2VJh9qu1T1rYJHjt3Q=",
+    "3rIvVHONVJdsTA/lzm1AjkDYhJk=",
+    "Uc4Evks+MlcsTskTUiHQaRun0gI=",
+    "3WgtrsWpDdKV0U2ksL7JKBAXtb4=",
+    "nFronEr2qjLOWFiNuvkNGKhVtt4="
+   ],
+   "trusted_updaters": [
+    "0xbd288ccf0f92df315f7b212e5481f4f2b469f6c61c0d58a16e616eb2e0341f9c",
+    "0xfcb82d9138f1aed43fd1259c94fe20890c2f48297dc673d354efd9f9572f0319",
+    "0x0b4e848b21b2a942f8bb0f4d4496462b059c206ae68d116091bed41a72408cbb",
+    "0xb26ea44ea1b80e916875b47fe3ec335b8a0d37b65f46052a467fe4878165bc6d"
+   ]
+  },
+  "id": "0x22794c3a37c5320e5acb6b9cdba6e256bc08867e9de8afd2a4b5d8ea7061fea3",
+  "prices": {
+   "id": "0xe0f80a671dc45c8e6878240d76c94f69febfccb748e4ba5dad8abaf3e589b310",
+   "size": "7"
+  },
+  "version": 2
+ },
+ "registry": {
+  "active_caps": {
+   "id": "0x855227a49365a69c11a9829514971e0e682a25995c78b2de50f7d1fc755c8e87",
+   "size": "3"
+  },
+  "id": "0xddeb96aeff09698e7fdcdefb6923642d0e2da1febcaf656371cf7e55bb339a0a",
+  "pause": {
+   "borrow": false,
+   "payback": false,
+   "supply": false,
+   "withdraw": false
+  },
+  "revenue_collector": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "version": "1"
+ },
+ "usdcAttached": [
+  {
+   "keyType": "0x03dbce0f4cbd6325ca81414cc63a82f35e32bb941610b9120fab0997bc70daa3::keys::RateDataKey",
+   "json": {
+    "id": "0xf49e6ba227de87d2b1f47334ad8c1f43b5de9f11aa1fa22e3a8ec51457fb9dcf",
+    "name": {
+     "dummy_field": false
+    },
+    "value": {
+     "kink": "9500",
+     "rate_at_utilization_kink": "400",
+     "rate_at_utilization_max": "1000",
+     "rate_at_utilization_zero": "0"
+    }
+   }
+  }
+ ],
+ "btcAttached": [
+  {
+   "keyType": "0x03dbce0f4cbd6325ca81414cc63a82f35e32bb941610b9120fab0997bc70daa3::keys::RateDataKey",
+   "json": {
+    "id": "0x8a5fe954272aab65c458677ff27686f90dfeb13deb725214994ceb0b468299ae",
+    "name": {
+     "dummy_field": false
+    },
+    "value": {
+     "kink1": "5000",
+     "kink2": "8000",
+     "rate_at_utilization_kink1": "500",
+     "rate_at_utilization_kink2": "2000",
+     "rate_at_utilization_max": "5000",
+     "rate_at_utilization_zero": "0"
+    }
+   }
+  }
+ ],
+ "usdcSupplyPositions": [
+  {
+   "id": "0x6bbde3106d4d8fb0602c6bf80b9d18961e6a8901d80009121388094422c26aa2",
+   "name": {
+    "@variant": "Object",
+    "pos0": "0x11bacb8b84491e096083f871496099d5522dfc115a0314199121e7d9f3ecb5de"
+   },
+   "value": {
+    "amount": "17517786758031",
+    "config": {
+     "base_withdrawal_limit": "8000000000000",
+     "expand_duration": {
+      "pos0": "21600"
+     },
+     "expand_percent": "5000",
+     "mode": 1
+    },
+    "decay_amount": "45478203159",
+    "decay_duration": {
+     "pos0": "1426"
+    },
+    "last_update": {
+     "pos0": "1796904492"
+    },
+    "paused_supply": false,
+    "paused_withdraw": false,
+    "withdrawal_limit": "8758893379016"
+   }
+  }
+ ],
+ "usdcBorrowPositions": [
+  {
+   "id": "0xaf3c41606bc738ff593eda22a75dc8778c6713f31b3ffe81dee3861bd54858e5",
+   "name": {
+    "@variant": "Object",
+    "pos0": "0x1aa798a27078d82ec208910c3aebd2c68f41e4412ebba30c941107b4d372a624"
+   },
+   "value": {
+    "amount": "8262235669162",
+    "config": {
+     "base_debt_ceiling": "8000000000000",
+     "expand_duration": {
+      "pos0": "21600"
+     },
+     "expand_percent": "2500",
+     "max_debt_ceiling": "40000000000000",
+     "mode": 1
+    },
+    "debt_ceiling": "8297419767370",
+    "last_update": {
+     "pos0": "1796904673"
+    },
+    "paused_borrow": false,
+    "paused_payback": false
+   }
+  }
+ ],
+ "btcSupplyPositions": [
+  {
+   "id": "0x2f63d96b45999cfd58f5a21f79228666df23cd714ffc72b5780882484e3d2b1c",
+   "name": {
+    "@variant": "Object",
+    "pos0": "0x1aa798a27078d82ec208910c3aebd2c68f41e4412ebba30c941107b4d372a624"
+   },
+   "value": {
+    "amount": "35004211016",
+    "config": {
+     "base_withdrawal_limit": "12360000000",
+     "expand_duration": {
+      "pos0": "21600"
+     },
+     "expand_percent": "2500",
+     "mode": 1
+    },
+    "decay_amount": "209578623",
+    "decay_duration": {
+     "pos0": "346"
+    },
+    "last_update": {
+     "pos0": "1796904085"
+    },
+    "paused_supply": false,
+    "paused_withdraw": false,
+    "withdrawal_limit": "26253158262"
+   }
+  }
+ ],
+ "btcBorrowPositions": [],
+ "adapterPrices": [
+  {
+   "id": "0x01eaf8d60ece49005664556e9e6f2ba2745eb7c430c3e0d2063f641d1735b75b",
+   "name": "VVNEQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+   "value": {
+    "feed_id": "VVNEQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "timestamp": "1796904788000",
+    "value": "99983983",
+    "write_timestamp": "1796904791390"
+   }
+  },
+  {
+   "id": "0x02e85d21ad63cc345b9f106f111e9ec5f9aa634ea412649105fbe19ca99c6570",
+   "name": "TEJUQ19GVU5EQU1FTlRBTAAAAAAAAAAAAAAAAAAAAAA=",
+   "value": {
+    "feed_id": "TEJUQ19GVU5EQU1FTlRBTAAAAAAAAAAAAAAAAAAAAAA=",
+    "timestamp": "1796841870000",
+    "value": "100699962",
+    "write_timestamp": "1796841873428"
+   }
+  },
+  {
+   "id": "0x10cfa69892d392313203119369bddcde5cbaf5f914ff4e0c357ee0a2a0eac169",
+   "name": "TEJUQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+   "value": {
+    "feed_id": "TEJUQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "timestamp": "1749635580000",
+    "value": "10909024224714",
+    "write_timestamp": "1749635601713"
+   }
+  },
+  {
+   "id": "0x36c2502281c6adc514bfc203c827665242c45684aa79ee1f016d4fb6843e72ec",
+   "name": "VVNEVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+   "value": {
+    "feed_id": "VVNEVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "timestamp": "1751370490000",
+    "value": "100021113",
+    "write_timestamp": "1751370494102"
+   }
+  },
+  {
+   "id": "0x7709383e950485ed6544698bc1035221450600074a3b264d49639afa9bf8931b",
+   "name": "U1VJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+   "value": {
+    "feed_id": "U1VJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "timestamp": "1796904770000",
+    "value": "59370300",
+    "write_timestamp": "1796904773270"
+   }
+  },
+  {
+   "id": "0x7d91f5767f4f7b7af5ebc645c84fc5c05a24e70e7cae07becc2a4c2da9c7542f",
+   "name": "QlRDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+   "value": {
+    "feed_id": "QlRDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "timestamp": "1796904614000",
+    "value": "4822096245750",
+    "write_timestamp": "1796904615962"
+   }
+  },
+  {
+   "id": "0xe6dec5697574601c9848d3342f7435d8bf7c365abd27024c6c645ddd0ef0c060",
+   "name": "RVRIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+   "value": {
+    "feed_id": "RVRIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "timestamp": "1796900964000",
+    "value": "147052829274",
+    "write_timestamp": "1796900967765"
+   }
+  }
+ ]
+}

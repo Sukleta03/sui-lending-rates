@@ -1,0 +1,444 @@
+/*
+ * MoneyPath: an infographic plate as wide as its frame. Stations stand in equal columns across the
+ * whole plate; the moves are written over arrows that run from one station's logo to the next; the
+ * return line runs under the row from the last station back to the first. Coins ride the lines.
+ * Phones: the stations one under another, the moves beside downward arrows, the return line up the
+ * right-hand side with its words set level beside it.
+ */
+.path {
+  --path-gap: var(--space-9);
+  --path-card: var(--sheet);
+  --path-logo: var(--logo-xl);
+  position: relative;
+  padding: var(--space-7) var(--space-6) var(--space-6);
+  background: var(--path-card);
+  border-top: var(--rule-heavy) solid var(--ink);
+  border-bottom: var(--rule) solid var(--ink);
+}
+
+.path__row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  column-gap: var(--path-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path__station {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.path__icon {
+  --logo-ring: var(--path-card);
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  padding: var(--space-1);
+  background: var(--path-card);
+  box-shadow: 0 0 0 var(--rule) var(--ink);
+}
+
+.path__icon .logo {
+  --logo-size: var(--path-logo);
+}
+
+.path__station.is-borrowed .path__icon {
+  box-shadow:
+    0 0 0 var(--rule) var(--ink),
+    0 0 0 calc(var(--rule) * 3) var(--path-card),
+    0 0 0 calc(var(--rule) * 4) var(--ink);
+}
+
+.path__coin {
+  margin-top: var(--space-3);
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  color: var(--ink);
+}
+
+.path__caption {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+/* The coin's symbol and the app's line lead to their pages: underlined in ink on hover. */
+.path__coin a {
+  text-decoration: none;
+}
+
+.path__coin a:hover,
+a.path__caption:hover {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: var(--rule);
+}
+
+/*
+ * Touch: the app's line grows downward only (over the pile, which is no link), so that it stays
+ * clear of the coin's link right above it; together the two fill the station's head.
+ */
+@media (pointer: coarse) {
+  a.path__caption {
+    padding-bottom: var(--space-4);
+    margin-bottom: calc(var(--space-4) * -1);
+  }
+}
+
+/* The pile at the amount chosen, and its bar on one scale of dollars. */
+.path__pile {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: var(--space-3);
+}
+
+.path__amount {
+  font-family: var(--font-head);
+  font-size: var(--step-4);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-numerals);
+  color: var(--ink);
+  --flap-card: var(--path-card);
+}
+
+.path__bar {
+  position: relative;
+  display: block;
+  width: min(100%, 16rem);
+  height: var(--space-4);
+  box-shadow: inset 0 calc(var(--rule-hair) * -1) 0 var(--ink-hair);
+}
+
+.path__bar-ink {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  clip-path: inset(0 calc((1 - var(--share)) * 100%) 0 0);
+  transition: clip-path var(--dur-3) var(--ease-press);
+}
+
+.path__station.is-borrowed .path__bar-ink {
+  background: repeating-linear-gradient(-45deg, var(--ink) 0 1.5px, transparent 1.5px 4px);
+}
+
+/* A station with nothing in it (×1: nothing borrowed): printed hollow, a dash for its amount. */
+.path__station.is-empty .path__icon {
+  box-shadow: none;
+  outline: var(--rule) dashed var(--ink-2);
+}
+
+.path__station.is-empty .path__icon .logo {
+  opacity: 0.35;
+}
+
+.path__station.is-empty .path__coin,
+.path__station.is-empty .path__amount {
+  color: var(--ink-3);
+}
+
+.path__station.is-empty .path__bar {
+  box-shadow: inset 0 0 0 var(--rule) var(--ink-hair);
+}
+
+/*
+ * A move: its words over an arrow from this station's logo to the next one's, at the logos' height
+ * (the columns are equal, so the next logo stands one column and one gap further). The words stand
+ * well clear of the arrow: the coins ride it.
+ */
+.path__edge {
+  --path-mark: calc(var(--path-logo) / 2 + var(--space-1) + var(--space-4));
+  position: absolute;
+  top: calc(var(--space-1) + var(--path-logo) / 2);
+  left: calc(50% + var(--path-mark));
+  display: grid;
+  justify-items: center;
+  width: calc(100% + var(--path-gap) - var(--path-mark) * 2);
+  transform: translateY(calc(-100% + var(--rule-heavy) / 2));
+}
+
+.path__move {
+  padding-inline: var(--space-1);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  font-weight: var(--wght-data-strong);
+  line-height: var(--lh-data);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--blue-deep);
+  text-wrap: balance;
+}
+
+.path__arrow {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: var(--space-4);
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+
+.path__arrow::after {
+  content: '';
+  position: absolute;
+  right: calc(var(--rule) * -1);
+  top: calc(var(--rule-heavy) * -1 - var(--space-1));
+  border: calc(var(--space-1) + var(--rule)) solid transparent;
+  border-left: var(--space-2) solid var(--ink);
+  border-right: 0;
+  transform: translateY(-0.5px);
+}
+
+/* Into an empty station the line is dashed. */
+.path__station.leads-empty .path__arrow {
+  border-top-style: dashed;
+}
+
+/* The return: under the row from the last station's centre to the first's, its words under it. */
+.path__return {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  margin-top: var(--space-6);
+  margin-inline: calc((100% - (var(--n) - 1) * var(--path-gap)) / (var(--n) * 2));
+  padding-top: var(--space-2);
+}
+
+.path__return-line {
+  position: absolute;
+  inset: calc(var(--space-6) * -1 + var(--space-2)) 0 auto;
+  height: calc(var(--space-6));
+  border: var(--rule-heavy) solid var(--ink);
+  border-top: 0;
+}
+
+.path.is-idle .path__return-line {
+  border-style: dashed;
+}
+
+/* The head points up into the first station. */
+.path__return-line::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--rule-heavy) * -1 - var(--space-1));
+  top: calc(var(--rule-heavy) * -1);
+  border: calc(var(--space-1) + var(--rule)) solid transparent;
+  border-bottom: var(--space-2) solid var(--ink);
+  border-top: 0;
+  transform: translateX(-0.5px);
+}
+
+.path__return-words {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-3) 0;
+}
+
+.path__repeats {
+  font-family: var(--font-text);
+  font-size: var(--step-3);
+  font-style: italic;
+  color: var(--ink);
+}
+
+/* The coins in transit: small coin discs with an ink ring, riding the lines. */
+.path__coins {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.path__token {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: calc(var(--logo-s) / -2) 0 0 calc(var(--logo-s) / -2);
+  opacity: 0;
+  will-change: transform;
+}
+
+.path__token .logo {
+  display: block;
+  border-radius: var(--radius-round);
+  box-shadow:
+    0 0 0 var(--rule-heavy) var(--path-card),
+    0 0 0 calc(var(--rule-heavy) + var(--rule)) var(--ink);
+}
+
+/* Narrower pages: the moves get shorter, the stations keep their width. */
+@media (max-width: 1439px) {
+  .path {
+    --path-gap: var(--space-8);
+  }
+}
+
+@media (max-width: 1023px) {
+  .path {
+    --path-gap: var(--space-7);
+    --path-logo: var(--logo-l);
+    padding-inline: var(--space-4);
+  }
+
+  .path__coin {
+    font-size: var(--step-4);
+  }
+
+  .path__amount {
+    font-size: var(--step-3);
+  }
+}
+
+@media (max-width: 639px) {
+  .path {
+    --path-gap: var(--space-9);
+    padding: var(--space-5) var(--space-4) var(--space-5) var(--space-3);
+  }
+
+  .path__row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--path-gap);
+    padding-right: var(--space-8);
+  }
+
+  .path__station {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    column-gap: var(--space-3);
+    row-gap: 0;
+    text-align: left;
+  }
+
+  /* The frame spans the name and the caption, but keeps its own square size at the top. */
+  .path__icon {
+    grid-row: span 2;
+    align-self: start;
+  }
+
+  .path__coin {
+    margin-top: 0;
+  }
+
+  .path__pile {
+    grid-column: 1 / -1;
+    justify-items: start;
+    margin-top: var(--space-2);
+  }
+
+  /* A move: a downward arrow from the logo, its words level beside it, clear of the coins. */
+  .path__edge {
+    top: 100%;
+    left: calc(var(--space-1) + var(--path-logo) / 2);
+    width: auto;
+    height: var(--path-gap);
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-items: start;
+    column-gap: var(--space-4);
+    transform: translateX(calc(var(--rule-heavy) / -2));
+  }
+
+  .path__edge .path__move {
+    order: 2;
+    padding: 0;
+  }
+
+  .path__arrow {
+    order: 1;
+    width: 0;
+    height: calc(var(--path-gap) - var(--space-4));
+    margin: 0;
+    border-top: 0;
+    border-left: var(--rule-heavy) solid var(--ink);
+  }
+
+  .path__station.leads-empty .path__arrow {
+    border-left-style: dashed;
+  }
+
+  .path__arrow::after {
+    right: auto;
+    top: auto;
+    bottom: calc(var(--rule) * -1);
+    left: calc(var(--rule-heavy) * -1 - var(--space-1) - var(--rule) / 2);
+    border: calc(var(--space-1) + var(--rule)) solid transparent;
+    border-top: var(--space-2) solid var(--ink);
+    border-bottom: 0;
+    transform: none;
+  }
+
+  /* The return runs up the right-hand side, back to the first station. */
+  .path__return {
+    position: absolute;
+    top: calc(var(--space-5) + var(--space-1) + var(--path-logo) / 2);
+    bottom: calc(var(--space-5) + var(--space-3));
+    right: var(--space-3);
+    margin: 0;
+    padding: 0;
+    width: var(--space-5);
+  }
+
+  .path__return-line {
+    inset: 0 0 0 auto;
+    width: var(--space-5);
+    height: auto;
+    border: var(--rule-heavy) solid var(--ink);
+    border-left: 0;
+  }
+
+  .path__return-line::after {
+    left: auto;
+    right: calc(100% - var(--space-1));
+    top: calc(var(--rule-heavy) * -1 - var(--space-1) - var(--rule) / 2);
+    border: calc(var(--space-1) + var(--rule)) solid transparent;
+    border-right: var(--space-2) solid var(--ink);
+    border-left: 0;
+  }
+
+  /* The return's words level with its foot, where it leaves the last station (clear of its pile). */
+  .path__return-words {
+    position: absolute;
+    bottom: 0;
+    right: calc(100% + var(--space-3));
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+    padding: 0;
+    white-space: nowrap;
+    transform: translateY(50%);
+  }
+
+  .path__repeats {
+    font-size: var(--step-2);
+  }
+
+  .path__bar {
+    width: min(100%, 11rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path__bar-ink {
+    transition: none;
+  }
+}

@@ -1,0 +1,124 @@
+---
+/**
+ * Paper: the layout of every page of "press". The head (SeoHead, the theme, fonts, the gates), the masthead
+ * (edition line, nameplate, sections, ticker), the running head, the page in <main>, the colophon
+ * and the page runtime. The page's rates (JSON, read by the islands) come last in <body>, so the
+ * page's own text sits near the top of the HTML; islands wait for the end of the HTML to hydrate.
+ *
+ *   <Paper title description section="loops" rates={rates} front>
+ *     <Fragment slot="ear">...</Fragment>   // the front page's ear beside the nameplate
+ *     ...page...
+ *   </Paper>
+ */
+import '@fontsource-variable/sofia-sans-extra-condensed/wght.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import headFont from '@fontsource-variable/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-wght-normal.woff2?url';
+import dataFont from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+import dataFontStrong from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2?url';
+import { ClientRouter } from 'astro:transitions';
+import Colophon from '../components/Colophon.astro';
+import Defs from '../components/Defs.astro';
+import Masthead from '../components/Masthead.astro';
+import ReportBadge from '../components/ReportBadge.astro';
+import RunningHead from '../components/RunningHead.astro';
+import SeoHead from '../components/SeoHead.astro';
+import type { SiteRates } from '../core/backend.ts';
+import { buildTimeEpoch } from '../core/data/build.ts';
+import type { Section } from '../core/views/chrome.ts';
+import type { OgImage } from '../lib/og-image.ts';
+import { holdHydrationScript, PAGE_RATES_ID, pageRatesJson, providePageRates } from '../lib/page-rates.ts';
+import { THEME_PAPER, themeScript } from '../lib/theme.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  index?: boolean;
+  data?: object[];
+  /** The section in the menu; 'none' for pages outside it. */
+  section: Section;
+  rates: SiteRates;
+  /** The front page: the full nameplate. */
+  front?: boolean;
+  /**
+   * The time of the figures the page prints, for its WebPage dateModified; the rates' time when not
+   * given. The app pages print the profiles' read and pass its time, the same as their "as of".
+   */
+  updatedAtMs?: number;
+  /** The picture a shared link shows; the site's /og.png when not given. */
+  image?: OgImage;
+}
+const { title, description, index = true, data = [], section, rates, front = false, updatedAtMs = rates.updatedAtMs, image } = Astro.props;
+providePageRates(rates);
+const epoch = buildTimeEpoch();
+// Preloaded: only the small files the first screen needs (the heads and figures, the data face in
+// both its weights: the strong one carries the labels and figures, and swapping it in moved them).
+// Newsreader (273 KB, text) loads from its stylesheet and swaps in; preloading it held back the
+// render-blocking CSS on slow links.
+const fonts = [headFont, dataFont, dataFontStrong];
+---
+
+<!doctype html>
+<html lang="en" class="first" data-epoch={epoch ?? undefined}>
+  <head>
+    <SeoHead title={title} description={description} index={index} data={data} updatedAtMs={updatedAtMs} image={image} />
+    {(['light', 'dark'] as const).map((scheme) => <meta name="theme-color" content={THEME_PAPER[scheme]} media={`(prefers-color-scheme: ${scheme})`} data-scheme={scheme} />)}
+    <script is:inline set:html={themeScript()} />
+    {fonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+    <script is:inline>
+      // The gates of the motion system (base.css): `js` lets entrances hide what they reveal;
+      // `draw-ready` holds pen strokes back until they are seen. If the runtime has not started
+      // within 3 s, the strokes are simply shown.
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('draw-ready');
+        setTimeout(function () {
+          if (!root.hasAttribute('data-runtime')) root.classList.remove('draw-ready');
+        }, 3000);
+      })();
+    </script>
+    <script is:inline set:html={holdHydrationScript()} />
+    <ClientRouter fallback="none" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <Defs />
+    <RunningHead section={section} />
+    <Masthead section={section} epoch={epoch} variant={front ? 'front' : 'inside'}>
+      <slot name="ear" slot="ear" />
+    </Masthead>
+    <main id="main" tabindex="-1" class="page">
+      <slot />
+    </main>
+    <Colophon rates={rates} section={section} epoch={epoch} />
+    <ReportBadge />
+    <script>
+      import '../motion/runtime.ts';
+      import '../ui/report/runtime.ts';
+
+      // Back to a family page whose phone listing was open (`all=1`, written by the market island):
+      // the router restores the scroll before the island wakes, so the new page's listing is opened
+      // first, or the scroll would land on the short, folded list. Set on every page: Back may start
+      // from a loop page that was loaded on its own (a reload), where no family page's script ran.
+      document.addEventListener('astro:before-swap', (event) => {
+        const to = new URL(event.to);
+        if (!to.pathname.startsWith('/loops/') || to.searchParams.get('all') !== '1') return;
+        event.newDocument.querySelector('.market .listing.is-folded')?.classList.remove('is-folded');
+      });
+    </script>
+    <script is:inline type="application/json" id={PAGE_RATES_ID} set:html={pageRatesJson(rates)} />
+  </body>
+</html>
+
+<style is:global>
+  .page {
+    display: block;
+    outline: none;
+  }
+</style>

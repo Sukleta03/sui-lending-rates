@@ -1,0 +1,37 @@
+---
+/**
+ * How we rate apps: the rules of the apps' rating in words, every app's points per factor and
+ * what costs each app its points (core/views/rating), set as running text (components/Prose.astro).
+ * Dated by the profiles' read, as the apps pages are; indexed, with the breadcrumbs as schema.org data.
+ */
+import Prose from '../../components/Prose.astro';
+import { buildTimeProfiles, buildTimeRates } from '../../core/data/build.ts';
+import { stamp, stampIso } from '../../core/data/format.ts';
+import { breadcrumbs, indexable } from '../../core/data/seo.ts';
+import { RATING_PAGE } from '../../core/views/rating/copy.ts';
+import { ratingView } from '../../core/views/rating/view.ts';
+import Paper from '../../layouts/Paper.astro';
+import { providePageRates } from '../../lib/page-rates.ts';
+
+const rates = buildTimeRates();
+providePageRates(rates);
+const profiles = buildTimeProfiles();
+const view = ratingView(profiles, rates);
+const site = indexable() ? Astro.site : undefined;
+---
+
+<Paper
+  title={RATING_PAGE.title}
+  description={RATING_PAGE.description}
+  index={RATING_PAGE.index}
+  data={[breadcrumbs(site, [{ name: 'Apps', path: '/apps' }, { name: view.heading, path: RATING_PAGE.path }])]}
+  section="apps"
+  rates={rates}
+  updatedAtMs={profiles.updatedAtMs}
+>
+  <Prose kicker={view.kicker} heading={view.heading} contentsHeading={view.contentsHeading} sections={view.sections}>
+    <p class="deck deck--m doc__lead">
+      {view.lead.before}<time datetime={stampIso(view.lead.atMs)}>{stamp(view.lead.atMs)}</time>{view.lead.after}
+    </p>
+  </Prose>
+</Paper>

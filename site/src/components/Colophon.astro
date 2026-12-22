@@ -1,0 +1,224 @@
+---
+/**
+ * Colophon: the paper's foot. The two statements every page must carry (FOOTER_LINES, word for
+ * word), the data files and the way to how the numbers are made, the privacy policy (its cookies
+ * section too) and the terms, the sections again (the page about the site among them), and the
+ * imprint: which rates this page was printed from. The
+ * wordmark leads home, as the nameplate does.
+ */
+import type { SiteRates } from '../core/backend.ts';
+import { stamp } from '../core/data/format.ts';
+import { REPORT_PAGE_PATH } from '../core/data/report.ts';
+import { ABOUT_PATH, DATA_CADENCE, DATA_FILES } from '../core/data/seo.ts';
+import { FOOTER_LINES, navLinks, SITE_NAME, type Section } from '../core/views/chrome.ts';
+import { LEGAL_LINKS } from '../core/views/legal.ts';
+import { REPORT_WORDS } from '../core/views/report.ts';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  rates: SiteRates;
+  section: Section;
+  epoch: number | null;
+}
+const { rates, section, epoch } = Astro.props;
+
+/**
+ * Design words of the data line: "Data: rates.json (every 5 minutes) · history.json (once a day) ·
+ * protocols.json (once a day) · How we compute the numbers". Each file says its own cadence: only
+ * the rates change through the day.
+ */
+const WORDS = {
+  data: 'Data:',
+  cadence: (file: (typeof DATA_FILES)[number]) => `(${DATA_CADENCE[file]})`,
+  about: 'How we compute the numbers',
+  legal: 'Legal',
+};
+---
+
+<footer class="colophon">
+  <div class="frame">
+    <div class="colophon__grid grid">
+      <p class="colophon__title">
+        <a href="/" aria-current={Astro.url.pathname === '/' || Astro.url.pathname === '/index.html' ? 'page' : undefined}>
+          <Wordmark />
+          <span class="sr-only">{SITE_NAME}</span>
+        </a>
+      </p>
+      <nav class="colophon__nav" aria-label="Sections, again">
+        <ul role="list">
+          {
+            navLinks(section).map((link) => (
+              <li>
+                <a href={link.href} aria-current={link.current ? 'page' : undefined}>
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="colophon__lines">
+        {FOOTER_LINES.map((line) => <p>{line}</p>)}
+        <p class="colophon__data">
+          {WORDS.data}{' '}
+          {DATA_FILES.map((file, i) => (
+            <>
+              {i > 0 && ' · '}
+              <a href={file}>{file.slice(1)}</a> {WORDS.cadence(file)}
+            </>
+          ))}{' '}
+          · <a href={ABOUT_PATH}>{WORDS.about}</a>
+        </p>
+        <nav class="colophon__data" aria-label={WORDS.legal}>
+          {
+            LEGAL_LINKS.map((link, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a href={link.href}>{link.label}</a>
+              </>
+            ))
+          }
+        </nav>
+        <p class="colophon__data">
+          <a href={REPORT_PAGE_PATH} data-report="footer">{REPORT_WORDS.footer}</a>
+        </p>
+      </div>
+      <p class="colophon__imprint">
+        {epoch !== null && <span>Epoch {epoch} edition</span>}
+        <span>Printed from the rates of {stamp(rates.updatedAtMs)}</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .colophon {
+    margin-top: var(--space-9);
+    padding-block: var(--space-6) var(--space-7);
+    border-top: calc(var(--rule-heavy) * 2) solid var(--ink);
+    background: var(--sheet);
+  }
+
+  .colophon__grid {
+    row-gap: var(--space-5);
+    align-items: start;
+  }
+
+  .colophon__title {
+    grid-column: 1 / span 3;
+    --wordmark-hinge: var(--sheet);
+  }
+
+  .colophon__title :global(.wordmark) {
+    width: min(100%, calc(var(--step-5) * 7.4)); /* capitals about 0.9 step tall */
+  }
+
+  /* The wordmark leads home, as the nameplate does: the hinge cut fills with blue on hover. */
+  .colophon__title a {
+    display: flex;
+    align-items: center;
+    min-height: var(--target);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* 266 px wide: 1.5 px is 32 of the mark's units. */
+  .colophon__title a:hover {
+    --wordmark-hinge: var(--blue);
+    --wordmark-hinge-h: 32;
+  }
+
+  .colophon__title a:focus-visible {
+    outline-offset: var(--space-2);
+  }
+
+  .colophon__nav {
+    grid-column: 4 / span 3;
+  }
+
+  .colophon__nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .colophon__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    font-family: var(--font-data);
+    font-size: var(--step-2);
+    font-weight: var(--wght-data-strong);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .colophon__nav a:hover {
+    text-decoration: underline;
+  }
+
+  .colophon__lines {
+    grid-column: 7 / span 6;
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--measure);
+    font-size: var(--step-3);
+    color: var(--ink-2);
+  }
+
+  .colophon__lines p:first-child {
+    color: var(--ink);
+  }
+
+  /* The data line: file names in the data face, each a link with a full-height hit area. */
+  .colophon__data a {
+    position: relative;
+    color: var(--ink);
+    text-decoration-thickness: var(--rule-hair);
+    text-underline-offset: 0.18em;
+  }
+
+  .colophon__data a::before {
+    content: '';
+    position: absolute;
+    inset: calc((var(--target) - 1lh) / -2) 0;
+  }
+
+  .colophon__data a[href$='.json'] {
+    font-family: var(--font-data);
+    font-size: 0.9em;
+  }
+
+  .colophon__data a:hover {
+    color: var(--blue);
+  }
+
+  .colophon__imprint {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    padding-top: var(--space-3);
+    border-top: var(--rule-hair) solid var(--ink-hair);
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 1023px) {
+    .colophon__lines {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .colophon__title,
+    .colophon__nav,
+    .colophon__lines {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

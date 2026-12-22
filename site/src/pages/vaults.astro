@@ -1,0 +1,117 @@
+---
+/**
+ * Vaults: the paper's funds page. The section head (the heading, the core's lead on what a vault
+ * is and what its rate means, under the dated answer in a sentence) with the dollars in vaults by
+ * coin boxed beside it; the map of every
+ * vault (what it earned against what it holds); then the vaults by coin, largest first, as
+ * classified entries in columns, each with its share price's line over the last six months.
+ * Everything is rendered at build time (the lines from the build's history); the islands follow
+ * the rates every minute and redraw the lines from history.json.
+ */
+import { buildTimeHistory, buildTimeProfiles, buildTimeRates } from '../core/data/build.ts';
+import { appRatings } from '../core/views/apps/ratings.ts';
+import { VAULTS_PAGE } from '../core/views/vaults.ts';
+import Paper from '../layouts/Paper.astro';
+import { vaultHistoryOf } from '../lib/charts.ts';
+import { providePageRates } from '../lib/page-rates.ts';
+import { firstSentence, restSentences, typeset } from '../lib/typeset.ts';
+import { Deck, Headline, Kicker } from '../ui/Type.tsx';
+import Vaults, { VaultTotals } from '../ui/vaults/Vaults.tsx';
+import VaultsAsOf from '../ui/vaults/VaultsAsOf.tsx';
+
+const rates = buildTimeRates();
+providePageRates(rates);
+const history = buildTimeHistory();
+const built = history === null ? null : vaultHistoryOf(history);
+
+/** Design words of the page. */
+const WORDS = {
+  kicker: 'Funds on Sui',
+  box: 'In the vaults today',
+};
+---
+
+<Paper title={VAULTS_PAGE.title} description={VAULTS_PAGE.description} index={VAULTS_PAGE.index} section="vaults" rates={rates}>
+  <div class="frame vpage">
+    <header class="vpage__head">
+      <div class="vpage__words" data-enter="rise">
+        <Kicker>{WORDS.kicker}</Kicker>
+        <Headline level={1} size="front">{VAULTS_PAGE.heading}</Headline>
+        <p class="asof"><VaultsAsOf client:load /></p>
+        {/* The lead's first sentence is the deck; the rest a standfirst in roman under it. */}
+        <Deck size="m">{typeset(firstSentence(VAULTS_PAGE.lead))}</Deck>
+        {restSentences(VAULTS_PAGE.lead) && <p class="vpage__standfirst">{typeset(restSentences(VAULTS_PAGE.lead))}</p>}
+      </div>
+      <aside class="vpage__box" aria-label={WORDS.box} data-enter="fade" style="--enter-delay: 120ms">
+        <p class="vpage__box-title">{WORDS.box}</p>
+        <VaultTotals client:load />
+      </aside>
+    </header>
+    <Vaults client:load built={built} ratings={appRatings(buildTimeProfiles(), rates)} />
+  </div>
+</Paper>
+
+<style>
+  .vpage {
+    display: grid;
+    row-gap: var(--band-gap);
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .vpage__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--space-6);
+    align-items: start;
+  }
+
+  .vpage__words {
+    grid-column: 1 / span 8;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .vpage__standfirst {
+    max-width: var(--measure);
+    font-family: var(--font-text);
+    font-size: var(--step-3);
+    line-height: var(--lh-text);
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  .vpage__box {
+    grid-column: 9 / -1;
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    background: var(--sheet);
+    border-top: var(--rule-heavy) solid var(--ink);
+    border-bottom: var(--rule) solid var(--ink);
+    --logo-ring: var(--sheet);
+  }
+
+  .vpage__box-title {
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-3);
+    border-bottom: var(--rule-hair) solid var(--ink-hair);
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    font-weight: var(--wght-data-strong);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  @media (max-width: 1023px) {
+    .vpage__words,
+    .vpage__box {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .vpage {
+      padding-block: var(--space-4) var(--space-7);
+    }
+  }
+</style>

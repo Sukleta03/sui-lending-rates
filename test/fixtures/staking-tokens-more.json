@@ -1,0 +1,278 @@
+{
+ "capturedOn": "2026-12-09",
+ "source": "Mysten GraphQL multiGetObjects at the checkpoint given per object",
+ "voloPool": {
+  "objectId": "0x2d914e23d82fedef1b5f56a32d5c64bdcc3087ccfea2b4d6ea51a71f587840e5",
+  "checkpoint": 353888990,
+  "version": 1135586267,
+  "json": {
+   "id": "0x2d914e23d82fedef1b5f56a32d5c64bdcc3087ccfea2b4d6ea51a71f587840e5",
+   "fee_config": {
+    "stake_fee_bps": "0",
+    "unstake_fee_bps": "3",
+    "reward_fee_bps": "1000",
+    "unstake_fee_redistribution_bps": "0",
+    "extra_fields": {
+     "id": "0xf5bef5c815d6e4b3ca34a8c9ba4848ec3bec7aaad4da4a9333b32054f4ce6da7",
+     "size": "0"
+    }
+   },
+   "fees": "34756770886773",
+   "boosted_balance": "0",
+   "boosted_reward_amount": "0",
+   "accrued_reward_fees": "42464954844904",
+   "validator_pool": {
+    "sui_pool": "3577319765",
+    "validator_infos": [
+     {
+      "staking_pool_id": "0x3a42798e217450688d4f09bcb722924ef5bc24d752da2c710c38a67774116cb7",
+      "validator_address": "0xa92837bac51949cd6bac41dcec57d2a769f3c2cd2e8c0512f3eea0a2a2102b94",
+      "active_stake": {
+       "id": "0x9d567ae37d5ea372e14d9915ca2907e751d1940692ae4cd0c8375df36ae5ef16",
+       "pool_id": "0x3a42798e217450688d4f09bcb722924ef5bc24d752da2c710c38a67774116cb7",
+       "value": "952246758446062"
+      },
+      "inactive_stake": null,
+      "exchange_rate": {
+       "sui_amount": "73849699733698000",
+       "pool_token_amount": "67178434577579561"
+      },
+      "total_sui_amount": "1046811192100908",
+      "assigned_weight": "5",
+      "last_refresh_epoch": "1336",
+      "extra_fields": {
+       "id": "0xfd6497c7445f4bea9b17c6e9bcb79cd549590061d41f17348a19580d4be3d6f6",
+       "size": "0"
+      }
+     },
+     {
+      "staking_pool_id": "0xcf99f5ac976b572ff9b49a0bf08abd0c9f51f3e6327edec4275d9e38b64797d3",
+      "validator_address": "0xb7ccff74eb345067c050f6f3d91d2def9cc89219558f5a1bdac866b2414ec248",
+      "active_stake": {
+       "id": "0x38363e5092acfdc2b02280e20443aa7b3822a4fde79ef04a5e26925e95f1167a",
+       "pool_id": "0xcf99f5ac976b572ff9b49a0bf08abd0c9f51f3e6327edec4275d9e38b64797d3",
+       "value": "19839334938694062"
+      },
+      "inactive_stake": {
+       "id": "0x2865f9af7dd61b1bc599436f528259a271a536c97bdf93442f66baf58c5ab7c7",
+       "pool_id": "0xcf99f5ac976b572ff9b49a0bf08abd0c9f51f3e6327edec4275d9e38b64797d3",
+       "stake_activation_epoch": "1337",
+       "principal": "3878996205"
+      },
+      "exchange_rate": {
+       "sui_amount": "55474743167726273",
+       "pool_token_amount": "53779920836992287"
+      },
+      "total_sui_amount": "20464556321875982",
+      "assigned_weight": "95",
+      "last_refresh_epoch": "1336",
+      "extra_fields": {
+       "id": "0x323d78259f03c72e67e8b9b4587628c70bafded2f1321d894571075b03d77b77",
+       "size": "0"
+      }
+     }
+    ],
+    "total_sui_supply": "21511371091296655",
+    "last_refresh_epoch": "1336",
+    "total_weight": "100",
+    "manage": {
+     "version": "2",
+     "paused": true
+    },
+    "extra_fields": {
+     "id": "0x2ae9ed181c8af86fdb7e550e812ca18c133b4c3a04ddaf4d9f6e11acae39cc36",
+     "size": "0"
+    }
+   },
+   "manage": {
+    "version": "2",
+    "paused": false
+   },
+   "extra_fields": {
+    "id": "0xb677682a7ebb5169ef505c42a1072a5ff9fc90e010d6c8f83e09935145a71f00",
+    "size": "0"
+   }
+  }
+ },
+ "voloMetadata": {
+  "objectId": "0x680cd26af32b2bde8d3361e804c53ec1d1cfe24c7f039eb7f549e8dfde389a60",
+  "checkpoint": 353888990,
+  "version": 1135586267,
+  "json": {
+   "id": "0x680cd26af32b2bde8d3361e804c53ec1d1cfe24c7f039eb7f549e8dfde389a60",
+   "version": "1",
+   "total_supply": {
+    "value": "20208947294243916"
+   }
+  }
+ },
+ "aftermathState": {
+  "objectId": "0x55486449e41d89cfbdb20e005c1c5c1007858ad5b4d5d7c047d2b3b592fe8791",
+  "checkpoint": 353881984,
+  "version": 1135560147,
+  "json": {
+   "id": "0x55486449e41d89cfbdb20e005c1c5c1007858ad5b4d5d7c047d2b3b592fe8791",
+   "protocol_config": {
+    "max_validator_fee": "50000000000000000",
+    "dev_account": "0x4c4c78ec83ad94d9e838659b479f5dfd6030aea7b8d3d4b3b02739ae13eb2fe7",
+    "default_unstake_protocol_fee": {
+     "total_fee": "50000000000000000",
+     "treasury_allocation": "500000000000000000",
+     "dev_wallet_allocation": "250000000000000000",
+     "crank_incentive_allocation": "250000000000000000",
+     "referee_discount": "50000000000000000"
+    },
+    "atomic_unstake_protocol_fee": {
+     "max_fee": "10000000000000000",
+     "min_fee": "1000000000000000",
+     "treasury_allocation": "500000000000000000",
+     "dev_wallet_allocation": "250000000000000000",
+     "crank_incentive_allocation": "250000000000000000",
+     "referee_discount": "50000000000000000"
+    },
+    "atomic_unstake_sui_reserves_target_value": "10000000000000",
+    "min_staking_threshold": "1000000000",
+    "crank_incentive_reward_per_instruction": "2000",
+    "max_crank_incentive_reward": "2000000",
+    "reference_gas_price": "1000",
+    "min_fields_requests_per_tx": "0",
+    "pool_rates_epoch_gap": "6",
+    "unstaking_bunch_size": "5"
+   },
+   "validator_configs": {
+    "id": "0x8536350cfb8a8efdd133a1e087b55416d431f7e8b894f77b55b20c4b799ebad9",
+    "size": "124",
+    "head": "0x11ec7353e9e08ed4ca13b935ad930a2f937112736aec5eedd08c95cc5cd4c264",
+    "tail": "0x0720f1f5072020312a5491650da4814aa0484122b410d6767aee98e14d7b4fbe"
+   },
+   "staked_sui_storage": {
+    "id": "0xf31bde96d56612e0f6c510b9bd1b607608ab7b871a672cba8fbb2ff76a9839af"
+   },
+   "crank_incentive_reward_pool": "23104125318924",
+   "sui_reserves": "12",
+   "atomic_unstake_sui_reserves": "1025222321830",
+   "afsui_bin": "0",
+   "pending_unstake_records": {
+    "contents": {
+     "id": "0xac7ab1a584cf8e19b633d1c868b914080275ea87853eb716a949c778b75f00d9",
+     "size": "0"
+    }
+   },
+   "inactive_stakes": {
+    "contents": {
+     "id": "0x4d6cc7f494cfcc000a405f47aa79471febc990c6a6dfb2d57c96b678b1ebe16f",
+     "size": "0"
+    }
+   },
+   "active_epoch": "1336",
+   "epoch_was_changed_state": {
+    "is_epoch_processing": false,
+    "is_inactive_stakes_processed": false,
+    "is_unstaking_deque_sorted": false,
+    "is_total_sui_amount_updated": false,
+    "is_unstaking_from_storage_processed": false,
+    "is_pending_unstakes_processed": false,
+    "amount_to_unstake": "0",
+    "reserves_before_unstake": "0"
+   },
+   "total_sui_amount": "1810929461801680",
+   "total_rewards_amount": "125897347507685"
+  }
+ },
+ "aftermathSafe": {
+  "objectId": "0xeb685899830dd5837b47007809c76d91a098d52aabbf61e8ac467c59e5cc4610",
+  "checkpoint": 353881984,
+  "version": 1135560147,
+  "json": {
+   "id": "0xeb685899830dd5837b47007809c76d91a098d52aabbf61e8ac467c59e5cc4610",
+   "owner_cap_id": "0x64beac9c2d7a1daec3f12dad095c83d8bc62ceea2e11c648dab0809736fa13e6",
+   "authorized_object_id": "0x55486449e41d89cfbdb20e005c1c5c1007858ad5b4d5d7c047d2b3b592fe8791",
+   "obj": {
+    "id": "0xb45e29ed6d6dc4d151cb0355814efd3b4172e4decf97ed6802b7421c4f7a34c9",
+    "total_supply": {
+     "value": "1679975933727030"
+    }
+   }
+  }
+ },
+ "alphafi": {
+  "objectId": "0x1adb343ab351458e151bc392fbf1558b3332467f23bda45ae67cd355a57fd5f5",
+  "checkpoint": 353888990,
+  "version": 1135560134,
+  "json": {
+   "id": "0x1adb343ab351458e151bc392fbf1558b3332467f23bda45ae67cd355a57fd5f5",
+   "lst_treasury_cap": {
+    "id": "0x84d74e399c3b47e809aa13e23badadaee9ea425dacbac804ed71326f4f5ab0ac",
+    "total_supply": {
+     "value": "593907594268042"
+    }
+   },
+   "fee_config": {
+    "element": {
+     "sui_mint_fee_bps": "0",
+     "staked_sui_mint_fee_bps": "0",
+     "redeem_fee_bps": "1",
+     "staked_sui_redeem_fee_bps": "0",
+     "spread_fee_bps": "1000",
+     "flash_stake_fee_bps": "0",
+     "custom_redeem_fee_bps": "0",
+     "redeem_fee_distribution_component_bps": "10000",
+     "extra_fields": {
+      "id": "0x162db31ddbe681ef21d279f97b00fb7d02484017b5fcb7ca0ab8e755021b74ed",
+      "size": "0"
+     }
+    }
+   },
+   "fees": "0",
+   "accrued_spread_fees": "6870259545",
+   "storage": {
+    "sui_pool": "17556969038",
+    "validator_infos": [
+     {
+      "staking_pool_id": "0x748a0ce980c3804d21267a4d359ac5c64bd40cb6a3e02a527b45f828cf8fd30d",
+      "validator_address": "0x4fffd0005522be4bc029724c7f0f6ed7093a6bf3a09b90e62f61dc15181e1a3e",
+      "active_stake": {
+       "id": "0xe1ebd876e24c9758d4ee985ae951e9e0c37ca08eb4ba4cde53b35e8edd89c565",
+       "pool_id": "0x748a0ce980c3804d21267a4d359ac5c64bd40cb6a3e02a527b45f828cf8fd30d",
+       "value": "558656900421504"
+      },
+      "inactive_stake": null,
+      "exchange_rate": {
+       "sui_amount": "217490520064517676",
+       "pool_token_amount": "196389368450773639"
+      },
+      "total_sui_amount": "618682063946653",
+      "assigned_weight": "100",
+      "extra_fields": {
+       "id": "0x76e5c70652c3dfef0c39632afa8d01a1a15b3d4cf89b140317890e25e716a3dc",
+       "size": "0"
+      }
+     }
+    ],
+    "total_sui_supply": "618699620915691",
+    "last_refresh_epoch": "1335",
+    "total_weight": "100",
+    "validator_addresses_and_weights": {
+     "contents": []
+    },
+    "version": {
+     "pos0": 1
+    },
+    "extra_fields": {
+     "id": "0xce3d622e06d74ce803075fee78e214b9e21135f9e947cb1f3de7ae7eef571e3f",
+     "size": "0"
+    }
+   },
+   "flash_stake_lst": "0",
+   "collection_fee_cap_id": "0x019466989adf3cf8320f8e7ab45a44c6f8ce9688125852b60c82475d2d2f9849",
+   "is_paused": false,
+   "version": {
+    "pos0": 2
+   },
+   "extra_fields": {
+    "id": "0x61116ba17f70e42d75c6b0b5a0f7487f8a231d0e5d862d2a8bd4e24667139b2f",
+    "size": "0"
+   }
+  }
+ }
+}

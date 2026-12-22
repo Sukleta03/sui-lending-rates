@@ -1,0 +1,1801 @@
+{
+ "takenAtMs": 1796903682262,
+ "reserves": [
+  {
+   "id": "0x1a86cba9f4010bd1bc3a03f48d6d974411fb019b1dc0919fc265d55963bcfa0d",
+   "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+   "value": {
+    "borrow_index": {
+     "last_updated": "1796903064",
+     "value": {
+      "value": "1013659027170388149"
+     }
+    },
+    "cash": "1902802538066613",
+    "cash_reserve": {
+     "value": "3051275919228172717276036077161"
+    },
+    "debt": {
+     "value": "7025859827001206863586380180628613"
+    },
+    "id": "0x7fee1eee1b1adf0e843113a9317d384121acf723e3bbc134babc1426b40effff",
+    "total_supply": "8841590297267235"
+   }
+  },
+  {
+   "id": "0xbdc6f58cad76fe6bdf5c10788ae6c1c20ebaa223aaabc7fb94185e83a88f5193",
+   "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+   "value": {
+    "borrow_index": {
+     "last_updated": "1796902747",
+     "value": {
+      "value": "1028619314947942957"
+     }
+    },
+    "cash": "13459419889583",
+    "cash_reserve": {
+     "value": "19088934450259339464195259123"
+    },
+    "debt": {
+     "value": "27443418262194273307109641487568"
+    },
+    "id": "0x557b478976b9bdfb4a34e8a1f84f0a771fe2497a912176f5217ff16c01d04b3d",
+    "total_supply": "40305308687008"
+   }
+  }
+ ],
+ "assets": [
+  {
+   "id": "0x2035df7acbc8cb02f86decd98fa92ccfea614e45fc290a8c96c1f0b7faec4318",
+   "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+   "value": {
+    "flash_loan_lock": false,
+    "id": "0x8de2b4701014d6f574d8036a46b9b132270a33aa956a4fa634f9bc171a5110e0",
+    "interest_model": {
+     "base_borrow_rate_per_sec": {
+      "value": "158548960"
+     },
+     "borrow_rate_on_high_kink": {
+      "value": "475646880"
+     },
+     "borrow_rate_on_mid_kink": {
+      "value": "317097920"
+     },
+     "high_kink": {
+      "value": "900000000000000000"
+     },
+     "max_borrow_rate": {
+      "value": "6341958397"
+     },
+     "mid_kink": {
+      "value": "800000000000000000"
+     }
+    }
+   }
+  },
+  {
+   "id": "0x4de45039e9c53a129cab826cc8a6531a1c45e7dc27eb3a824efb09acfd13581a",
+   "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+   "value": {
+    "flash_loan_lock": false,
+    "id": "0x12f5a8d45ad21f999014adc70a8accee55a9cbff959f178853afbbd19631cf09",
+    "interest_model": {
+     "base_borrow_rate_per_sec": {
+      "value": "158548960"
+     },
+     "borrow_rate_on_high_kink": {
+      "value": "3170979198"
+     },
+     "borrow_rate_on_mid_kink": {
+      "value": "1585489599"
+     },
+     "high_kink": {
+      "value": "900000000000000000"
+     },
+     "max_borrow_rate": {
+      "value": "6341958397"
+     },
+     "mid_kink": {
+      "value": "800000000000000000"
+     }
+    }
+   }
+  }
+ ],
+ "assetFields": [
+  [
+   {
+    "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::asset::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::asset::AssetConfig>",
+    "json": {
+     "id": "0xff018e8920ede5e401c1dc6222389ef2f0fc9b195a6e508f0abf7030a8bc68bb",
+     "name": {
+      "dummy_field": false
+     },
+     "value": {
+      "liquidation_fee_rate": {
+       "value": "20000000000000000"
+      },
+      "max_borrow_amount": "16000000000000000",
+      "max_deposit_amount": "18000000000000000",
+      "min_borrow_amount": "5000000000",
+      "repay_fee_rate": {
+       "value": "200000000000000000"
+      }
+     }
+    }
+   },
+   {
+    "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::asset::BorrowPaused",
+    "json": {
+     "id": "0x9610bf978cf4a111afdbadb080eef5fe6c7b555383dedec563fe23b5066a9b3f",
+     "name": {
+      "dummy_field": false
+     },
+     "value": false
+    }
+   },
+   {
+    "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::asset::DepositPaused",
+    "json": {
+     "id": "0xba5a30598512b9c989cf65bf3820b60979f2e58f9e13ad3d9d0b2c103572ca9b",
+     "name": {
+      "dummy_field": false
+     },
+     "value": false
+    }
+   },
+   {
+    "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::asset::WithdrawPaused",
+    "json": {
+     "id": "0xf0b434aa75bb6f9890e47d5c5eaa8c4f08505b744ef7f1da175d3227589d4b05",
+     "name": {
+      "dummy_field": false
+     },
+     "value": false
+    }
+   },
+   {
+    "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::asset::FlashLoanPaused",
+    "json": {
+     "id": "0xcdb5eee846a59861b34054818e157b14c1b7fe656663001566fe2d5d4d1831be",
+     "name": {
+      "dummy_field": false
+     },
+     "value": false
+    }
+   },
+   {
+    "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::asset::LiquidationPaused",
+    "json": {
+     "id": "0x341d9953b79fcf0eb2e8a46f1fddc7fff732441083abb85913577f98db2e0294",
+     "name": {
+      "dummy_field": false
+     },
+     "value": false
+    }
+   }
+  ],
+  [
+   {
+    "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::asset::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::asset::AssetConfig>",
+    "json": {
+     "id": "0x603b9e87eeaf8adaeb07b756b20a158ad04c1f96d650149c0a8c8e3a77a5f189",
+     "name": {
+      "dummy_field": false
+     },
+     "value": {
+      "liquidation_fee_rate": {
+       "value": "20000000000000000"
+      },
+      "max_borrow_amount": "45000000000000",
+      "max_deposit_amount": "70000000000000",
+      "min_borrow_amount": "5000000",
+      "repay_fee_rate": {
+       "value": "200000000000000000"
+      }
+     }
+    }
+   },
+   {
+    "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::asset::BorrowPaused",
+    "json": {
+     "id": "0x72cb172921815d1e0a60394f86be11be8087dff7fee27b43260b915ed1b8041c",
+     "name": {
+      "dummy_field": false
+     },
+     "value": false
+    }
+   },
+   {
+    "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::asset::DepositPaused",
+    "json": {
+     "id": "0xbecc16d9885fcb3d4cfb0f752709fac41b9718657e0deef748d9d6a55adfc3d9",
+     "name": {
+      "dummy_field": false
+     },
+     "value": false
+    }
+   },
+   {
+    "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::asset::WithdrawPaused",
+    "json": {
+     "id": "0xe6610d5c58dc1604eb96cd613bd44cd5d28e9dc7eacb8c3567c51b705603fec1",
+     "name": {
+      "dummy_field": false
+     },
+     "value": false
+    }
+   },
+   {
+    "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::asset::FlashLoanPaused",
+    "json": {
+     "id": "0x2f2a8b06bfb7c2fa47b854ccd213ecceb5e204dba46b4d26eac7b1ada5e68820",
+     "name": {
+      "dummy_field": false
+     },
+     "value": false
+    }
+   },
+   {
+    "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::asset::LiquidationPaused",
+    "json": {
+     "id": "0xc52afb293524f17170f730f125c853a93c04edf86b11ce4a8c62765297a5f679",
+     "name": {
+      "dummy_field": false
+     },
+     "value": false
+    }
+   }
+  ]
+ ],
+ "groups": [
+  {
+   "field": {
+    "id": "0x0cd82f64e5869b933d5833c06f24f9f899c982cbda8b65165a1993e58a3d2383",
+    "name": 0,
+    "value": {
+     "assets": {
+      "table": {
+       "id": "0x813239c34f8ac1b0aa8f3d621f72fdb3b45c71985676029dbf197d39c9796346",
+       "keys": {
+        "contents": [
+         "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+         "375f70cf2ae4c00bf37117d0c85a2c71545e6ee05c4a5c7d282cd66a4504b068::usdt::USDT",
+         "44f838219cf67b058f3b37907b655f226153c18e33dfcd0da559a844fea9b1c1::usdsui::USDSUI",
+         "e14726c336e81b32328e92afc37345d159f5b550b09fa92bd43640cfdd0a0cfd::usdb::USDB",
+         "f16e6b723f242ec745dfd7634ad072c42d5c1d9ac9d62a39c381303eaa57693a::fdusd::FDUSD",
+         "960b531667636f39e85867775f52f6b1f220a058c4de786905bdf761e06a56bb::usdy::USDY",
+         "aafb102dd0902f5055cadecd687fb5b71ca82ef0e0285d90afde828ec58ca96b::btc::BTC",
+         "876a4b7bce8aeaef60464c11f4026903e9afacab79b9b142686158aa86560b50::xbtc::XBTC",
+         "3e8e9423d80e1774a7ca128fccd8bf5f1f7753be658c5e645929037f7c819040::lbtc::LBTC",
+         "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+         "d0e89b2af5e4910726fbcd8b8dd37bb79b29e5f83f7491bca830e94f7f226d29::eth::ETH",
+         "bde4ba4c2e274a60ce15c1cfff9e5c42e41654ac8b6d906a57efa4bd3c29f47d::hasui::HASUI",
+         "d1b72982e40348d069bb1ff701e634c117bb5f741f44dff91e472d3b01461e55::stsui::STSUI",
+         "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+         "f325ce1300e8dac124071d3152c5c5ee6174914f8bc2161e88329cf579246efc::afsui::AFSUI",
+         "83556891f4a0f233ce7b05cfe7f957d4020492a34f5405b2cb9377d060bef4bf::spring_sui::SPRING_SUI",
+         "8f2b5eb696ed88b71fea398d330bccfa52f6e2a5a8e1ac6180fcb25c6de42ebc::coin::COIN",
+         "7a479e7a6e75323ac9125656a9ca795e11ea42165ac4206af44d1b66e9563be9::svbtc::SVBTC",
+         "d30fb3f8914efdbeb7b8e85fae1d65dc584b44a1281f66737b92bb9f03a59d06::btc::BTC"
+        ]
+       },
+       "table": {
+        "id": "0xd461e9640a3696e89963ad51b9baa67a46afd2332eb7ab0b7130d0164b02fa6d",
+        "size": "19"
+       },
+       "with_keys": true
+      }
+     },
+     "assets_borrows": {
+      "table": {
+       "id": "0xd4642c40999f52875ac29fea98b455f6966b5634703db27ded98d2b1888eb98b",
+       "keys": {
+        "contents": [
+         "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+         "375f70cf2ae4c00bf37117d0c85a2c71545e6ee05c4a5c7d282cd66a4504b068::usdt::USDT",
+         "44f838219cf67b058f3b37907b655f226153c18e33dfcd0da559a844fea9b1c1::usdsui::USDSUI",
+         "e14726c336e81b32328e92afc37345d159f5b550b09fa92bd43640cfdd0a0cfd::usdb::USDB",
+         "f16e6b723f242ec745dfd7634ad072c42d5c1d9ac9d62a39c381303eaa57693a::fdusd::FDUSD",
+         "960b531667636f39e85867775f52f6b1f220a058c4de786905bdf761e06a56bb::usdy::USDY",
+         "aafb102dd0902f5055cadecd687fb5b71ca82ef0e0285d90afde828ec58ca96b::btc::BTC",
+         "876a4b7bce8aeaef60464c11f4026903e9afacab79b9b142686158aa86560b50::xbtc::XBTC",
+         "3e8e9423d80e1774a7ca128fccd8bf5f1f7753be658c5e645929037f7c819040::lbtc::LBTC",
+         "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+         "d0e89b2af5e4910726fbcd8b8dd37bb79b29e5f83f7491bca830e94f7f226d29::eth::ETH",
+         "bde4ba4c2e274a60ce15c1cfff9e5c42e41654ac8b6d906a57efa4bd3c29f47d::hasui::HASUI",
+         "d1b72982e40348d069bb1ff701e634c117bb5f741f44dff91e472d3b01461e55::stsui::STSUI",
+         "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+         "f325ce1300e8dac124071d3152c5c5ee6174914f8bc2161e88329cf579246efc::afsui::AFSUI",
+         "83556891f4a0f233ce7b05cfe7f957d4020492a34f5405b2cb9377d060bef4bf::spring_sui::SPRING_SUI",
+         "8f2b5eb696ed88b71fea398d330bccfa52f6e2a5a8e1ac6180fcb25c6de42ebc::coin::COIN",
+         "7a479e7a6e75323ac9125656a9ca795e11ea42165ac4206af44d1b66e9563be9::svbtc::SVBTC",
+         "d30fb3f8914efdbeb7b8e85fae1d65dc584b44a1281f66737b92bb9f03a59d06::btc::BTC"
+        ]
+       },
+       "table": {
+        "id": "0x769cd3dc231a18966c23f68fa98c5d9959287b4729e60d459c1d3c31319484fa",
+        "size": "19"
+       },
+       "with_keys": true
+      }
+     },
+     "oracle_base_token": {
+      "id": 0
+     }
+    }
+   },
+   "refs": [
+    {
+     "id": "0x02fec7149332e52ea206b726654427940e584116a0bb88de066e4c43cb525a2e",
+     "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+     "value": {
+      "id": "0x88c82f2f42f9e7c55d100d14e8a7fe0ce7aab7a5963358b17c8219e631a0f099"
+     }
+    },
+    {
+     "id": "0x9da5085a3de0f5c2b47b31a7d3d610892a02668a812c550df7e2dfd16b14fb0b",
+     "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+     "value": {
+      "id": "0x212a4aa5d6e56c8e69325bc5d5e3a7d9d3d456803d1b74d6a032986db0ea97fb"
+     }
+    }
+   ],
+   "terms": [
+    [
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeBorrow>",
+      "json": {
+       "id": "0x8b6403085f556c654ce730b116cb5440e7ed1034bcf822a6c56d76b8ef830c35",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "borrow_weight": {
+         "value": "1250000000000000000"
+        },
+        "max_borrow_amount": "9000000000000000"
+       }
+      }
+     },
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeFlashLoan>",
+      "json": {
+       "id": "0x562478e2407af38109e8550869457345048646722618560405d263902f101062",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "flash_loan_fee_rate": {
+         "value": "100000000000000"
+        }
+       }
+      }
+     },
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeCollateral>",
+      "json": {
+       "id": "0xe38362c69dba0c375aa70d97df533597a9b19295f7c4d4adaf759ccb86ccd4a8",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "collateral_factor": {
+         "value": "600000000000000000"
+        },
+        "liquidation_factor": {
+         "value": "690000000000000000"
+        },
+        "liquidation_incentive": {
+         "value": "100000000000000000"
+        }
+       }
+      }
+     },
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeRateLimiter>",
+      "json": {
+       "id": "0x0927a782179c5acf9c0b38373171face4f1e099322ee4fb0522e2446b647e39f",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "borrow": {
+         "outflow_cycle_duration": 86400,
+         "outflow_limit": "3750000000000000",
+         "outflow_segment_duration": 3600,
+         "outflow_segments": [
+          {
+           "index": "499128",
+           "value": "190000000000000"
+          },
+          {
+           "index": "499129",
+           "value": "3993000000000"
+          },
+          {
+           "index": "499106",
+           "value": "0"
+          },
+          {
+           "index": "499059",
+           "value": "0"
+          },
+          {
+           "index": "498988",
+           "value": "0"
+          },
+          {
+           "index": "498917",
+           "value": "6748000000"
+          },
+          {
+           "index": "498918",
+           "value": "0"
+          },
+          {
+           "index": "499111",
+           "value": "385000000000"
+          },
+          {
+           "index": "499136",
+           "value": "0"
+          },
+          {
+           "index": "499113",
+           "value": "124000000000000"
+          },
+          {
+           "index": "499114",
+           "value": "10517014368468"
+          },
+          {
+           "index": "499139",
+           "value": "193000000000000"
+          },
+          {
+           "index": "498996",
+           "value": "0"
+          },
+          {
+           "index": "499117",
+           "value": "0"
+          },
+          {
+           "index": "498998",
+           "value": "30150000000"
+          },
+          {
+           "index": "499119",
+           "value": "0"
+          },
+          {
+           "index": "499120",
+           "value": "40000000000"
+          },
+          {
+           "index": "499025",
+           "value": "0"
+          },
+          {
+           "index": "498930",
+           "value": "7000000000000"
+          },
+          {
+           "index": "499003",
+           "value": "0"
+          },
+          {
+           "index": "498524",
+           "value": "0"
+          },
+          {
+           "index": "498933",
+           "value": "0"
+          },
+          {
+           "index": "499126",
+           "value": "0"
+          },
+          {
+           "index": "498935",
+           "value": "0"
+          }
+         ]
+        },
+        "deposit": {
+         "outflow_cycle_duration": 86400,
+         "outflow_limit": "5000000000000000",
+         "outflow_segment_duration": 3600,
+         "outflow_segments": [
+          {
+           "index": "499128",
+           "value": "0"
+          },
+          {
+           "index": "499129",
+           "value": "0"
+          },
+          {
+           "index": "499130",
+           "value": "0"
+          },
+          {
+           "index": "499131",
+           "value": "0"
+          },
+          {
+           "index": "499132",
+           "value": "0"
+          },
+          {
+           "index": "499133",
+           "value": "0"
+          },
+          {
+           "index": "499134",
+           "value": "84401856395"
+          },
+          {
+           "index": "499135",
+           "value": "1738400557"
+          },
+          {
+           "index": "499112",
+           "value": "74269074496"
+          },
+          {
+           "index": "499137",
+           "value": "0"
+          },
+          {
+           "index": "499138",
+           "value": "292518222774"
+          },
+          {
+           "index": "499139",
+           "value": "0"
+          },
+          {
+           "index": "499116",
+           "value": "0"
+          },
+          {
+           "index": "499117",
+           "value": "0"
+          },
+          {
+           "index": "499118",
+           "value": "0"
+          },
+          {
+           "index": "499119",
+           "value": "7603466882374"
+          },
+          {
+           "index": "499120",
+           "value": "0"
+          },
+          {
+           "index": "499121",
+           "value": "1028000254513"
+          },
+          {
+           "index": "499122",
+           "value": "20061500131"
+          },
+          {
+           "index": "499123",
+           "value": "0"
+          },
+          {
+           "index": "499124",
+           "value": "0"
+          },
+          {
+           "index": "499125",
+           "value": "3102551223857"
+          },
+          {
+           "index": "499102",
+           "value": "0"
+          },
+          {
+           "index": "499103",
+           "value": "0"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ],
+    [
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeBorrow>",
+      "json": {
+       "id": "0xc8b15732cf48d7894b417cb37f694b5fad2498fb548d6d7768b03bf484cb4061",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "borrow_weight": {
+         "value": "1000000000000000000"
+        },
+        "max_borrow_amount": "18000000000000"
+       }
+      }
+     },
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeFlashLoan>",
+      "json": {
+       "id": "0x6cc2ed3b57f42a72b807f77287954b1f9dadee6bd725aac3dbeeae9c3abe6d06",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "flash_loan_fee_rate": {
+         "value": "100000000000000"
+        }
+       }
+      }
+     },
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeCollateral>",
+      "json": {
+       "id": "0x8c27fa451a48fd10cad6675db70126ce76e42c5dab1a0a04b8397b09fedf4228",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "collateral_factor": {
+         "value": "700000000000000000"
+        },
+        "liquidation_factor": {
+         "value": "760000000000000000"
+        },
+        "liquidation_incentive": {
+         "value": "100000000000000000"
+        }
+       }
+      }
+     },
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeRateLimiter>",
+      "json": {
+       "id": "0x67ddfd5710b5c57a2fdae9b70ab13a1cb6c5d06f888ff3ad5bb3bb054586f29a",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "borrow": {
+         "outflow_cycle_duration": 86400,
+         "outflow_limit": "2000000000000",
+         "outflow_segment_duration": 3600,
+         "outflow_segments": [
+          {
+           "index": "499128",
+           "value": "208755770209"
+          },
+          {
+           "index": "499129",
+           "value": "12200000000"
+          },
+          {
+           "index": "499130",
+           "value": "10000000"
+          },
+          {
+           "index": "499131",
+           "value": "56876700198"
+          },
+          {
+           "index": "499132",
+           "value": "0"
+          },
+          {
+           "index": "499133",
+           "value": "1500000000"
+          },
+          {
+           "index": "499086",
+           "value": "100000000000"
+          },
+          {
+           "index": "499135",
+           "value": "34949074421"
+          },
+          {
+           "index": "499136",
+           "value": "5000000000"
+          },
+          {
+           "index": "499137",
+           "value": "3464000000"
+          },
+          {
+           "index": "499138",
+           "value": "27000000000"
+          },
+          {
+           "index": "499139",
+           "value": "114816701665"
+          },
+          {
+           "index": "499116",
+           "value": "50000000000"
+          },
+          {
+           "index": "499117",
+           "value": "93900346499"
+          },
+          {
+           "index": "499118",
+           "value": "10000000"
+          },
+          {
+           "index": "499119",
+           "value": "3160000000"
+          },
+          {
+           "index": "499096",
+           "value": "6000000"
+          },
+          {
+           "index": "499121",
+           "value": "1700000000"
+          },
+          {
+           "index": "499050",
+           "value": "20000000000"
+          },
+          {
+           "index": "499123",
+           "value": "15000000"
+          },
+          {
+           "index": "499124",
+           "value": "435000000"
+          },
+          {
+           "index": "499125",
+           "value": "1000000000"
+          },
+          {
+           "index": "499126",
+           "value": "0"
+          },
+          {
+           "index": "499079",
+           "value": "0"
+          }
+         ]
+        },
+        "deposit": {
+         "outflow_cycle_duration": 86400,
+         "outflow_limit": "5000000000000",
+         "outflow_segment_duration": 3600,
+         "outflow_segments": [
+          {
+           "index": "499128",
+           "value": "0"
+          },
+          {
+           "index": "499129",
+           "value": "0"
+          },
+          {
+           "index": "499130",
+           "value": "30200016698"
+          },
+          {
+           "index": "499131",
+           "value": "0"
+          },
+          {
+           "index": "499132",
+           "value": "20002407126"
+          },
+          {
+           "index": "499133",
+           "value": "20024422489"
+          },
+          {
+           "index": "499134",
+           "value": "0"
+          },
+          {
+           "index": "499135",
+           "value": "0"
+          },
+          {
+           "index": "499136",
+           "value": "0"
+          },
+          {
+           "index": "499137",
+           "value": "0"
+          },
+          {
+           "index": "499138",
+           "value": "123478167247"
+          },
+          {
+           "index": "499139",
+           "value": "30037688654"
+          },
+          {
+           "index": "499116",
+           "value": "40000002426"
+          },
+          {
+           "index": "499117",
+           "value": "0"
+          },
+          {
+           "index": "499118",
+           "value": "14319604922"
+          },
+          {
+           "index": "499119",
+           "value": "10004488624"
+          },
+          {
+           "index": "499120",
+           "value": "20900049005"
+          },
+          {
+           "index": "499121",
+           "value": "1707197874"
+          },
+          {
+           "index": "499122",
+           "value": "0"
+          },
+          {
+           "index": "499123",
+           "value": "0"
+          },
+          {
+           "index": "499124",
+           "value": "19337762519"
+          },
+          {
+           "index": "499053",
+           "value": "148400311246"
+          },
+          {
+           "index": "499126",
+           "value": "0"
+          },
+          {
+           "index": "499127",
+           "value": "0"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   ],
+   "borrowed": [
+    {
+     "id": "0xd186677997467495cbe86d98a0b551b143fb43ec7fda42cc549e70b753431c47",
+     "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+     "value": {
+      "value": "569484514127004105274447835699248"
+     }
+    },
+    {
+     "id": "0xf119a7545c5c3182e70a91d2718220ce619672315fc3d24af64cff01b88aaa9d",
+     "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+     "value": {
+      "value": "5847104759540373427427210110647"
+     }
+    }
+   ]
+  },
+  {
+   "field": {
+    "id": "0x2bb7303163da753cfacd03f20a1876becbe1ecbe9dc93a81d91b9d18c6066afd",
+    "name": 8,
+    "value": {
+     "assets": {
+      "table": {
+       "id": "0xb8144225ce5587b57d8f60bb3480d0627c47f398a16cd07f5a633f61ec8b9653",
+       "keys": {
+        "contents": [
+         "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+         "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC"
+        ]
+       },
+       "table": {
+        "id": "0xd8e87a2b1098e1cf1a2887e2c0fae911047243b6f9bb56a9533b5605e30160f7",
+        "size": "2"
+       },
+       "with_keys": true
+      }
+     },
+     "assets_borrows": {
+      "table": {
+       "id": "0xf3300697e55cc1a2661f02e2070d4e79c00b0a8cdb45f1cdd63d48f8917bfb7a",
+       "keys": {
+        "contents": [
+         "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+         "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC"
+        ]
+       },
+       "table": {
+        "id": "0xca970e5d0c1ba2554cb37c02e892e320606ce1d0efdf9b94dcb6286ad5c829d1",
+        "size": "2"
+       },
+       "with_keys": true
+      }
+     },
+     "oracle_base_token": {
+      "id": 0
+     }
+    }
+   },
+   "refs": [
+    {
+     "id": "0x2d0bcc29597e9f10090752452a2e02a4cfd9da59e356eaf5e472016776e6fa9c",
+     "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+     "value": {
+      "id": "0xd34dd5c557e1baa5a84ee4d260d253b57324c3d6332360d68b45d3671d72bfa7"
+     }
+    },
+    {
+     "id": "0xf03b100cc4d51172072b27cdedfb792a529fc2158c0d4896c7522b210aa6b088",
+     "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+     "value": {
+      "id": "0x0243b830bd98c6e20d0291210b72ab68f22abbf9321cee8b43389f28ecf0a53f"
+     }
+    }
+   ],
+   "terms": [
+    [
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeBorrow>",
+      "json": {
+       "id": "0xd5b13a8e33783e8eea641ff924d6808ad08bcb08fddcfb3dd3389a39bb580cdc",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "borrow_weight": {
+         "value": "1000000000000000000"
+        },
+        "max_borrow_amount": "800000000000"
+       }
+      }
+     },
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeFlashLoan>",
+      "json": {
+       "id": "0x4709a7fab3676b2a65cb2d2198ffee9ca1536b97efa3f40da08a4cb1de0c339d",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "flash_loan_fee_rate": {
+         "value": "100000000000000"
+        }
+       }
+      }
+     },
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeCollateral>",
+      "json": {
+       "id": "0x875baa25526575cb222bbb7668821d6f47bbe11ce8430c8a984cbff63c77c03f",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "collateral_factor": {
+         "value": "0"
+        },
+        "liquidation_factor": {
+         "value": "100000000000000"
+        },
+        "liquidation_incentive": {
+         "value": "200000000000000"
+        }
+       }
+      }
+     },
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeRateLimiter>",
+      "json": {
+       "id": "0x014e883b71780a2704320ed5a42095f071d4449b8f10e381882ed5ee1c1c39f1",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "borrow": {
+         "outflow_cycle_duration": 86400,
+         "outflow_limit": "200000000000",
+         "outflow_segment_duration": 3600,
+         "outflow_segments": [
+          {
+           "index": "499008",
+           "value": "33985971"
+          },
+          {
+           "index": "496441",
+           "value": "14299489"
+          },
+          {
+           "index": "498530",
+           "value": "50236008"
+          },
+          {
+           "index": "498147",
+           "value": "410495206"
+          },
+          {
+           "index": "498724",
+           "value": "200020000"
+          },
+          {
+           "index": "498245",
+           "value": "88543767"
+          },
+          {
+           "index": "499062",
+           "value": "150015000"
+          },
+          {
+           "index": "498703",
+           "value": "26277320"
+          },
+          {
+           "index": "498680",
+           "value": "0"
+          },
+          {
+           "index": "498969",
+           "value": "0"
+          },
+          {
+           "index": "499018",
+           "value": "0"
+          },
+          {
+           "index": "498395",
+           "value": "0"
+          },
+          {
+           "index": "497724",
+           "value": "0"
+          },
+          {
+           "index": "498589",
+           "value": "23943611"
+          },
+          {
+           "index": "499022",
+           "value": "0"
+          },
+          {
+           "index": "498471",
+           "value": "86736460"
+          },
+          {
+           "index": "498760",
+           "value": "0"
+          },
+          {
+           "index": "498473",
+           "value": "137655751"
+          },
+          {
+           "index": "499122",
+           "value": "9083504"
+          },
+          {
+           "index": "498283",
+           "value": "0"
+          },
+          {
+           "index": "499028",
+           "value": "0"
+          },
+          {
+           "index": "498717",
+           "value": "22897411"
+          },
+          {
+           "index": "497350",
+           "value": "0"
+          },
+          {
+           "index": "498623",
+           "value": "0"
+          }
+         ]
+        },
+        "deposit": {
+         "outflow_cycle_duration": 86400,
+         "outflow_limit": "0",
+         "outflow_segment_duration": 3600,
+         "outflow_segments": [
+          {
+           "index": "0",
+           "value": "0"
+          },
+          {
+           "index": "1",
+           "value": "0"
+          },
+          {
+           "index": "2",
+           "value": "0"
+          },
+          {
+           "index": "3",
+           "value": "0"
+          },
+          {
+           "index": "4",
+           "value": "0"
+          },
+          {
+           "index": "5",
+           "value": "0"
+          },
+          {
+           "index": "6",
+           "value": "0"
+          },
+          {
+           "index": "7",
+           "value": "0"
+          },
+          {
+           "index": "8",
+           "value": "0"
+          },
+          {
+           "index": "9",
+           "value": "0"
+          },
+          {
+           "index": "10",
+           "value": "0"
+          },
+          {
+           "index": "11",
+           "value": "0"
+          },
+          {
+           "index": "12",
+           "value": "0"
+          },
+          {
+           "index": "13",
+           "value": "0"
+          },
+          {
+           "index": "14",
+           "value": "0"
+          },
+          {
+           "index": "15",
+           "value": "0"
+          },
+          {
+           "index": "16",
+           "value": "0"
+          },
+          {
+           "index": "17",
+           "value": "0"
+          },
+          {
+           "index": "18",
+           "value": "0"
+          },
+          {
+           "index": "19",
+           "value": "0"
+          },
+          {
+           "index": "20",
+           "value": "0"
+          },
+          {
+           "index": "21",
+           "value": "0"
+          },
+          {
+           "index": "22",
+           "value": "0"
+          },
+          {
+           "index": "23",
+           "value": "0"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ],
+    [
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeBorrow>",
+      "json": {
+       "id": "0xf0342a981eadd157d4d549c80656a608d6bb3595d9cea4a1d4d62ca260cae099",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "borrow_weight": {
+         "value": "1000000000000000000"
+        },
+        "max_borrow_amount": "0"
+       }
+      }
+     },
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeFlashLoan>",
+      "json": {
+       "id": "0xbbbf3f336165fb5285db2881a0cfb7937f54fffee5ed28905e8a9e18a60fa81e",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "flash_loan_fee_rate": {
+         "value": "100000000000000"
+        }
+       }
+      }
+     },
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeCollateral>",
+      "json": {
+       "id": "0x95a2ea3370f834cf4197eec36bf8fedc314e5ad54e41c5dec9f1fe3255ca5bf7",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "collateral_factor": {
+         "value": "800000000000000000"
+        },
+        "liquidation_factor": {
+         "value": "850000000000000000"
+        },
+        "liquidation_incentive": {
+         "value": "60000000000000000"
+        }
+       }
+      }
+     },
+     {
+      "keyType": "0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::DFKey<0xfe1d8929d13b00aaecd7642dec1c6d41cab82882a1b139efa46bf61dfd6380bf::emode::EModeRateLimiter>",
+      "json": {
+       "id": "0xf09f06589aad512cd2ec553607786cb5f5fbf654a06be17442780bbacc35bbb8",
+       "name": {
+        "dummy_field": false
+       },
+       "value": {
+        "borrow": {
+         "outflow_cycle_duration": 86400,
+         "outflow_limit": "0",
+         "outflow_segment_duration": 3600,
+         "outflow_segments": [
+          {
+           "index": "0",
+           "value": "0"
+          },
+          {
+           "index": "1",
+           "value": "0"
+          },
+          {
+           "index": "2",
+           "value": "0"
+          },
+          {
+           "index": "3",
+           "value": "0"
+          },
+          {
+           "index": "4",
+           "value": "0"
+          },
+          {
+           "index": "5",
+           "value": "0"
+          },
+          {
+           "index": "6",
+           "value": "0"
+          },
+          {
+           "index": "7",
+           "value": "0"
+          },
+          {
+           "index": "8",
+           "value": "0"
+          },
+          {
+           "index": "9",
+           "value": "0"
+          },
+          {
+           "index": "10",
+           "value": "0"
+          },
+          {
+           "index": "11",
+           "value": "0"
+          },
+          {
+           "index": "12",
+           "value": "0"
+          },
+          {
+           "index": "13",
+           "value": "0"
+          },
+          {
+           "index": "14",
+           "value": "0"
+          },
+          {
+           "index": "15",
+           "value": "0"
+          },
+          {
+           "index": "16",
+           "value": "0"
+          },
+          {
+           "index": "17",
+           "value": "0"
+          },
+          {
+           "index": "18",
+           "value": "0"
+          },
+          {
+           "index": "19",
+           "value": "0"
+          },
+          {
+           "index": "20",
+           "value": "0"
+          },
+          {
+           "index": "21",
+           "value": "0"
+          },
+          {
+           "index": "22",
+           "value": "0"
+          },
+          {
+           "index": "23",
+           "value": "0"
+          }
+         ]
+        },
+        "deposit": {
+         "outflow_cycle_duration": 86400,
+         "outflow_limit": "250000000000000",
+         "outflow_segment_duration": 3600,
+         "outflow_segments": [
+          {
+           "index": "499008",
+           "value": "0"
+          },
+          {
+           "index": "496441",
+           "value": "0"
+          },
+          {
+           "index": "498530",
+           "value": "0"
+          },
+          {
+           "index": "498147",
+           "value": "0"
+          },
+          {
+           "index": "498724",
+           "value": "0"
+          },
+          {
+           "index": "498245",
+           "value": "0"
+          },
+          {
+           "index": "499062",
+           "value": "0"
+          },
+          {
+           "index": "498703",
+           "value": "0"
+          },
+          {
+           "index": "498680",
+           "value": "6560007996691"
+          },
+          {
+           "index": "498969",
+           "value": "100004732984"
+          },
+          {
+           "index": "499018",
+           "value": "186268325757"
+          },
+          {
+           "index": "498395",
+           "value": "721658834625"
+          },
+          {
+           "index": "497724",
+           "value": "1342473885652"
+          },
+          {
+           "index": "498589",
+           "value": "0"
+          },
+          {
+           "index": "499022",
+           "value": "0"
+          },
+          {
+           "index": "498471",
+           "value": "0"
+          },
+          {
+           "index": "498760",
+           "value": "200097819172"
+          },
+          {
+           "index": "498473",
+           "value": "0"
+          },
+          {
+           "index": "499122",
+           "value": "0"
+          },
+          {
+           "index": "498283",
+           "value": "1688909699361"
+          },
+          {
+           "index": "497060",
+           "value": "3294701771709"
+          },
+          {
+           "index": "498717",
+           "value": "0"
+          },
+          {
+           "index": "497350",
+           "value": "57210515156"
+          },
+          {
+           "index": "498623",
+           "value": "195376366493"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   ],
+   "borrowed": [
+    {
+     "id": "0xd85a8296ec951f5bbe74dfa91e0649b70f206b0fade18852da82c11116c67f13",
+     "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+     "value": {
+      "value": "0"
+     }
+    },
+    {
+     "id": "0xe7d076c0ba24b6f61811fd5439f4190fa9a597c994065649104d5cd7a6a2b11d",
+     "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+     "value": {
+      "value": "2268674427917665345737063048"
+     }
+    }
+   ]
+  }
+ ],
+ "depositRewards": [
+  {
+   "id": "0xa8ff2be08d9fa4c887de7d5abb254c3983c90dfc6147b767c9fce692824c55a1",
+   "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+   "value": {
+    "id": "0xa4ed957cef7ac6cc9d64daad72c4affe89f3203546ac77aa88fbb2f838607505",
+    "last_update_time_ms": "1796902753973",
+    "obligation_reward_managers": {
+     "id": "0x639bc17d1cd7f426b2307f9a725afb13585eab3833e59c5ba07f9c4336b62cd8",
+     "size": "6381"
+    },
+    "pool_rewards": [
+     {
+      "additional_fields": {
+       "id": "0x87ef4e439177869520acb190a3070fa4ff3048f40b2bb08d0186af0fc5e8ce38",
+       "size": "1"
+      },
+      "allocated_rewards": {
+       "value": "115039999999999999999999008000000"
+      },
+      "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "cumulative_rewards_per_share": {
+       "value": "2397467190550856401"
+      },
+      "end_time_ms": "1795431600000",
+      "id": "0x88082ac842bcb8fc30052fbbd0fc35631b32d98c7b7855c2c4ef5af2bf6adc3c",
+      "num_obligation_reward_managers": "218",
+      "pool_reward_manager_id": "0xa4ed957cef7ac6cc9d64daad72c4affe89f3203546ac77aa88fbb2f838607505",
+      "start_time_ms": "1794222000000",
+      "total_rewards": "115040000000000"
+     },
+     {
+      "additional_fields": {
+       "id": "0x00cb961d071a096b5a42be23b515d2491f6d032fedbc97bbacc400203dedb701",
+       "size": "1"
+      },
+      "allocated_rewards": {
+       "value": "112219999999999999999999430400000"
+      },
+      "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "cumulative_rewards_per_share": {
+       "value": "2689015453503871823"
+      },
+      "end_time_ms": "1796641200000",
+      "id": "0x0b74bbd7f23f2a9a285f205cc2216b74f65f9b5a151b39032f2692a765e42730",
+      "num_obligation_reward_managers": "281",
+      "pool_reward_manager_id": "0xa4ed957cef7ac6cc9d64daad72c4affe89f3203546ac77aa88fbb2f838607505",
+      "start_time_ms": "1795431600000",
+      "total_rewards": "112220000000000"
+     },
+     {
+      "additional_fields": {
+       "id": "0xcd72e48cab295d346d8ed2b74dc398e49416b164ac496e7aae767a46fe788deb",
+       "size": "1"
+      },
+      "allocated_rewards": {
+       "value": "37671902427298280423280401138288"
+      },
+      "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "cumulative_rewards_per_share": {
+       "value": "992754699520977849"
+      },
+      "end_time_ms": "1797246000000",
+      "id": "0x1ac8ec9e44e9d14dbc5ec40083c12e7ce0b07da8e3243b337372a8aab3e23be7",
+      "num_obligation_reward_managers": "215",
+      "pool_reward_manager_id": "0xa4ed957cef7ac6cc9d64daad72c4affe89f3203546ac77aa88fbb2f838607505",
+      "start_time_ms": "1796641200000",
+      "total_rewards": "87110000000000"
+     }
+    ],
+    "total_shares": "40305308687008"
+   }
+  },
+  {
+   "id": "0xfb619cf2bd2980ebce1659abf9221d9b1b8ba0fa07b789aadc1b0c864c531ef7",
+   "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+   "value": {
+    "id": "0xa02c893a0e9cf395c0160d597f66052e67d1791fcd7ccc0dbb3610e7e05bdd77",
+    "last_update_time_ms": "1796903064262",
+    "obligation_reward_managers": {
+     "id": "0xcafb4caa26be205319a6685d8e1dab2b10971d964ede31676bab41bd16869455",
+     "size": "46631"
+    },
+    "pool_rewards": [
+     {
+      "additional_fields": {
+       "id": "0x42b204a502a6dfd5a3891908efd9c84b87be6898f08a7dff76167084df8e09b6",
+       "size": "1"
+      },
+      "allocated_rewards": {
+       "value": "15269999999999999999999385600000"
+      },
+      "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "cumulative_rewards_per_share": {
+       "value": "954134965578255"
+      },
+      "end_time_ms": "1795431600000",
+      "id": "0x102b641cfe8a3ee2bd80e050a2853446fadf61f8b1705b3c22fe1afb5bf8da10",
+      "num_obligation_reward_managers": "349",
+      "pool_reward_manager_id": "0xa02c893a0e9cf395c0160d597f66052e67d1791fcd7ccc0dbb3610e7e05bdd77",
+      "start_time_ms": "1794222000000",
+      "total_rewards": "15270000000000"
+     },
+     {
+      "additional_fields": {
+       "id": "0x4cd63abd72ca9c479e10bdda80d8d92391b06f9a1d9e2736b36fdc3148043af2",
+       "size": "1"
+      },
+      "allocated_rewards": {
+       "value": "12339999999999999999999129600000"
+      },
+      "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "cumulative_rewards_per_share": {
+       "value": "945322213324229"
+      },
+      "end_time_ms": "1796641200000",
+      "id": "0xb96b6cb57ea52fa6dd0fb7f0a5ac3ab267b45202426972eb2161ce27ed145a9e",
+      "num_obligation_reward_managers": "385",
+      "pool_reward_manager_id": "0xa02c893a0e9cf395c0160d597f66052e67d1791fcd7ccc0dbb3610e7e05bdd77",
+      "start_time_ms": "1795431600000",
+      "total_rewards": "12340000000000"
+     },
+     {
+      "additional_fields": {
+       "id": "0x5e7d90252d2ea70e4c4e34b5091c1c21c5e342077448f4a5727bf1646207d8bb",
+       "size": "1"
+      },
+      "allocated_rewards": {
+       "value": "2671465768088624338624150192912"
+      },
+      "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "cumulative_rewards_per_share": {
+       "value": "309669303215533"
+      },
+      "end_time_ms": "1797850800000",
+      "id": "0xf33ec36c51bcdeabe9fb83f5cb02b331339726e98d4f0933a2a714d9ede8d1e5",
+      "num_obligation_reward_managers": "324",
+      "pool_reward_manager_id": "0xa02c893a0e9cf395c0160d597f66052e67d1791fcd7ccc0dbb3610e7e05bdd77",
+      "start_time_ms": "1796641200000",
+      "total_rewards": "12340000000000"
+     }
+    ],
+    "total_shares": "8841590297267235"
+   }
+  }
+ ],
+ "borrowRewards": [
+  {
+   "id": "0x872615bd9659d9c0b51219d221abc33209fc73f8a98515eb73bfb167154ac6d2",
+   "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+   "value": {
+    "id": "0xba1f50ac02b8422e5ef936258b85608ecbc843d25577e3d392b160c518f1ecd9",
+    "last_update_time_ms": "1796901002245",
+    "obligation_reward_managers": {
+     "id": "0x18e47453c52194fca353676345a8dd8da1fad79fa03f31efeb4f25995262c499",
+     "size": "1833"
+    },
+    "pool_rewards": [
+     {
+      "additional_fields": {
+       "id": "0x3a81ada20664c170591c2c1625d852c7a99d0c6125be8f531376586afe7db03d",
+       "size": "1"
+      },
+      "allocated_rewards": {
+       "value": "1199999999999999999999923200000"
+      },
+      "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "cumulative_rewards_per_share": {
+       "value": "98672092983451"
+      },
+      "end_time_ms": "1795431600000",
+      "id": "0xf21ca70c76e42dfc384b480dcd16d44d55e2f04ecfcb4f4bca844640629651df",
+      "num_obligation_reward_managers": "79",
+      "pool_reward_manager_id": "0xba1f50ac02b8422e5ef936258b85608ecbc843d25577e3d392b160c518f1ecd9",
+      "start_time_ms": "1794222000000",
+      "total_rewards": "1200000000000"
+     },
+     {
+      "additional_fields": {
+       "id": "0xd9552d9dac9985f52212ed8b048f6647afe5105f8c5a482831436946cf1e70c6",
+       "size": "1"
+      },
+      "allocated_rewards": {
+       "value": "1159999999999999999998796800000"
+      },
+      "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "cumulative_rewards_per_share": {
+       "value": "115877954621640"
+      },
+      "end_time_ms": "1796641200000",
+      "id": "0xdd1d9f4a68bd74276904125f0fdfc5e55fbfcf6f878a5884af228f8da654a6b5",
+      "num_obligation_reward_managers": "109",
+      "pool_reward_manager_id": "0xba1f50ac02b8422e5ef936258b85608ecbc843d25577e3d392b160c518f1ecd9",
+      "start_time_ms": "1795431600000",
+      "total_rewards": "1160000000000"
+     },
+     {
+      "additional_fields": {
+       "id": "0x4ed89a3df371cc37e035aadda8316b0cb9ebb5793fd113aaae8538f31c8ee8e6",
+       "size": "1"
+      },
+      "allocated_rewards": {
+       "value": "249148978339947089946831519460"
+      },
+      "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+      "cumulative_rewards_per_share": {
+       "value": "38818151793009"
+      },
+      "end_time_ms": "1797850800000",
+      "id": "0x34b379c39d518a764ce0a7bbb3705e2bbd9534f022ca270dfd44ff0aedea159a",
+      "num_obligation_reward_managers": "62",
+      "pool_reward_manager_id": "0xba1f50ac02b8422e5ef936258b85608ecbc843d25577e3d392b160c518f1ecd9",
+      "start_time_ms": "1796641200000",
+      "total_rewards": "1160000000000"
+     }
+    ],
+    "total_shares": "7011245072533079"
+   }
+  },
+  {
+   "id": "0xf4ce1c65a73e045701a475b0cd1987714301dbbbf4c4cced8a12daebccff5e6c",
+   "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+   "value": {
+    "id": "0x6d8ef74b21ea75b4f55d559b3d93a666e5c85ecbbe19712c48b664f045dabb59",
+    "last_update_time_ms": "1796902462548",
+    "obligation_reward_managers": {
+     "id": "0xc1970b2a991fd519b89ddda88ec526a1047cab2ef8036862d5600ea413d3697d",
+     "size": "2145"
+    },
+    "pool_rewards": [],
+    "total_shares": "27315852010250"
+   }
+  }
+ ],
+ "prices": [
+  {
+   "id": "0x4a879dc6a964f9f6a546e5b26c8e56e002c028dcae3007d0e5c9650e42145d39",
+   "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+   "value": {
+    "ema": {
+     "update_time": "1796902743",
+     "value": "999877360"
+    },
+    "spot": {
+     "update_time": "1796902743",
+     "value": "999862990"
+    },
+    "twap": null
+   }
+  },
+  {
+   "id": "0x97004146063dbc15025c97cbdf1decf3e332d07b0f165f4b4fd755d4e2e0d668",
+   "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+   "value": {
+    "ema": {
+     "update_time": "1796900998",
+     "value": "592592790"
+    },
+    "spot": {
+     "update_time": "1796900998",
+     "value": "595024930"
+    },
+    "twap": null
+   }
+  }
+ ],
+ "baseTokens": [
+  {
+   "id": "0x5a8f4716d1df775aa261fd62c5675090e52740c6951c20fe76427cc62857f384",
+   "name": {
+    "id": 0
+   },
+   "value": {
+    "id": "0x4123f830996e146808b7294fba8f9ff09111efcb6cb3574c4a757beba741be58",
+    "size": "27"
+   }
+  },
+  {
+   "id": "0x64fb1e17f466c2de054c4ade4e979fdae8d01637f0b04ae3991c2139659f0329",
+   "name": {
+    "id": 1
+   },
+   "value": {
+    "id": "0x3de3d9107a3180c0a104e95b62706a489c1986b659d22a6a52232ec373c0774d",
+    "size": "4"
+   }
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+/* YieldMap: funds by size and rate on one plate. */
+.ymap {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+}
+
+.ymap__ink {
+  display: block;
+}
+
+/* Measured to its column once live; before that (and without JavaScript) the build's plate is scaled to fit. */
+.ymap__svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+}
+
+.ymap__grid line {
+  stroke: var(--ink-hair);
+  stroke-width: 1;
+}
+
+.ymap__grid .ymap__tick {
+  stroke-dasharray: 1 3;
+}
+
+.ymap__grid .ymap__floor {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.ymap__grid text {
+  fill: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.ymap__mark {
+  outline: none;
+  text-decoration: none;
+}
+
+.ymap__dot {
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  /* Hover and leave answer at once; the staggered entrance is the animation below, not a delay here. */
+  transition: transform var(--dur-1) var(--ease-ink);
+}
+
+.ymap__hit {
+  fill: transparent;
+}
+
+.ymap__mark--g0 .ymap__dot {
+  fill: var(--blue);
+  stroke: var(--blue);
+}
+
+.ymap__mark--g1 .ymap__dot {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+
+.ymap__mark--g2 .ymap__dot {
+  fill: var(--paper);
+  stroke: var(--ink);
+}
+
+.ymap__mark--g3 .ymap__dot {
+  fill: url(#press-ht-blue);
+  stroke: var(--blue);
+}
+
+.ymap__name {
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  transition: opacity var(--dur-2) var(--ease-ink) calc(var(--dur-3) + var(--i) * var(--stagger));
+}
+
+.ymap__mark:hover .ymap__name,
+.ymap__mark:focus-visible .ymap__name {
+  font-weight: var(--wght-data-strong);
+  fill: var(--blue-deep);
+}
+
+.ymap__mark:hover .ymap__dot,
+.ymap__mark:focus-visible .ymap__dot {
+  transform: scale(1.4);
+}
+
+.ymap__mark:focus-visible .ymap__hit {
+  stroke: var(--blue);
+  stroke-width: 2;
+}
+
+/* What the axes mean, in words at their ends. */
+.ymap__axes text {
+  fill: var(--ink);
+  font-size: var(--step-2);
+  font-weight: var(--wght-data-strong);
+}
+
+/* The quarter that is big and paying well, tinted; each quarter's caption in large italics behind the marks. */
+.ymap__lead {
+  fill: var(--blue);
+  fill-opacity: 0.07;
+}
+
+.ymap__caption {
+  font-family: var(--font-text);
+  font-style: italic;
+  font-weight: 500;
+  fill: var(--ink-2);
+}
+
+.ymap__caption--lead {
+  fill: var(--blue-deep);
+}
+
+/* A mark's facts on hover and focus: beside the mark, above it (below it near the top of the plate). */
+.ymap__tip {
+  position: absolute;
+  z-index: var(--layer-raised);
+  display: grid;
+  gap: 2px;
+  /* Its own width, not what is left of the plate beside the mark. */
+  width: max-content;
+  max-width: min(300px, 80vw);
+  padding: var(--space-2) var(--space-3);
+  background: var(--reverse);
+  color: var(--on-reverse);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  transform: translate(var(--tip-x), calc(-100% - var(--tip-gap)));
+  pointer-events: none;
+}
+
+.ymap__tip.is-below {
+  transform: translate(var(--tip-x), var(--tip-gap));
+}
+
+.ymap__tip b {
+  font-weight: var(--wght-data-strong);
+  font-size: var(--step-2);
+}
+
+.ymap__tip span {
+  color: var(--on-reverse-2);
+}
+
+html.draw-ready .ymap__ink:not(.is-drawn) .ymap__dot {
+  opacity: 0;
+  transform: scale(0);
+  transition: none;
+}
+
+/* Printed in one after another, each mark by its place in the order. */
+html.draw-ready .ymap__ink.is-drawn .ymap__dot {
+  animation: ymap-in var(--dur-3) var(--ease-press) calc(var(--i) * var(--stagger)) backwards;
+}
+
+@keyframes ymap-in {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+html.draw-ready .ymap__ink:not(.is-drawn) .ymap__name {
+  opacity: 0;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ymap__dot,
+  .ymap__name {
+    transition: none;
+  }
+
+  html.draw-ready .ymap__ink.is-drawn .ymap__dot {
+    animation: none;
+  }
+}

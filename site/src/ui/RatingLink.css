@@ -1,0 +1,22 @@
+/* RatingLink: "Our rating" and the three blocks, one quiet line that leads to the reasons. */
+.rating-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  justify-self: start;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.rating-link__label {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+}
+
+.rating-link:hover .rating-link__label,
+.rating-link:hover .trust__label {
+  text-decoration: underline;
+  text-decoration-thickness: var(--rule);
+  text-underline-offset: 0.3em;
+}

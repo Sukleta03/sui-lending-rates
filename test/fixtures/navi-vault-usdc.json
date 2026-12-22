@@ -1,0 +1,261 @@
+{
+ "address": "0x54359eb5d0e4364bd26989899fdb472f5594d1885e1f0d816ef4a066cab2ae4c",
+ "type": "0x51cecaacaed0bd436f04ebbd8ba0ca1627c9c4d0e54ad28eff095ca78591518c::navi_vault::Vault<0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC>",
+ "json": {
+  "id": "0x54359eb5d0e4364bd26989899fdb472f5594d1885e1f0d816ef4a066cab2ae4c",
+  "version": "3",
+  "total_shares": "2356475645780",
+  "idle_balance": "0",
+  "default_market": "0xa3582097b4c57630046c0c49a88bfc6b202a3ec0a9db5597c31765f7563755a8",
+  "management_fee": "0",
+  "_performance_fee": "50000000000000000",
+  "total_assets": "2411821962099",
+  "last_update_timestamp": "1796913170",
+  "markets": {
+   "contents": [
+    {
+     "key": "0xa3582097b4c57630046c0c49a88bfc6b202a3ec0a9db5597c31765f7563755a8",
+     "value": {
+      "cap": "0",
+      "penalty": "20000000000000000",
+      "current_balance": "35468",
+      "loss": "0",
+      "last_sync_at": "1796913170744",
+      "storage_address": "0xbb4e2f4b6205c2e2a2db47aeb4f830796ec7c005f88537ee775986639bc442fe",
+      "asset_id": 10,
+      "incentive_v3_address": "0x62982dad27fb10bb314b3384d5de8d2ac2d72ab2dbeae5d801dbdb9efa816c80",
+      "incentive_v2_address": "0xf87a8acb8b81d14307894d12595541a73f19933f88e1326d5be349c7a6f7559c",
+      "account_cap": {
+       "id": "0xcdec736b106cb422199a60273dddcacae7cfeabfbb8847d7f05dbb159a60e9d6",
+       "owner": "0xcdec736b106cb422199a60273dddcacae7cfeabfbb8847d7f05dbb159a60e9d6"
+      },
+      "status": {
+       "@variant": "Active"
+      }
+     }
+    },
+    {
+     "key": "0x085b81d73c936f453a407b0ca5aaebe5a4feafe198e150dba316ce3881444967",
+     "value": {
+      "cap": "0",
+      "penalty": "20000000000000000",
+      "current_balance": "29029805483",
+      "loss": "0",
+      "last_sync_at": "1796913170744",
+      "storage_address": "0xdf18372bc9c588b96c7553bc811467a9166ed9be472b40cb45c226175377c558",
+      "asset_id": 1,
+      "incentive_v3_address": "0x5ddc7f50eff9396f3f401a6194dda7b64c2ffc64fd581d119c44ae0587119309",
+      "incentive_v2_address": "0xf87a8acb8b81d14307894d12595541a73f19933f88e1326d5be349c7a6f7559c",
+      "account_cap": {
+       "id": "0x600cd06939590bc0db289ff305e0a7d1f24f18cc953d22c3b380094ab3a35252",
+       "owner": "0x600cd06939590bc0db289ff305e0a7d1f24f18cc953d22c3b380094ab3a35252"
+      },
+      "status": {
+       "@variant": "Active"
+      }
+     }
+    },
+    {
+     "key": "0x660194c215d84cf9ac1de39de440edc059671ce04ee8131374159472a791ff84",
+     "value": {
+      "cap": "0",
+      "penalty": "20000000000000000",
+      "current_balance": "0",
+      "loss": "0",
+      "last_sync_at": "1796913170744",
+      "storage_address": "0xc2b6a52f0da7f91389eaffe4f68f4cacee43aa616bb8a4371118eafaf07cdd90",
+      "asset_id": 0,
+      "incentive_v3_address": "0x715f4d383c3fbc999c9a8030d540bf2348d65cac1cb6aa8e9fab31cd408bff55",
+      "incentive_v2_address": "0xf87a8acb8b81d14307894d12595541a73f19933f88e1326d5be349c7a6f7559c",
+      "account_cap": {
+       "id": "0xc9e9fab0fa24bd7000f844dce15ee0b3d0041a0532610491416c0d497e6eb4c4",
+       "owner": "0xc9e9fab0fa24bd7000f844dce15ee0b3d0041a0532610491416c0d497e6eb4c4"
+      },
+      "status": {
+       "@variant": "Active"
+      }
+     }
+    },
+    {
+     "key": "0xb2236866d2aacdd2368ffbb4c8afd6832e6a612aa7632fe13bdcdcd47db84208",
+     "value": {
+      "cap": "0",
+      "penalty": "20000000000000000",
+      "current_balance": "229034917908",
+      "loss": "0",
+      "last_sync_at": "1796913170744",
+      "storage_address": "0x199c1d5c2d58a4b05bbfa2338d02ad2676572a8a59ac148a5475b5c0fc53ed9f",
+      "asset_id": 0,
+      "incentive_v3_address": "0x98612a501041cb7b57edeae28b2029f55a294aae5736ab2dda629523125d7197",
+      "incentive_v2_address": "0xf87a8acb8b81d14307894d12595541a73f19933f88e1326d5be349c7a6f7559c",
+      "account_cap": {
+       "id": "0xb123b89ef40447bd343e336d70fe5b4df605d27f5d8b8e3193b9fc2e32c21a03",
+       "owner": "0xb123b89ef40447bd343e336d70fe5b4df605d27f5d8b8e3193b9fc2e32c21a03"
+      },
+      "status": {
+       "@variant": "Active"
+      }
+     }
+    },
+    {
+     "key": "0x981de52ee841ac80387e0edd85c944197a273110043351e1bf5242b47c23abe8",
+     "value": {
+      "cap": "0",
+      "penalty": "20000000000000000",
+      "current_balance": "0",
+      "loss": "0",
+      "last_sync_at": "1796913170744",
+      "storage_address": "0x51c5ad179214eb5e170dd93ba6f9b15948002caf85f7e2b091ef46d2dc2ce5b6",
+      "asset_id": 1,
+      "incentive_v3_address": "0x78b4a72683b9a36ea30877a27fd0040adbc0539fc11c2f2507fb560a83b82815",
+      "incentive_v2_address": "0xf87a8acb8b81d14307894d12595541a73f19933f88e1326d5be349c7a6f7559c",
+      "account_cap": {
+       "id": "0x1c4231b1f7b76efc164bb5711908f8110a8614e8c08a1f8dc7192399168c521c",
+       "owner": "0x1c4231b1f7b76efc164bb5711908f8110a8614e8c08a1f8dc7192399168c521c"
+      },
+      "status": {
+       "@variant": "Active"
+      }
+     }
+    },
+    {
+     "key": "0xf9045ed3f17e5efa77973983562430dc899858bc709c7bbde54c8a80bb832417",
+     "value": {
+      "cap": "0",
+      "penalty": "20000000000000000",
+      "current_balance": "1501258717",
+      "loss": "0",
+      "last_sync_at": "1796913170744",
+      "storage_address": "0x2056ca72f7c81c3fb6b3a6eea117368cad7fb0c9caa4e2a7b51ee913e9e5deb9",
+      "asset_id": 0,
+      "incentive_v3_address": "0xbcdac3d5cc7481b775a90c784acca2549599f567c3bfeaea57af5c4c48585237",
+      "incentive_v2_address": "0xf87a8acb8b81d14307894d12595541a73f19933f88e1326d5be349c7a6f7559c",
+      "account_cap": {
+       "id": "0xd753c1ab423fabb21898d5f16433cb1c1f4898acf1d2f01b5e351672575ebb6d",
+       "owner": "0xd753c1ab423fabb21898d5f16433cb1c1f4898acf1d2f01b5e351672575ebb6d"
+      },
+      "status": {
+       "@variant": "Active"
+      }
+     }
+    },
+    {
+     "key": "0x04b66a9a2619d2c22b4845133945ab3e7e613a470af1c66861587a6e72fc3c32",
+     "value": {
+      "cap": "0",
+      "penalty": "20000000000000000",
+      "current_balance": "150038835988",
+      "loss": "0",
+      "last_sync_at": "1796913170744",
+      "storage_address": "0x79db6cdbfb59a067be7d78c1003079f56d817ac33b5d372b3165daf09f31ed69",
+      "asset_id": 1,
+      "incentive_v3_address": "0xf0263a942969226ec12fd81f1bac355d08150b4c0c730bd88a598ce8e8de1df9",
+      "incentive_v2_address": "0xf87a8acb8b81d14307894d12595541a73f19933f88e1326d5be349c7a6f7559c",
+      "account_cap": {
+       "id": "0xdbdd59155ebed4fc171bc4338830d057123828acfc0f8cbd32769bfc61facade",
+       "owner": "0xdbdd59155ebed4fc171bc4338830d057123828acfc0f8cbd32769bfc61facade"
+      },
+      "status": {
+       "@variant": "Active"
+      }
+     }
+    },
+    {
+     "key": "0x396331a0d7886cd384831d1eabe2cc92e3d7486ca5d2fb69031e5a4b28008e28",
+     "value": {
+      "cap": "0",
+      "penalty": "20000000000000000",
+      "current_balance": "2002217108535",
+      "loss": "0",
+      "last_sync_at": "1796913170744",
+      "storage_address": "0xd0888df8b3d6819c76d6783268a02f8e08c979a7c900f781af3d97237ec131a0",
+      "asset_id": 0,
+      "incentive_v3_address": "0xd206376854e179b7be0ae3978197c2f89cfd0d482dbbb4911fd3bf0e85273f29",
+      "incentive_v2_address": "0xf87a8acb8b81d14307894d12595541a73f19933f88e1326d5be349c7a6f7559c",
+      "account_cap": {
+       "id": "0x84141cc8441e057e7a28494fc318edf01fd191eee88fa7a13e8fde62ce9c1adb",
+       "owner": "0x84141cc8441e057e7a28494fc318edf01fd191eee88fa7a13e8fde62ce9c1adb"
+      },
+      "status": {
+       "@variant": "Active"
+      }
+     }
+    }
+   ]
+  },
+  "pending_management_fee_shares": "0",
+  "pending_performance_fee_shares": "6621353076",
+  "reward_rules": [
+   {
+    "navi_pool_id": "0xa3582097b4c57630046c0c49a88bfc6b202a3ec0a9db5597c31765f7563755a8",
+    "reward_coin_type": "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+    "incentive_rule_id": "0xae82946d6cae4d5e7a779325394959fd7c2505405de71b2c01a2aac6ec3ab9da",
+    "vault_reward_index": "1757757940816625256479108714",
+    "last_harvest_at": "1796913170744",
+    "is_vault_native": false,
+    "reward_rate": "0",
+    "is_active": true,
+    "total_reward_deposited": "0",
+    "total_reward_distributed": "0"
+   },
+   {
+    "navi_pool_id": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "reward_coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "incentive_rule_id": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "vault_reward_index": "66797931317387932160779237916",
+    "last_harvest_at": "1782368202781",
+    "is_vault_native": true,
+    "reward_rate": "11574074074074074074074074074",
+    "is_active": false,
+    "total_reward_deposited": "1000000000",
+    "total_reward_distributed": "1000000000"
+   },
+   {
+    "navi_pool_id": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "reward_coin_type": "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+    "incentive_rule_id": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "vault_reward_index": "4351891593062841629940211029",
+    "last_harvest_at": "1793679902291",
+    "is_vault_native": true,
+    "reward_rate": "0",
+    "is_active": true,
+    "total_reward_deposited": "37953000000000",
+    "total_reward_distributed": "37953000000000"
+   },
+   {
+    "navi_pool_id": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "reward_coin_type": "a99b8952d4f7d947ea77fe0ecdcc9e5fc0bcab2841d6e2a5aa00c3044e5544b5::navx::NAVX",
+    "incentive_rule_id": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "vault_reward_index": "8472762202199746244583382296",
+    "last_harvest_at": "1793679902291",
+    "is_vault_native": true,
+    "reward_rate": "0",
+    "is_active": true,
+    "total_reward_deposited": "122413000000000",
+    "total_reward_distributed": "122413000000000"
+   },
+   {
+    "navi_pool_id": "0x04b66a9a2619d2c22b4845133945ab3e7e613a470af1c66861587a6e72fc3c32",
+    "reward_coin_type": "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+    "incentive_rule_id": "0x43560736cae8343b35256f9e041ef1b9667bc01e89976c20245d6c343b1c42e9",
+    "vault_reward_index": "679103779584470648898688436",
+    "last_harvest_at": "1796913170744",
+    "is_vault_native": false,
+    "reward_rate": "0",
+    "is_active": true,
+    "total_reward_deposited": "0",
+    "total_reward_distributed": "0"
+   }
+  ],
+  "collected_rewards": {
+   "id": "0xe5e2cb38d7898ae6551d1cbcb7652d297a4c66f3244cababba576f44551a1c6e",
+   "size": "3"
+  },
+  "user_states": {
+   "id": "0x5ed14e0f9d619099d3a2b246947ff1c5eb66a20c6f879105eea95c0722eedb48",
+   "size": "557"
+  },
+  "paused": false,
+  "vault_cap": "25000000000000"
+ }
+}

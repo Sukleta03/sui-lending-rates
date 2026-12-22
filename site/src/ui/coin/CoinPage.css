@@ -1,0 +1,140 @@
+/*
+ * CoinPage: a coin's page under its head (see ui/earn/CoinPage.tsx; the borrow pages share it). The answer as a large roman paragraph
+ * in eight columns; the offers under a band head with the rates' time; the chart; the loops and
+ * the apps side by side as two ruled lists; the way back.
+ */
+
+.cpage {
+  display: grid;
+  row-gap: var(--band-gap);
+}
+
+.cpage__answer {
+  display: grid;
+  gap: var(--space-3);
+  max-width: calc(var(--measure) + 8ch);
+}
+
+.cpage__lead {
+  font-family: var(--font-text);
+  font-size: var(--step-4);
+  line-height: var(--lh-deck);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.cpage__lead time {
+  font-weight: var(--wght-text-strong);
+}
+
+.cpage__offers {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.cpage__band {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.cpage__more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--space-7);
+}
+
+.cpage__loops,
+.cpage__apps {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--rule-heavy) solid var(--ink);
+}
+
+.cpage__more-title {
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  color: var(--ink);
+}
+
+.cpage__more-lead {
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: var(--lh-text);
+  color: var(--ink-2);
+}
+
+.cpage__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cpage__item {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+  border-bottom: var(--rule-hair) solid var(--ink-hair);
+}
+
+.cpage__link {
+  font-family: var(--font-head);
+  font-size: var(--step-4);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-deck);
+  letter-spacing: var(--track-label);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.cpage__link:hover {
+  color: var(--blue-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.cpage__app {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  --logo-ring: var(--paper);
+}
+
+.cpage__fact {
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  color: var(--ink-2);
+}
+
+/* The ways on: side by side, wrapping. */
+.cpage__back {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-6);
+  row-gap: var(--space-2);
+}
+
+@media (max-width: 1023px) {
+  .cpage__more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .cpage__lead {
+    font-size: var(--step-3);
+  }
+
+  .cpage__more-title {
+    font-size: var(--step-4);
+  }
+
+  .cpage__link {
+    font-size: var(--step-3);
+  }
+}

@@ -1,0 +1,100 @@
+---
+/**
+ * A coin's deposit rates (/earn/<slug>): one page per coin offered by at least two apps or markets
+ * at build time (`coinPagesOf`), rendered in full so it reads without scripts. The crumbs, the
+ * kicker and the H1 are static; the body (CoinPage) follows the rates every minute. A coin that
+ * later drops below two offers gets no page at the next build: the not-found page answers there.
+ */
+import { buildTimeHistory, buildTimeRates } from '../../core/data/build.ts';
+import { coinNameOf } from '../../core/data/coins.ts';
+import { kindLabel } from '../../core/data/format.ts';
+import { breadcrumbs, indexable } from '../../core/data/seo.ts';
+import { againstLinkOf, borrowHrefOf } from '../../core/views/borrow.ts';
+import {
+  coinLoopsOf,
+  coinOfSlug,
+  coinPageCrumbs,
+  coinPageDescription,
+  COIN_HEADING_AFTER,
+  coinPageTitle,
+  coinPagesOf,
+} from '../../core/views/earn/coin-pages.ts';
+import { coinOffersView } from '../../core/views/earn/finder.ts';
+import PageHead from '../../components/PageHead.astro';
+import Paper from '../../layouts/Paper.astro';
+import { rateLinesOf, type BuiltRateHistory } from '../../lib/charts.ts';
+import { buildTimeDepositShare, pageOgImage } from '../../lib/og-image.ts';
+import { providePageRates } from '../../lib/page-rates.ts';
+import CoinPage from '../../ui/earn/CoinPage.tsx';
+import { CoinIcon } from '../../ui/Logo.tsx';
+import { Headline } from '../../ui/Type.tsx';
+
+export function getStaticPaths() {
+  const rates = buildTimeRates();
+  const pages = coinPagesOf(rates);
+  const seen = new Map<string, string>();
+  for (const page of pages) {
+    const other = seen.get(page.slug);
+    if (other !== undefined) throw new Error(`two coins share the address /earn/${page.slug}: ${other} and ${page.symbol}`);
+    seen.set(page.slug, page.symbol);
+  }
+  return pages.map((page) => ({ params: { slug: page.slug } }));
+}
+
+const slug = Astro.params.slug!;
+const rates = buildTimeRates();
+providePageRates(rates);
+const coin = coinOfSlug(rates, slug)!;
+const name = coinNameOf(coin, rates);
+const crumbs = coinPageCrumbs(name, slug);
+const site = indexable() ? Astro.site : undefined;
+const loops = coinLoopsOf(rates, coin.coinType);
+const against = againstLinkOf(coin.coinType, rates);
+// A shared link shows the card of the coin's best deposit (pages/og/earn/[slug].png.ts draws it).
+const image = pageOgImage('earn', slug, buildTimeDepositShare(slug, rates));
+
+// The coin's chart as the build has it: the browser redraws it once history.json arrives.
+const history = buildTimeHistory();
+const offers = coinOffersView(rates, coin.symbol);
+const built: BuiltRateHistory | null =
+  history && offers
+    ? { symbol: offers.symbol, lines: rateLinesOf(rates, history, offers.symbol, offers.offers.map((offer) => offer.protocol)) }
+    : null;
+
+/** Design words of the page (the rest is the core's). */
+const WORDS = {
+  kicker: `${kindLabel(coin)} · Deposit rates`,
+  heading: COIN_HEADING_AFTER,
+};
+---
+
+<Paper
+  title={coinPageTitle(name)}
+  description={coinPageDescription(name)}
+  data={[breadcrumbs(site, crumbs.map((crumb) => ({ name: crumb.label, path: crumb.path })))]}
+  section="earn"
+  rates={rates}
+  image={image}
+>
+  <div class="frame coinp">
+    <PageHead crumbs={crumbs} kicker={WORDS.kicker}>
+      <CoinIcon slot="icon" symbol={coin.symbol} size="l" decorative />
+      <Headline slot="heading" level={1} size="lead"><span class="headline__keep">{name}</span>{WORDS.heading}</Headline>
+    </PageHead>
+    <CoinPage client:load slug={slug} symbol={coin.symbol} coinType={coin.coinType} loops={loops} history={built} borrowHref={borrowHrefOf(coin.coinType, rates)} against={against} />
+  </div>
+</Paper>
+
+<style>
+  .coinp {
+    display: grid;
+    row-gap: var(--space-6);
+    padding-block: var(--space-5) var(--space-8);
+  }
+
+  @media (max-width: 639px) {
+    .coinp {
+      padding-block: var(--space-4) var(--space-7);
+    }
+  }
+</style>

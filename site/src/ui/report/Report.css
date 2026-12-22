@@ -1,0 +1,577 @@
+/*
+ * The problem report: the badge ("Found a bug?"), the "Wrong number?" link and the dialog. The
+ * paper's look: a tab in the sheet's colour with a hard blue shadow, a dialog ruled in ink.
+ *
+ * The badge stands in the page's margin, never on the page's figures: a tab with its words where the
+ * margin is as wide as the tab, a round icon where it holds only that, and nothing on narrower
+ * windows, where the footer's "Report a problem" and the "Wrong number?" links are the way in.
+ */
+
+/* ------------------------------------------------------------------ the badge */
+.reportbadge {
+  position: fixed;
+  right: 0;
+  bottom: var(--space-5);
+  z-index: var(--layer-head);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  background: var(--sheet);
+  color: var(--ink);
+  border: var(--rule) solid var(--ink);
+  border-right: 0;
+  box-shadow: calc(var(--space-1) * -0.75) calc(var(--space-1) * 0.75) 0 var(--blue);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    box-shadow var(--dur-1) var(--ease-ink),
+    transform var(--dur-2) var(--ease-ink);
+}
+
+.reportbadge[hidden],
+.report [hidden] {
+  display: none !important;
+}
+
+.reportbadge__mark {
+  flex: none;
+  width: var(--mark);
+  height: var(--mark);
+  background: var(--blue);
+}
+
+/* The icon: only where the margin is too narrow for the words. */
+.reportbadge__icon {
+  display: none;
+  flex: none;
+}
+
+.reportbadge:hover {
+  box-shadow: calc(var(--space-1) * -1) var(--space-1) 0 var(--blue);
+}
+
+.reportbadge:active {
+  box-shadow: none;
+  transform: translate(calc(var(--space-1) * -0.5), calc(var(--space-1) * 0.5));
+}
+
+/*
+ * The margin beside the page (--page-max, --margin) is 60 px at 1440 and holds the round icon; the tab
+ * with its words needs 1680.
+ */
+@media (max-width: 1679px) {
+  .reportbadge {
+    right: var(--space-1);
+    justify-content: center;
+    width: var(--target);
+    height: var(--target);
+    padding: 0;
+    border: var(--rule) solid var(--ink);
+    border-radius: 50%;
+  }
+
+  .reportbadge__mark,
+  .reportbadge__words {
+    display: none;
+  }
+
+  .reportbadge__icon {
+    display: block;
+  }
+}
+
+@media (max-width: 1439px) {
+  .reportbadge {
+    display: none;
+  }
+}
+
+@media print {
+  .reportbadge {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ "Wrong number?" */
+.wrongnumber {
+  display: inline;
+  margin-inline-start: var(--space-2);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--blue);
+  text-decoration-color: currentColor;
+  white-space: nowrap;
+}
+
+.wrongnumber:hover {
+  color: var(--blue-deep);
+}
+
+/* ------------------------------------------------------------------ the dialog */
+html.report-open {
+  overflow: hidden;
+}
+
+.report {
+  width: min(33rem, calc(100vw - var(--space-5)));
+  max-width: none;
+  max-height: min(46rem, calc(100dvh - var(--space-5)));
+  margin: auto;
+  padding: 0;
+  border: calc(var(--rule-heavy)) solid var(--ink);
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: calc(var(--space-1) * 1.5) calc(var(--space-1) * 1.5) 0 var(--blue);
+  font-family: var(--font-text);
+  font-size: var(--step-3);
+  line-height: var(--lh-text);
+  overflow: hidden;
+}
+
+.report[open] {
+  display: flex;
+  flex-direction: column;
+  animation: report-in var(--dur-2) var(--ease-land) both;
+}
+
+.report::backdrop {
+  background: rgb(10 21 36 / 0.55);
+}
+
+@keyframes report-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-3));
+  }
+}
+
+.report__form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.report__head {
+  position: relative;
+  flex: none;
+  padding: var(--space-4) calc(var(--target) + var(--space-3)) var(--space-3) var(--space-5);
+  border-bottom: var(--rule) solid var(--ink);
+}
+
+.report__title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  text-transform: uppercase;
+}
+
+.report__deck {
+  max-width: var(--measure-deck);
+  margin: var(--space-1) 0 0;
+  font-style: italic;
+  line-height: var(--lh-deck);
+  color: var(--ink-2);
+}
+
+.report__close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: var(--target);
+  height: var(--target);
+  font-family: var(--font-data);
+  font-size: var(--step-4);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.report__close:hover {
+  color: var(--blue);
+}
+
+.report__body {
+  display: grid;
+  flex: 1 1 auto;
+  gap: var(--space-4);
+  min-height: 0;
+  padding: var(--space-4) var(--space-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.report__label {
+  display: block;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.report__opt {
+  font-weight: var(--wght-data);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-2);
+}
+
+/* The kinds: boxes ruled in ink; the chosen one is the black plate. */
+.report__set {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.report__kinds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0 1px 1px 0;
+}
+
+/* An odd last box takes the whole row. */
+.report__kind:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.report__kind {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  margin: 0 -1px -1px 0;
+  padding: 0 var(--space-3);
+  border: var(--rule) solid var(--ink);
+  background: var(--paper);
+  font-size: var(--step-3);
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.report__kind input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.report__kind::before {
+  content: '';
+  flex: none;
+  width: calc(var(--mark) + 2px);
+  height: calc(var(--mark) + 2px);
+  border: var(--rule) solid currentColor;
+}
+
+.report__kind:has(input:checked) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.report__kind:has(input:checked)::before {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.report__kind:has(input:focus-visible) {
+  outline: var(--focus-ring) solid var(--blue);
+  outline-offset: var(--focus-gap);
+}
+
+/* What the report is about, read only. */
+.report__about {
+  padding: var(--space-2) var(--space-3);
+  border: var(--rule) solid var(--blue);
+  background: var(--blue-08);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+  overflow-wrap: anywhere;
+}
+
+.report__about .report__label {
+  margin-bottom: var(--space-1);
+  color: var(--blue-deep);
+}
+
+.report__about p {
+  margin: 0;
+}
+
+/* The pointed-at line can be long: it scrolls in its own box, so the form below stays in reach. */
+.report__about-row {
+  max-height: calc(var(--lh-data) * 5em);
+  overflow-y: auto;
+}
+
+.report__about b {
+  font-weight: var(--wght-data-strong);
+}
+
+.report__hint {
+  margin: calc(var(--space-1) * -1) 0 var(--space-2);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+.report__input {
+  display: block;
+  width: 100%;
+  min-height: var(--target);
+  padding: var(--space-2) var(--space-3);
+  border: var(--rule) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: max(16px, var(--step-3));
+  line-height: var(--lh-text);
+}
+
+textarea.report__input {
+  min-height: calc(var(--target) * 2.4);
+  resize: vertical;
+}
+
+.report__input::placeholder {
+  color: var(--ink-3);
+}
+
+.report__input[aria-invalid='true'] {
+  border-color: var(--red-deep);
+  box-shadow: inset 0 0 0 1px var(--red-deep);
+}
+
+.report__under {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.report__count {
+  margin-left: auto;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.report__error {
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+  color: var(--red-deep);
+}
+
+.report__field > .report__error {
+  margin-top: var(--space-1);
+}
+
+.report__sent {
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+.report__sent summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-underline-offset: 0.2em;
+}
+
+.report__sent p {
+  margin: 0 0 var(--space-2);
+}
+
+.report__warn {
+  margin: 0;
+  padding-left: var(--space-3);
+  border-left: var(--space-1) solid var(--red-deep);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+}
+
+.report__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.report__status {
+  flex: none;
+  margin: 0;
+  padding: var(--space-3) var(--space-5) 0;
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+}
+
+.report__status:empty {
+  display: none;
+}
+
+.report__status a {
+  color: var(--blue);
+}
+
+.report__acts {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5) var(--space-4);
+}
+
+.report__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target);
+  padding: 0 var(--space-5);
+  border: var(--rule) solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  transition:
+    background-color var(--dur-1) var(--ease-ink),
+    color var(--dur-1) var(--ease-ink);
+}
+
+.report__button:hover {
+  background: var(--blue-08);
+}
+
+.report__button--send {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.report__button--send:hover {
+  background: var(--blue);
+}
+
+.report__button[aria-disabled='true'] {
+  cursor: progress;
+  background: var(--ink-2);
+}
+
+.report__alt {
+  margin: 0 0 0 auto;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+.report__alt a {
+  color: var(--blue);
+}
+
+/* A phone: the dialog is a sheet that rises from the bottom edge, the buttons always in view. */
+@media (max-width: 639px) {
+  .report {
+    width: 100%;
+    max-height: calc(100dvh - var(--space-5));
+    margin: auto 0 0;
+    border-width: var(--rule-heavy) 0 0;
+    box-shadow: none;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .report__head {
+    padding: var(--space-4) calc(var(--target) + var(--space-2)) var(--space-3) var(--space-4);
+  }
+
+  .report__head::before {
+    content: '';
+    position: absolute;
+    top: var(--space-2);
+    left: 50%;
+    width: var(--target);
+    height: var(--block-w);
+    margin-left: calc(var(--target) / -2);
+    background: var(--ink-3);
+  }
+
+  .report__title {
+    font-size: var(--step-4);
+  }
+
+  .report__body {
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .report__status {
+    padding-inline: var(--space-4);
+  }
+
+  .report__acts {
+    padding-inline: var(--space-4);
+  }
+
+  .report__button--send {
+    flex: 1 1 8rem;
+  }
+
+  .report__alt {
+    width: 100%;
+    margin: 0;
+  }
+
+  @keyframes report-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-6));
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report[open] {
+    animation: none;
+  }
+
+  .reportbadge,
+  .report__button {
+    transition: none;
+  }
+
+  .reportbadge:active {
+    transform: none;
+  }
+}

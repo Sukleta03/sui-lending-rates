@@ -1,0 +1,43 @@
+---
+import { buildTimeRates } from '../core/data/build.ts';
+import { OLD_ADDRESS_DESCRIPTION, OLD_ADDRESS_NOSCRIPT, OLD_ADDRESS_TITLE } from '../core/views/loop/copy.ts';
+import Paper from '../layouts/Paper.astro';
+import { providePageRates } from '../lib/page-rates.ts';
+import LoopArticle from '../ui/loop/LoopArticle.tsx';
+
+// The old address of a loop (/loop?s=<id>), kept so links already shared still open. Each loop
+// has its own page at /loop/<slug>, and the browser is sent there; a loop newer than the build is
+// drawn here. This page stays out of search. Without scripts it cannot read its address: it says so.
+const rates = buildTimeRates();
+providePageRates(rates);
+---
+
+<Paper title={OLD_ADDRESS_TITLE} description={OLD_ADDRESS_DESCRIPTION} index={false} section="loops" rates={rates}>
+  <div class="frame" data-shared-host="loop-title">
+    <LoopArticle client:only="react" />
+    <noscript>
+      <p class="old-address">
+        {OLD_ADDRESS_NOSCRIPT.text} <a href={OLD_ADDRESS_NOSCRIPT.href}>{OLD_ADDRESS_NOSCRIPT.linkText}</a>
+      </p>
+    </noscript>
+  </div>
+</Paper>
+
+<style>
+  /* The article's "not available" line, as the article sets it. */
+  .old-address {
+    max-width: 34ch;
+    padding-block: var(--space-8);
+    font-family: var(--font-text);
+    font-size: var(--step-5);
+    font-style: italic;
+    line-height: var(--lh-deck);
+    color: var(--ink);
+  }
+
+  .old-address a {
+    color: var(--blue);
+    text-decoration-thickness: var(--rule);
+    text-underline-offset: 0.18em;
+  }
+</style>

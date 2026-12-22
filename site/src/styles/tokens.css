@@ -1,0 +1,319 @@
+/*
+ * SUI APR COMPASS / "press" — the design tokens.
+ *
+ * Every colour, size, rule, layer, curve and duration of the system lives here and nowhere else.
+ * The concept: today's edition of a small financial paper, printed in two inks (navy-black and a
+ * blue spot) on cool newsprint, with signal red kept for risk alone. Components read these
+ * custom properties; they never invent their own numbers (bespoke graphics excepted).
+ */
+
+/* The head face is far narrower than any system face. Until it arrives, bold Arial stands in, cut to its
+   width (measured on the heads' capitals at weight 800) and to its line box, so the swap moves nothing. */
+@font-face {
+  font-family: 'Sofia Fallback';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Arial');
+  size-adjust: 59.1%;
+  ascent-override: 152%;
+  descent-override: 50.8%;
+  line-gap-override: 0%;
+}
+
+/*
+ * Georgia cut to Newsreader's measure, for the moment before the text face arrives: the swap then
+ * barely moves a line. Newsreader's metrics (2000 units: ascent 1470, descent 530, no line gap) over
+ * the size adjustment; the adjustment is Newsreader's width over Georgia's on the site's long
+ * paragraphs (roman, the 18 px body: 0.923; italic, decks and captions by their share: 0.87).
+ * Newsreader's optical sizes widen its small text, so 13 px lines still differ a little. The range
+ * is Newsreader's own: a sign it lacks (≈, ≤) falls to plain Georgia.
+ */
+@font-face {
+  font-family: 'Newsreader Fallback';
+  font-style: normal;
+  src: local('Georgia');
+  size-adjust: 92.3%;
+  ascent-override: 79.63%;
+  descent-override: 28.71%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+2000-206F, U+20A0-20C0, U+2113, U+2122, U+2191, U+2193, U+2212, U+2215, U+2C60-2C7F, U+A720-A7FF, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Newsreader Fallback';
+  font-style: italic;
+  src: local('Georgia Italic'), local('Georgia-Italic');
+  size-adjust: 87%;
+  ascent-override: 84.48%;
+  descent-override: 30.46%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+2000-206F, U+20A0-20C0, U+2113, U+2122, U+2191, U+2193, U+2212, U+2215, U+2C60-2C7F, U+A720-A7FF, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------ paper and inks */
+  --paper: #eef2f5; /* cool newsprint: the ground of every page */
+  --sheet: #f8fafb; /* a lighter sheet: tables, boxed panels, the running head */
+  --ink: #0a1524; /* the black plate: text and rules */
+  --ink-2: #44546a; /* secondary text (6.8:1 on paper) */
+  --ink-3: #7c8a9c; /* non-text only: ticks, disabled strokes, large numerals (3.1:1) */
+  --blue: #1463db; /* the spot ink: links, key data, fills (4.9:1 on paper) */
+  --blue-deep: #0d4fb8; /* the spot ink for small type on blue tints (5.8:1 on --blue-20) */
+  --blue-20: #d5e5fb; /* blue tint: the highlighter band, selected rows */
+  --blue-08: #eaf2fd; /* faint blue tint: hover wash, chart grounds */
+  --sui: #4da2ff; /* the lighter spot: large flat areas, halftones, ink-on-dark accents */
+  --red: #e03a24; /* risk ONLY: liquidation, tight health, warnings (rules, marks, large type) */
+  --red-deep: #b42c19; /* risk type at small sizes (5.7:1 on paper) */
+  --red-10: #fbe4e0; /* risk tint */
+
+  /* Ink at fractions, for rules and washes. */
+  --ink-hair: rgb(10 21 36 / 0.25); /* hairlines: column rules, table rows */
+  --red-hair: rgb(224 58 36 / 0.35); /* hairlines inside a risk box */
+
+  /*
+   * The reverse: a solid slab with light type printed out of it (the ticker's ink band, a pressed
+   * tab, the ink button, a chart's callout). By day it is the black plate itself; at night it stays
+   * a dark slab, lifted to a deep blue, so it never turns into a light bar. Marks drawn in ink
+   * (bars, blocks, dots, rules) use --ink and do turn light at night.
+   */
+  --reverse: var(--ink);
+  --on-reverse: var(--paper); /* type on the reverse (16:1) */
+  --on-reverse-2: rgb(238 242 245 / 0.72); /* secondary type on the reverse (8:1) */
+  --on-reverse-blue: var(--blue-20); /* a blue key on the reverse (the pressed average's dashed rule) */
+  --reverse-hair: rgb(238 242 245 / 0.28); /* hairlines on the reverse */
+  --reverse-wash: rgb(238 242 245 / 0.08); /* hover wash on the reverse */
+
+  /* Paper grain: a fixed noise tile at 3 % in the black ink. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.08 0 0 0 0 0.14 0 0 0 1.2 -0.45'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.03'/%3E%3C/svg%3E");
+  /* Logos printed in the two inks (Defs.astro: dark to ink, middle to blue, light to paper). */
+  --logo-filter: url('#press-duotone');
+  /* How a plate of ink prints over another (the not-found misprint). */
+  --plate-blend: multiply;
+
+  /* ------------------------------------------------------------------ type families */
+  --font-head: 'Sofia Sans Extra Condensed Variable', 'Sofia Fallback', 'Arial Narrow', sans-serif-condensed, sans-serif;
+  /* The text face swaps in late (it is not preloaded): until then Georgia stands in, cut to its size. */
+  --font-text: 'Newsreader Variable', 'Newsreader Fallback', Georgia, 'Times New Roman', serif;
+  --font-data: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* ------------------------------------------------------------------ the modular scale (7 steps) */
+  --step-1: 11px; /* mono labels, edition line, kickers */
+  --step-2: 13px; /* mono data, captions, table cells */
+  --step-3: 18px; /* body text */
+  --step-4: 24px; /* decks, small headlines */
+  --step-5: 36px; /* story headlines, section heads */
+  --step-6: 64px; /* secondary numerals, big heads */
+  --step-7: 120px; /* the nameplate, section fronts */
+  --step-lead: clamp(120px, 17vw, 260px); /* the front-page lead numerals */
+
+  /* Weights (the condensed face is variable 1–1000, the text face 200–800). */
+  --wght-head: 800;
+  --wght-head-heavy: 900;
+  --wght-text: 400;
+  --wght-text-strong: 600;
+  --wght-data: 400;
+  --wght-data-strong: 600;
+
+  /* Leading. */
+  --lh-tight: 0.9; /* numerals and nameplate */
+  --lh-head: 1; /* headlines */
+  --lh-deck: 1.25; /* decks */
+  --lh-text: 1.5; /* running text */
+  --lh-data: 1.4; /* mono */
+
+  /* Tracking. */
+  --track-caps: 0.08em; /* mono capitals */
+  --track-label: 0.04em; /* condensed capitals at small sizes */
+  --track-head: 0; /* condensed headlines */
+  --track-numerals: -0.01em; /* big numerals */
+
+  /* Measure for prose. */
+  --measure: 64ch;
+  --measure-deck: 44ch;
+
+  /* ------------------------------------------------------------------ space (4 px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* ------------------------------------------------------------------ the grid */
+  --page-max: 1400px; /* the sheet, margins included */
+  --margin: 40px; /* >= 1440 */
+  --gutter: 24px;
+  --cols: 12;
+  --band-gap: var(--space-8); /* vertical distance between bands of the page */
+
+  /* ------------------------------------------------------------------ shape and rules */
+  --radius: 0; /* rectangles everywhere */
+  --radius-round: 50%; /* coin logos and the one round stamp */
+  --rule-heavy: 2px; /* section rules */
+  --rule: 1px; /* table heads, boxes */
+  --rule-hair: 1px; /* column rules, rows: drawn in --ink-hair */
+  --rule-double-gap: 3px; /* the gap of the thick-and-thin rule under the nameplate */
+  --stroke-icon: 1.5px; /* the icon set, on a 24 grid */
+  --stroke-pen: 2.25px; /* hand-drawn annotations */
+  --stroke-chart: 1.75px; /* chart lines */
+  --focus-ring: 2px; /* focus outline width */
+  --focus-gap: 3px; /* its offset */
+
+  /* ------------------------------------------------------------------ sizes */
+  --target: 44px; /* smallest touch target */
+  --icon: 20px;
+  --logo-s: 18px;
+  --logo-m: 24px;
+  --logo-l: 32px;
+  --logo-xl: 48px; /* a station of the money path */
+  --runninghead-h: 44px;
+  --ticker-h: 40px;
+  --bullet: 4px; /* the blue square between items of a line (edition line, facts) */
+  --mark: 8px; /* the square of a kicker, the live mark */
+  --block-w: 4px; /* one block of a health mark */
+  --block-h: 10px;
+  --block-gap: 1px;
+  --trust-w: 10px; /* one block of an app's trust level */
+  --trust-h: 12px;
+  --thumb: 22px; /* the RuledSlider's thumb */
+  --notice-picture: 76px; /* a Notice's pictogram */
+  --annotation-w: 120px; /* the pen's arrow */
+  --annotation-h: 80px;
+  /* The front-page wordmark (about 8.3 : 1); full measure on phones. From 1024 px it leaves the ear its 24rem on the same line. */
+  --nameplate-w: clamp(320px, 66vw - 136px, 880px);
+  --stamp-size: 132px;
+  --spark-label-lane: var(--space-5); /* room above and below a sparkline for its high and low labels */
+
+  /* ------------------------------------------------------------------ layers */
+  --layer-raised: 1;
+  --layer-sticky: 10; /* sticky table heads */
+  --layer-head: 50; /* the running head */
+  --layer-overlay: 100; /* the ticker's static list on focus */
+  --layer-skip: 1000; /* the skip link */
+
+  /* ------------------------------------------------------------------ motion */
+  --ease-press: cubic-bezier(0.7, 0, 0.2, 1); /* mechanical, decisive: plates, wipes, flaps */
+  --ease-ink: cubic-bezier(0.4, 0, 0.1, 1); /* ink spreading: strokes drawing, bars filling */
+  --ease-fall: cubic-bezier(0.7, 0, 1, 1); /* first half of --ease-press: a flap leaf falling */
+  --ease-land: cubic-bezier(0, 0, 0.2, 1); /* second half of --ease-press: a flap leaf landing */
+  --ease-linear: linear; /* the ticker tape */
+  --dur-1: 90ms; /* hover, press feedback */
+  --dur-2: 180ms; /* small state changes, running head */
+  --dur-3: 360ms; /* entrances, page wipe per column, plates */
+  --dur-4: 720ms; /* strokes that draw, charts */
+  --dur-flap: 76ms; /* one flap of a split-flap character (60–90) */
+  --stagger-flap: 36ms; /* between characters of a flap word */
+  --stagger: 40ms; /* between columns and listed items */
+  --plate-offset: 7px; /* how far the plates sit out of register on first paint */
+  --dur-plates: 320ms; /* the plates sliding into register (250–400) */
+  --delay-plates: 40ms; /* first paint holds the misregistration this long */
+  --delay-rattle: 380ms; /* the lead's digits start their rattle once the plates are in register */
+  --delay-tape: 760ms; /* the ticker tape is printed last */
+  --ticker-speed: 52; /* px per second, read by Ticker.tsx */
+  --spark-run: 60; /* px per second of the sparkline's rate line at 100 % APR (speed follows the rate) */
+}
+
+/* ------------------------------------------------------------------ grid at each breakpoint */
+@media (max-width: 1439px) {
+  :root {
+    --margin: 32px;
+    --gutter: 20px;
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --margin: 24px;
+    --gutter: 16px;
+    --cols: 6;
+    --band-gap: var(--space-7);
+    --nameplate-w: min(100%, 560px); /* the ear goes under the nameplate here */
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --margin: 16px;
+    --gutter: 12px;
+    --cols: 4;
+    --band-gap: var(--space-6);
+    --step-1: 12px; /* the label tier is 12 px on a phone: 11 px mono capitals were hard to read */
+    --track-caps: 0.06em; /* a little less tracking to pay for the extra pixel */
+    --step-3: 17px;
+    --ticker-h: var(--target); /* the hold button is a square of this: a thumb-sized one */
+    --nameplate-w: 100%;
+    --stamp-size: 112px;
+  }
+}
+
+/*
+ * ------------------------------------------------------------------ the night edition
+ * The same paper printed for the dark: deep navy stock, light ink, the blue spot lifted to keep its
+ * contrast, red still for risk alone. It follows the reader's system (prefers-color-scheme) unless
+ * the masthead's theme button has set <html data-theme="light|dark"> (ThemeToggle.astro, with the
+ * choice kept in localStorage). The two blocks below must stay identical: the test
+ * test/site-theme.test.ts checks that, and the contrast of every pair of inks in both editions.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: #0c1522;
+    --sheet: #121e2e;
+    --ink: #e3e9ef;
+    --ink-2: #9fadbe;
+    --ink-3: #6f7e91;
+    --blue: #5aa2ff;
+    --blue-deep: #8cc0ff;
+    --blue-20: #183660;
+    --blue-08: #112036;
+    --sui: #4da2ff;
+    --red: #ff6b55;
+    --red-deep: #ff8f7d;
+    --red-10: #301b1c;
+    --ink-hair: rgb(227 233 239 / 0.24);
+    --red-hair: rgb(255 107 85 / 0.4);
+    --reverse: #1a3358;
+    --on-reverse: #eef2f5;
+    --on-reverse-2: rgb(238 242 245 / 0.72);
+    --on-reverse-blue: #8cc0ff;
+    --reverse-hair: rgb(238 242 245 / 0.24);
+    --reverse-wash: rgb(238 242 245 / 0.08);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.89 0 0 0 0 0.91 0 0 0 0 0.94 0 0 0 1.2 -0.45'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.025'/%3E%3C/svg%3E");
+    --logo-filter: url('#press-duotone-night');
+    --plate-blend: screen;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0c1522;
+  --sheet: #121e2e;
+  --ink: #e3e9ef;
+  --ink-2: #9fadbe;
+  --ink-3: #6f7e91;
+  --blue: #5aa2ff;
+  --blue-deep: #8cc0ff;
+  --blue-20: #183660;
+  --blue-08: #112036;
+  --sui: #4da2ff;
+  --red: #ff6b55;
+  --red-deep: #ff8f7d;
+  --red-10: #301b1c;
+  --ink-hair: rgb(227 233 239 / 0.24);
+  --red-hair: rgb(255 107 85 / 0.4);
+  --reverse: #1a3358;
+  --on-reverse: #eef2f5;
+  --on-reverse-2: rgb(238 242 245 / 0.72);
+  --on-reverse-blue: #8cc0ff;
+  --reverse-hair: rgb(238 242 245 / 0.24);
+  --reverse-wash: rgb(238 242 245 / 0.08);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.89 0 0 0 0 0.91 0 0 0 0 0.94 0 0 0 1.2 -0.45'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.025'/%3E%3C/svg%3E");
+  --logo-filter: url('#press-duotone-night');
+  --plate-blend: screen;
+}

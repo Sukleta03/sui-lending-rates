@@ -1,0 +1,32 @@
+[Unit]
+Description=Sui lending rates: put the latest rates.json on the published site (no rebuild)
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/srv/sui-lending-rates
+
+[Service]
+Type=oneshot
+User=lendingrates
+Group=lendingrates
+EnvironmentFile=-/etc/sui-lending-rates/cloudflare.env
+ExecStart=/srv/sui-lending-rates/app/deploy/publish-rates.sh
+TimeoutStartSec=4min
+
+Nice=19
+IOSchedulingClass=idle
+CPUQuota=100%
+CPUWeight=10
+MemoryMax=1G
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=true
+ReadWritePaths=/srv/sui-lending-rates/app/site /srv/sui-lending-rates/run
+InaccessiblePaths=-/srv/sui-lending-rates/pgdata -/srv/sui-lending-rates/backups

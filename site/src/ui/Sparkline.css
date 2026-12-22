@@ -1,0 +1,239 @@
+/* Sparkline: a story's small chart. Fixed aspect ratio, so its height is known before data. */
+.spark {
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+/* The loop's name as the core writes it: coin symbols keep their case (vSUI, not VSUI). */
+.spark__title {
+  margin-bottom: var(--space-1);
+  font-weight: var(--wght-data-strong);
+  color: var(--ink);
+}
+
+.spark__plot {
+  --spark-card: var(--paper);
+  position: relative;
+  aspect-ratio: 320 / 88;
+  margin-block: var(--spark-label-lane);
+  border-bottom: var(--rule) solid var(--ink);
+}
+
+/*
+ * The plotter: a strip of the page's own paper lies over the plot and is pulled off to the right,
+ * revealing the line from the first day to the last (transform only), the first time it is seen
+ * and again whenever the chart changes state. Set --spark-card to the surface the chart sits on.
+ * The strip has a transform in both states (scaleX(1), scaleX(0)): to or from `none` relayouts the page.
+ */
+.spark__plot::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--spark-label-lane) * -1) calc(var(--space-2) * -1) calc(var(--spark-label-lane) * -1) calc(var(--rule) * -1);
+  background: var(--spark-card);
+  transform-origin: 100% 50%;
+  transform: scaleX(0);
+  transition: transform var(--dur-4) var(--ease-ink) var(--draw-delay, 0ms);
+  pointer-events: none;
+}
+
+html.draw-ready .spark__plot:not(.is-drawn)::after {
+  transform: scaleX(1);
+  transition: none;
+}
+
+.spark__plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.spark__area--up {
+  fill: url('#press-ht-blue-light');
+}
+
+.spark__area--down {
+  fill: url('#press-ht-red');
+}
+
+.spark__areas {
+  transition: opacity var(--dur-3) var(--ease-ink) calc(var(--dur-4) * 0.7 + var(--draw-delay, 0ms));
+}
+
+html.draw-ready .spark__plot:not(.is-drawn) .spark__areas {
+  opacity: 0;
+  transition: none;
+}
+
+.spark__zero {
+  stroke: var(--ink-hair);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.spark__zero--crossed {
+  stroke: var(--ink-3);
+}
+
+.spark__average {
+  stroke: var(--ink-2);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.spark__line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--stroke-chart);
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  vector-effect: non-scaling-stroke;
+}
+
+.spark__end {
+  fill: var(--ink);
+}
+
+.spark__tick {
+  stroke: var(--ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/*
+ * Direct labels, FT-style: "high 52.00%" over the highest day, "low 3.10%" under the lowest, each
+ * centred on its day (anchored to the edge near the plot's ends, --anchor).
+ */
+.spark__mark {
+  position: absolute;
+  transform: translate(var(--anchor, -50%), var(--lift));
+  font-size: var(--step-1);
+  line-height: 1;
+  padding: var(--rule) var(--space-1);
+  background: var(--spark-card);
+  white-space: nowrap;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.spark__mark b {
+  font-weight: var(--wght-data-strong);
+  color: var(--ink);
+}
+
+/* In the lanes: the high name over the plot's top edge, the low name under its base line. */
+.spark__mark--above {
+  --lift: calc(-100% - var(--space-1) - var(--rule));
+}
+
+.spark__mark--below {
+  --lift: calc(var(--space-1) + var(--rule));
+}
+
+/*
+ * The rate line: blue dots at the last day's level, running toward today at a speed in proportion
+ * to that rate (--run-period, set by the island from --spark-run). An HTML strip over the plot
+ * (left, top and width set by the island): its dots, one round (--run-leap) wider than the strip,
+ * move by transform, so they run on the compositor. Runs only while on screen.
+ */
+.spark__run {
+  position: absolute;
+  height: 1px;
+  margin-top: -0.5px;
+  overflow: hidden;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.spark__dots {
+  position: absolute;
+  inset: 0 0 0 calc(var(--run-leap, 6px) * -1);
+  background: repeating-linear-gradient(90deg, var(--blue) 0 2px, transparent 2px 6px);
+}
+
+.spark__plot[data-active] .spark__dots {
+  animation: spark-run var(--run-period, 1s) linear infinite;
+}
+
+@keyframes spark-run {
+  to {
+    transform: translateX(var(--run-leap, 6px));
+  }
+}
+
+.spark__axis {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+  white-space: nowrap;
+}
+
+
+.spark__average-text {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  color: var(--ink);
+}
+
+/* The key to the dashed average line. */
+.spark__key {
+  flex: none;
+  width: var(--space-4);
+  border-top: var(--rule) dashed var(--ink-2);
+}
+
+/* Loading, failed, empty: the same box with a word in it. */
+.spark__state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  padding-bottom: var(--space-2);
+}
+
+.spark__baseline {
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: var(--rule-hair) dashed var(--ink-hair);
+}
+
+.spark__message {
+  position: relative;
+  max-width: 34ch;
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.spark--loading .spark__baseline {
+  transform-origin: left center;
+  animation: spark-wait 1.4s var(--ease-ink) infinite alternate;
+}
+
+@keyframes spark-wait {
+  from {
+    transform: scaleX(0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spark--loading .spark__baseline {
+    animation: none;
+  }
+
+  .spark__plot::after {
+    content: none;
+  }
+
+  .spark__plot[data-active] .spark__dots {
+    animation: none;
+  }
+}

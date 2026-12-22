@@ -1,0 +1,101 @@
+/*
+ * The live mark and the compact badge. One square in three states: solid blue (live), hollow and
+ * struck through (stale: a dated snapshot), hollow (before the clock starts).
+ */
+.live-mark {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--mark);
+  height: var(--mark);
+  vertical-align: 0.05em;
+  box-shadow: inset 0 0 0 var(--rule) var(--ink-2);
+}
+
+.live-mark--live {
+  background: var(--blue);
+  box-shadow: none;
+}
+
+/* Each state takes the room of the clock, so the words beside it never move when the state changes. */
+.live-mark--live,
+.live-mark--waiting {
+  margin-inline: calc(var(--mark) * 0.125);
+}
+
+/*
+ * Stale: a small clock drawn in ink-2 (a hollow ring, the hands at three o'clock), not a struck
+ * square, which read as a ticked box. A touch larger than the square so the hands can be seen.
+ */
+.live-mark--stale {
+  width: calc(var(--mark) * 1.25);
+  height: calc(var(--mark) * 1.25);
+  border-radius: var(--radius-round);
+  vertical-align: -0.05em;
+}
+
+.live-mark--stale::before,
+.live-mark--stale::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - var(--rule) / 2);
+  background: var(--ink-2);
+}
+
+/* The hour hand, up from the centre. */
+.live-mark--stale::before {
+  bottom: 50%;
+  width: var(--rule);
+  height: 32%;
+}
+
+/* The minute hand, right from the centre. */
+.live-mark--stale::after {
+  top: calc(50% - var(--rule) / 2);
+  width: 30%;
+  height: var(--rule);
+}
+
+/* The fuse: a blue rule under the live words that burns down over the live window. */
+.live-fuse {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--rule-heavy);
+  background: var(--blue);
+  transform-origin: left center;
+  transition: transform 5s var(--ease-linear); /* LIVE_TICK_MS */
+}
+
+.live {
+  --flap-card: var(--live-card, var(--paper));
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-5);
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  line-height: var(--lh-data);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.live--live {
+  color: var(--ink);
+}
+
+.live .live-fuse {
+  left: calc(var(--mark) + var(--space-2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-fuse {
+    transition: none;
+  }
+}

@@ -1,0 +1,17 @@
+/* GoneNotice: one line over a family's head; no space taken while it is empty. */
+.gone {
+  max-width: var(--measure);
+  margin-block: var(--space-3) 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: var(--rule-heavy) solid var(--blue);
+  font-family: var(--font-text);
+  font-size: var(--step-3);
+  line-height: var(--lh-text);
+  color: var(--ink);
+}
+
+.gone:empty {
+  position: absolute;
+  padding: 0;
+  border: 0;
+}

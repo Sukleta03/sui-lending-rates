@@ -1,0 +1,242 @@
+/* LoopListing: loops as a market table (the cells; the table itself is ListingTable.css). */
+.loops__loop {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-2);
+  row-gap: 0;
+}
+
+.loops__logos {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  --logo-ring: var(--listing-ground, var(--paper));
+}
+
+/* The link: the pair on the logos' line, the meta line under it (the rows are the cell's own). */
+.loops__title {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+  font-family: var(--font-head);
+  font-size: var(--step-3);
+  font-weight: var(--wght-head);
+  line-height: var(--lh-deck);
+  letter-spacing: var(--track-label);
+  text-decoration: none;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.loops__title:hover .loops__pair {
+  color: var(--blue-deep);
+}
+
+/* Set as the cell's figures are, in ink-2. */
+.loops__meta {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data);
+  line-height: var(--lh-data);
+  letter-spacing: normal;
+  color: var(--ink-2);
+}
+
+/* The apps again, outside the link: printed on phones only (see below). */
+.loops__apps {
+  display: none;
+}
+
+.loops__apr {
+  display: grid;
+  justify-items: end;
+}
+
+.loops__apr-figure {
+  font-weight: var(--wght-data-strong);
+  line-height: var(--lh-deck);
+  font-size: var(--step-3);
+  color: var(--ink);
+}
+
+/* "Too large": words in the figure's place, quieter than a rate. */
+.loops__apr-figure.is-over {
+  font-size: var(--step-2);
+  color: var(--ink-2);
+}
+
+.loops__plain {
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+.loops__past {
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  color: var(--ink);
+}
+
+.loops__past.is-below {
+  color: var(--red-deep);
+}
+
+/* The other figures stand on the title's line. */
+.loops .listing__cell:not(.is-title):not(:nth-child(2)) .listing__in {
+  font-size: var(--step-2);
+  line-height: calc(var(--step-3) * var(--lh-deck));
+}
+
+.loops__health {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  column-gap: var(--space-2);
+}
+
+/* The nearest liquidation, on a line of its own under the health. */
+.loops__fall {
+  flex-basis: 100%;
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  text-align: right;
+  color: var(--ink-2);
+}
+
+/* What the marks and that figure mean, under the listing. */
+.loops__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-3);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+.loops__legend-item {
+  white-space: nowrap;
+}
+
+.loops__legend-item .health-mark {
+  margin-right: var(--space-1);
+}
+
+.loops__legend-text {
+  flex-basis: 100%;
+  max-width: var(--measure);
+}
+
+/* The core's sentence under a listing. */
+.loops__fine {
+  margin-top: var(--space-3);
+  max-width: var(--measure);
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+/* Tablets: the rate's column takes a little of the title's, so "deposit pays 9.01%" stays on one line. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .loops col:nth-child(1) {
+    width: 37% !important;
+  }
+
+  .loops col:nth-child(2) {
+    width: 21.5% !important;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Line 1: logos, the pair, the APR; line 2 (ListingTable): the facts; line 3: the average and what
+     a deposit pays; line 4: the kind of loop and its apps. */
+  .loops .loops__loop,
+  .loops .loops__apr {
+    display: contents;
+  }
+
+  .loops .listing__cell .loops__logos {
+    order: 1;
+    align-self: center;
+  }
+
+  /* Entries set tight, like a phone's market page: four lines, no air between them. */
+  .loops .listing__row {
+    padding-block: var(--space-2) var(--space-3);
+    row-gap: var(--space-1);
+  }
+
+  .loops .listing__cell .loops__title {
+    order: 1;
+    flex: 1 1 0;
+    min-width: 0;
+    display: block;
+    font-size: var(--step-3);
+    font-weight: var(--wght-head-heavy);
+    line-height: var(--lh-head);
+  }
+
+  /* The link's meta line is left to screen readers; the kind and the apps are printed on line 4 instead. */
+  .loops .listing__cell .loops__meta {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .loops .listing__cell .loops__apr-figure {
+    order: 2;
+    margin-left: auto;
+    font-size: var(--step-3);
+    line-height: var(--lh-head);
+  }
+
+  /* Line 3: the average, then what a plain deposit pays. */
+  .loops .listing__cell .loops__past,
+  .loops .listing__cell .loops__plain {
+    order: 90;
+    margin-left: 0;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .loops .listing__cell .loops__past::after {
+    content: ' ·';
+    color: var(--ink-2);
+  }
+
+  .loops__health {
+    flex-wrap: nowrap;
+  }
+
+  .loops__fall {
+    flex-basis: auto;
+  }
+
+  .loops .listing__cell .loops__apps {
+    display: inline;
+    order: 91;
+    flex: 1 1 100%;
+    min-width: 0;
+    font-size: var(--step-1);
+    line-height: var(--lh-data);
+    color: var(--ink-2);
+  }
+
+  .loops .listing__row::after {
+    content: '';
+    order: 80;
+    flex-basis: 100%;
+  }
+
+  .loops .listing__cell:not(.is-title):not(:nth-child(2)) .listing__in {
+    font-size: var(--step-1);
+    line-height: var(--lh-data);
+  }
+}

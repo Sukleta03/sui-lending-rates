@@ -1,0 +1,55 @@
+---
+// The tags every page needs in <head>: title, description, what search engines may index, the
+// canonical address, sharing cards, the data file and schema.org data. No styles, no fonts.
+import { indexable, SITE_NAME, webPage } from '../core/data/seo.ts';
+import { SITE_OG_IMAGE, type OgImage } from '../lib/og-image.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  /** False for pages search engines should leave out (they still follow the links). */
+  index?: boolean;
+  /** Schema.org objects describing the page, written as JSON-LD. */
+  data?: object[];
+  /** The time of the figures the page prints (the rates', or the profiles' on the app pages). */
+  updatedAtMs: number;
+  /** The picture a shared link shows (the page's own share card); the site's /og.png when not given. */
+  image?: OgImage;
+}
+const { title, description, index = true, data = [], updatedAtMs, image: picture = SITE_OG_IMAGE } = Astro.props;
+// Absolute addresses need the site's domain (SITE_URL at build time). Without it the build is not
+// indexable at all: a canonical or a sitemap pointing at a wrong host is worse than none.
+const site = indexable() ? Astro.site : undefined;
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/';
+const canonical = site && index ? new URL(path, site).href : undefined;
+const image = site && new URL(picture.path, site).href;
+const wideImage = site && new URL((picture.wide ?? picture).path, site).href;
+const robots = site && index ? 'index, follow' : 'noindex, follow';
+// An indexable page says when its figures were read: the same time as its "as of" line and the
+// sitemap's lastmod (the rates' time; the profiles' on the app pages).
+const page = canonical ? [webPage(canonical, title, description, updatedAtMs)] : [];
+const schema = [...data, ...page];
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robots} />
+{canonical && <link rel="canonical" href={canonical} />}
+<link rel="alternate" type="application/json" href="/rates.json" title={`${SITE_NAME} data`} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{canonical && <meta property="og:url" content={canonical} />}
+{image && <meta property="og:image" content={image} />}
+{image && <meta property="og:image:width" content={String(picture.width)} />}
+{image && <meta property="og:image:height" content={String(picture.height)} />}
+{image && <meta property="og:image:alt" content={picture.alt} />}
+<meta name="twitter:card" content="summary_large_image" />
+{wideImage && <meta name="twitter:image" content={wideImage} />}
+{image && <meta name="twitter:image:alt" content={picture.alt} />}
+{schema.map((item) => <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...item })} />)}

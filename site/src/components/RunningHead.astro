@@ -1,0 +1,138 @@
+---
+/**
+ * RunningHead: what the masthead collapses into once it has scrolled away: a thin head with the
+ * wordmark, every section (the current one underlined) and the live badge. It slides in from the
+ * top (transform only) and is inert while hidden; src/motion/runtime.ts drives it. A narrow window has
+ * room for the sections only: "Loops" leads home as the wordmark does, and the edition line has the time.
+ */
+import { SITE_NAME, type Section } from '../core/views/chrome.ts';
+import LiveBadge from '../ui/LiveBadge.tsx';
+import SectionsNav from './SectionsNav.astro';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  section: Section;
+}
+const { section } = Astro.props;
+
+/** Design words of the head: its menu has a name of its own beside the masthead's "Sections". */
+const WORDS = { sections: 'Sections, at the top' };
+---
+
+<div class="runninghead" data-runninghead inert>
+  <div class="frame runninghead__in">
+    <a class="runninghead__title" href="/">
+      <Wordmark />
+      <span class="sr-only">{SITE_NAME}</span>
+    </a>
+    <SectionsNav current={section} label={WORDS.sections} />
+    <span class="runninghead__badge">
+      <LiveBadge client:idle />
+    </span>
+  </div>
+</div>
+
+<style>
+  .runninghead {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--layer-head);
+    height: var(--runninghead-h);
+    background: var(--sheet);
+    border-bottom: var(--rule-heavy) solid var(--ink);
+    transform: translateY(calc(-100% - var(--rule-heavy)));
+    transition: transform var(--dur-2) var(--ease-press);
+    --live-card: var(--sheet);
+    --wordmark-hinge: transparent;
+  }
+
+  .runninghead.is-shown {
+    transform: none;
+  }
+
+  .runninghead__in {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    height: 100%;
+  }
+
+  .runninghead__title {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--runninghead-h);
+    text-decoration: none;
+  }
+
+  /* Capitals about 0.9 step tall: the mark is about 8.3 times as wide as tall. */
+  .runninghead__title :global(.wordmark) {
+    width: calc(var(--step-4) * 7.4);
+  }
+
+  /* The same hover as the nameplate's: the hinge cut fills with blue (178 px wide: 1.5 px is 48 units). */
+  .runninghead__title:hover {
+    --wordmark-hinge: var(--blue);
+    --wordmark-hinge-h: 48;
+  }
+
+  .runninghead :global(.sections ul) {
+    flex-wrap: nowrap;
+  }
+
+  .runninghead :global(.sections a) {
+    font-size: var(--step-3);
+    white-space: nowrap;
+  }
+
+  .runninghead__badge {
+    margin-left: auto;
+  }
+
+  /* The rates' time, in full, takes the sections' room: the badge keeps its mark and its words for screen readers. */
+  @media (max-width: 1023px) {
+    .runninghead__badge :global(.live--stale) :global(.live__words) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  /* Too narrow for the rates' age beside the wordmark and six sections. */
+  @media (max-width: 899px) {
+    .runninghead__badge {
+      display: none;
+    }
+  }
+
+  /* Too narrow for the wordmark beside six sections. */
+  @media (max-width: 767px) {
+    .runninghead__title {
+      display: none;
+    }
+
+    .runninghead :global(.sections) {
+      flex: 1 1 auto;
+    }
+
+    .runninghead :global(.sections ul) {
+      justify-content: space-between;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .runninghead :global(.sections a) {
+      font-size: min(var(--step-3), 4.3vw);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .runninghead {
+      transition: none;
+    }
+  }
+</style>

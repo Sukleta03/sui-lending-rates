@@ -1,0 +1,81 @@
+/* TvlSpark: money held as a small halftone area with its first and last day under it. */
+.tspark {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  margin: 0;
+}
+
+.tspark__ink {
+  display: block;
+}
+
+.tspark__plate {
+  display: block;
+  width: 100%;
+  height: var(--space-8);
+  overflow: visible;
+  border-bottom: var(--rule) solid var(--ink);
+}
+
+.tspark--empty .tspark__plate {
+  background-image: repeating-linear-gradient(-45deg, var(--ink-hair) 0 1px, transparent 1px 6px);
+}
+
+.tspark__area {
+  fill: url(#press-ht-ink-light);
+  stroke: none;
+  transition: opacity var(--dur-3) var(--ease-ink) var(--dur-3);
+}
+
+.tspark__line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+
+.tspark__dot,
+.tspark__end {
+  fill: var(--ink);
+}
+
+.tspark__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--space-3);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+.tspark__last {
+  font-weight: var(--wght-data-strong);
+  color: var(--ink);
+}
+
+html.draw-ready .tspark__ink:not(.is-drawn) .tspark__area,
+html.draw-ready .tspark__ink:not(.is-drawn) .tspark__end {
+  opacity: 0;
+  transition: none;
+}
+
+html.draw-ready .tspark__ink .tspark__plate {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--dur-4) var(--ease-ink);
+}
+
+html.draw-ready .tspark__ink:not(.is-drawn) .tspark__plate {
+  clip-path: inset(0 100% 0 0);
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tspark__area,
+  html.draw-ready .tspark__ink .tspark__plate {
+    transition: none;
+  }
+}

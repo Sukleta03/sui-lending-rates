@@ -1,0 +1,138 @@
+---
+/**
+ * SectionsNav: the paper's sections (core/views/chrome.ts `navLinks`), set like a section index. The
+ * current one carries aria-current and an ink rule under it.
+ */
+import { navLinks, type Section } from '../core/views/chrome.ts';
+
+interface Props {
+  current: Section;
+  label?: string;
+}
+const { current, label = 'Sections' } = Astro.props;
+---
+
+<nav class="sections" aria-label={label}>
+  <ul role="list">
+    {
+      navLinks(current).map((link) => (
+        <li>
+          <a href={link.href} aria-current={link.current ? 'page' : undefined}>
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .sections ul {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sections a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    padding-inline: var(--space-3);
+    font-family: var(--font-head);
+    font-size: var(--step-4);
+    font-weight: var(--wght-head);
+    letter-spacing: var(--track-label);
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    transition:
+      color var(--dur-1) var(--ease-ink),
+      background-color var(--dur-1) var(--ease-ink);
+  }
+
+  .sections li:first-child a {
+    padding-left: 0;
+  }
+
+  .sections li + li a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 30%;
+    bottom: 30%;
+    border-left: var(--rule-hair) solid var(--ink-hair);
+  }
+
+  /* Hover: a blue rule slides in under the word. */
+  .sections a::after {
+    content: '';
+    position: absolute;
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: var(--space-2);
+    height: var(--rule-heavy);
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-2) var(--ease-press);
+  }
+
+  .sections li:first-child a::after {
+    left: 0;
+  }
+
+  .sections a:hover {
+    color: var(--blue);
+  }
+
+  .sections a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .sections a:active {
+    color: var(--blue-deep);
+  }
+
+  .sections a[aria-current='page'] {
+    color: var(--ink);
+  }
+
+  .sections a[aria-current='page']::after {
+    background: var(--ink);
+    transform: scaleX(1);
+  }
+
+  /* A phone: every section on one row, from edge to edge, the letters as large as six of them allow. */
+  @media (max-width: 639px) {
+    .sections ul {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+    }
+
+    .sections a {
+      padding-inline: 0;
+      font-size: min(var(--step-3), 4.3vw);
+      white-space: nowrap;
+    }
+
+    .sections li + li a::before {
+      content: none;
+    }
+
+    .sections a::after {
+      left: 0;
+      right: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sections a,
+    .sections a::after {
+      transition: none;
+    }
+  }
+</style>

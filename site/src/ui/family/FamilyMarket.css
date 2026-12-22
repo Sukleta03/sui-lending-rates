@@ -1,0 +1,101 @@
+/* The market of a family page: tabs, the listing, the fine print. */
+.market {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.market__bar {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Coin symbols keep their case (vSUI, xBTC): the chips are not set in capitals. */
+.market__starts .tabs__tab {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--step-2);
+}
+
+/* The amount the rates are for: a line of the bar, set as the "I hold" legend is. */
+.market__amount {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.market__label {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.market__field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-bottom: var(--rule) solid var(--ink);
+  font-family: var(--font-data);
+  font-size: var(--step-3);
+  font-weight: var(--wght-data-strong);
+  color: var(--ink);
+}
+
+.market__field:focus-within {
+  border-bottom-color: var(--blue);
+}
+
+.market__field:has(.market__input:focus-visible) {
+  outline: var(--focus-ring) solid var(--blue);
+  outline-offset: var(--focus-gap);
+  border-radius: var(--radius);
+}
+
+.market__input {
+  width: 13ch;
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: inherit;
+}
+
+.market__input:focus-visible {
+  outline: none;
+}
+
+.market__listing {
+  margin-top: var(--space-4);
+}
+
+.market__fine {
+  margin-top: 0;
+}
+
+/* A family with no loop: the core's sentence, set as the section's one statement. */
+.market--empty {
+  padding-block: var(--space-4) var(--space-6);
+  border-bottom: var(--rule) solid var(--ink);
+}
+
+.market__empty {
+  max-width: 32ch;
+  font-family: var(--font-text);
+  font-size: var(--step-5);
+  font-style: italic;
+  line-height: var(--lh-deck);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+@media (max-width: 639px) {
+  .market__empty {
+    font-size: var(--step-4);
+  }
+}

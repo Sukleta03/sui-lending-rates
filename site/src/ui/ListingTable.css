@@ -1,0 +1,481 @@
+/*
+ * ListingTable: a market page. Mono figures on two-line hairline rows, columns measured on the
+ * 12-column grid (colgroup), a sticky head that carries its own ink rule.
+ * The table is a container: the highlighter band is one stroke as wide as the table (100cqw).
+ */
+.listing {
+  --flap-card: var(--listing-ground, var(--paper));
+  --listing-bleed: var(--space-2);
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.listing table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ---------- head: the rules belong to the cells, so they travel when the head sticks */
+.listing__head {
+  position: sticky;
+  top: var(--listing-sticky-top, var(--runninghead-h));
+  z-index: var(--layer-sticky);
+  padding: 0;
+  background: var(--listing-ground, var(--paper));
+  border-top: var(--rule-heavy) solid var(--ink);
+  border-bottom: var(--rule) solid var(--ink);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.listing__head.is-end {
+  text-align: right;
+}
+
+/* A pen note over a head belongs to the page, not to the stuck head: it fades once the head sticks. */
+.listing__head {
+  container-type: scroll-state;
+}
+
+.listing__head .pen-note__text,
+.listing__head .pen-note > .annotation--arrow {
+  transition: opacity var(--dur-2) var(--ease-ink);
+}
+
+@container scroll-state(stuck: top) {
+  .pen-note__text,
+  .pen-note > .annotation--arrow {
+    opacity: 0;
+  }
+}
+
+.listing__label,
+.listing__sort {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: var(--space-2) var(--space-3);
+}
+
+.listing__head.is-title .listing__label,
+.listing__head.is-title .listing__sort {
+  padding-left: 0;
+}
+
+.listing__head.is-end .listing__label,
+.listing__head.is-end .listing__sort {
+  justify-content: flex-end;
+}
+
+.listing__sort {
+  width: 100%;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  font-weight: inherit;
+  color: var(--ink-2);
+  transition: color var(--dur-1) var(--ease-ink);
+}
+
+.listing__sort:hover,
+.listing__head.is-sorted .listing__sort {
+  color: var(--ink);
+}
+
+.listing__sort:active {
+  color: var(--blue-deep);
+}
+
+/* The words of a head; the sort arrow hangs outside them, so the words keep the column's edge. */
+.listing__words {
+  position: relative;
+}
+
+.listing__mark {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + var(--space-1));
+  display: inline-flex;
+  font-size: var(--step-1);
+  color: var(--blue);
+  opacity: 0;
+  transform: translateY(-80%);
+  transition:
+    opacity var(--dur-1) var(--ease-ink),
+    transform var(--dur-2) var(--ease-press);
+}
+
+/* Right-aligned heads hang the arrow on the left of their words. */
+.listing__head.is-end .listing__mark {
+  left: auto;
+  right: calc(100% + var(--space-1));
+}
+
+.listing__sort:hover .listing__mark {
+  opacity: 0.45;
+  transform: translateY(-50%);
+}
+
+.listing__head.is-sorted .listing__mark {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+/* ---------- rows: two lines each */
+.listing__row {
+  position: relative;
+  cursor: pointer;
+}
+
+.listing__cell {
+  padding: var(--space-1) var(--space-3);
+  border-bottom: var(--rule-hair) solid var(--ink-hair);
+  vertical-align: top;
+  text-align: left;
+}
+
+.listing__cell.is-end {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/*
+ * Tablets: the columns are too narrow for a figure's note on one line ("deposit pays 8.30%"), and
+ * an unbroken note pushed the figure out of its column into the next one. Here the words of an end
+ * cell may break; the figures themselves are single words and keep the column's edge.
+ */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .listing__cell.is-end {
+    white-space: normal;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  .listing__cell,
+  .listing__label,
+  .listing__sort {
+    padding-inline: var(--space-2);
+  }
+}
+
+.listing__cell.is-title {
+  padding-left: 0;
+}
+
+/* Touch: rows tall enough to hit the link meant, not its neighbour's. */
+@media (pointer: coarse) and (min-width: 640px) {
+  .listing__cell {
+    padding-block: var(--space-2);
+  }
+}
+
+.listing__in {
+  display: block;
+  min-width: 0;
+}
+
+.listing__inline-label {
+  display: none;
+}
+
+/*
+ * The highlighter: one band behind the whole row, drawn from the first cell as wide as the table,
+ * swept in from the left (transform). It bleeds the same on both sides. Hover and focus lay it down;
+ * a press adds an ink rule under it.
+ */
+.listing__cell.is-title::before {
+  content: '';
+  position: absolute;
+  top: var(--rule);
+  bottom: var(--rule);
+  left: calc(var(--listing-bleed) * -1);
+  z-index: -1;
+  width: calc(100cqw + var(--listing-bleed) * 2);
+  background: var(--blue-20);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-2) var(--ease-ink);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .listing__row:hover .listing__cell.is-title::before {
+    transform: scaleX(1);
+  }
+}
+
+.listing__row:focus-within .listing__cell.is-title::before {
+  transform: scaleX(1);
+}
+
+/* A plain listing: rows are entries, not links. */
+.listing--plain .listing__row {
+  cursor: auto;
+}
+
+.listing--plain .listing__cell.is-title::before {
+  content: none;
+}
+
+.listing__row:active .listing__cell.is-title::before {
+  transform: scaleX(1);
+  box-shadow: inset 0 calc(var(--rule) * -1) 0 var(--ink);
+}
+
+/* The row's link covers the row: one target of the row's full height. */
+.listing__row a[data-row-link]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.listing__row a[data-row-link]:focus-visible {
+  outline-offset: var(--space-1);
+}
+
+/*
+ * A control the page scrolls to (Shift+Tab up the rows) stops clear of the sticky head too: the
+ * page's scroll padding keeps it under the running head, this margin adds the head's own height
+ * (one target and its two rules).
+ */
+.listing tbody :is(a, button, input, select, textarea, [tabindex]) {
+  scroll-margin-top: calc(var(--target) + var(--rule-heavy) + var(--rule));
+}
+
+/* While a row slides to its new place it is an opaque plate; rows moving up pass over the others. */
+.listing__row.is-moving > .listing__cell {
+  background: var(--listing-ground, var(--paper));
+}
+
+.listing__empty td {
+  padding: var(--space-6) 0;
+  font-family: var(--font-text);
+  font-size: var(--step-3);
+  font-style: italic;
+  color: var(--ink-2);
+  border-bottom: var(--rule-hair) solid var(--ink-hair);
+}
+
+.listing__status {
+  margin-top: var(--space-2);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* ---------- phones: listed entries; the head is a row of sort buttons */
+@media (max-width: 639px) {
+  .listing table,
+  .listing thead,
+  .listing tbody,
+  .listing caption,
+  .listing colgroup {
+    display: block;
+  }
+
+  .listing colgroup {
+    display: none;
+  }
+
+  /* The thead is what sticks (a sticky row would be held inside its own thead, which is only as tall as it), and only a head with sort buttons: a bare rule would pin under the running head. */
+  .listing thead.is-sticky {
+    position: sticky;
+    top: var(--listing-sticky-top, var(--runninghead-h));
+    z-index: var(--layer-sticky);
+    background: var(--listing-ground, var(--paper));
+  }
+
+  .listing thead tr {
+    display: flex;
+    background: var(--listing-ground, var(--paper));
+    border-top: var(--rule-heavy) solid var(--ink);
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .listing__head {
+    position: static;
+    border: 0;
+    background: none;
+  }
+
+  .listing__head:not(.is-sortable) {
+    display: none;
+  }
+
+  .listing__head.is-sortable {
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+
+  .listing__head.is-end .listing__sort,
+  .listing__head .listing__sort {
+    justify-content: flex-start;
+    padding-inline: 0 var(--space-4);
+    text-align: left;
+  }
+
+  /* The smallest phones have no room for the sort buttons on one line: their words take two. */
+  @media (max-width: 374px) {
+    .listing__head.is-sortable {
+      white-space: normal;
+    }
+  }
+
+  /* The arrow follows the words again: there is no column edge to keep. */
+  .listing__head.is-end .listing__mark {
+    left: calc(100% + var(--space-1));
+    right: auto;
+  }
+
+  .listing__mark {
+    opacity: 0.35;
+    transform: translateY(-50%);
+  }
+
+  .listing__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-3);
+    row-gap: 0;
+    padding-block: var(--space-2);
+    border-bottom: var(--rule-hair) solid var(--ink-hair);
+    clip-path: inset(calc(var(--space-2) * -1));
+  }
+
+  .listing__cell,
+  .listing__cell.is-title {
+    display: contents;
+  }
+
+  .listing__cell > .listing__in {
+    display: contents;
+  }
+
+  /* Line 1: the title, and the lead figure on the right. */
+  .listing__cell.is-phone-title > .listing__in > * {
+    order: 1;
+  }
+
+  .listing__cell.is-phone-figure > .listing__in > * {
+    order: 2;
+    margin-left: auto;
+  }
+
+  /*
+   * Line 2: the facts, one mono line, parted by blue squares. Each fact has its square on the left,
+   * where the row's cut hides it from a fact that opens a line.
+   */
+  .listing__row::before {
+    content: '';
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .listing__cell.is-phone-fact > .listing__in {
+    display: inline;
+    order: calc(10 + var(--fact, 0));
+    --part: calc(var(--bullet) + var(--space-2));
+    margin-inline: calc(var(--part) * -1) var(--part);
+    padding-left: var(--part);
+    background: linear-gradient(var(--blue), var(--blue)) 0 calc((1lh - var(--bullet)) / 2) / var(--bullet) var(--bullet) no-repeat;
+    font-size: var(--step-1);
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  .listing__cell.is-phone-none {
+    display: none;
+  }
+
+  .listing__inline-label {
+    display: inline;
+    color: var(--ink-2);
+  }
+
+  /* The band sits under the whole entry. */
+  .listing__cell.is-title::before {
+    top: 0;
+    bottom: 0;
+    width: auto;
+    right: calc(var(--listing-bleed) * -1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listing__cell.is-title::before,
+  .listing__mark {
+    transition: none;
+  }
+}
+
+/*
+ * The fold of phones and tablets (up to 1023 px): after the first rows, one full-width button opens the
+ * rest. Only once scripts run (html.js): without them every row is printed.
+ */
+.listing__more {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  html.js .listing.is-folded .listing__row.is-beyond {
+    display: none;
+  }
+
+  html.js .listing__more {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: var(--target);
+    margin-top: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border: var(--rule) solid var(--ink);
+    background: var(--sheet);
+    font-family: var(--font-data);
+    font-size: var(--step-2);
+    font-weight: var(--wght-data-strong);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-1) var(--ease-ink),
+      color var(--dur-1) var(--ease-ink);
+  }
+
+  html.js .listing__more:hover {
+    background: var(--blue-08);
+    color: var(--blue-deep);
+  }
+
+  html.js .listing__more:active {
+    background: var(--reverse);
+    color: var(--on-reverse);
+  }
+
+  .listing__more-arrow {
+    font-size: var(--step-3);
+    color: var(--blue);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listing__more {
+    transition: none;
+  }
+}

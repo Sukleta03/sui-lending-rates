@@ -1,0 +1,61 @@
+---
+/**
+ * Wordmark: "Sui APR Compass" as lettered for the paper (src/lib/wordmark.ts), placed from the
+ * shared outline in Defs.astro (#press-wordmark). SUI is printed on the blue plate, APR COMPASS on
+ * the black one, and a split-flap hinge is cut through both at the middle of the capitals.
+ *
+ * - `crop`: hairline crop marks at the four corners, as on a proof (the front-page nameplate only).
+ * - The size comes from the CSS width of `.wordmark` (its height follows the aspect ratio, about
+ *   8.3 : 1, so a width of N × a step gives capitals about N / 8.3 steps tall).
+ * - Custom properties: --wordmark-sui, --wordmark-ink, --wordmark-hinge (the cut's colour: the
+ *   ground it sits on; transparent at small sizes, where a cut thinner than a pixel would smudge).
+ * - Decorative: the parent carries the name as text (an sr-only span).
+ *
+ *   <a href="/"><Wordmark crop /><span class="sr-only">Sui APR Compass</span></a>
+ */
+import { WORDMARK } from '../lib/wordmark.ts';
+
+interface Props {
+  crop?: boolean;
+}
+const { crop = false } = Astro.props;
+const top = -8;
+const height = WORDMARK.cap + 21;
+// Crop marks: two short strokes at each corner, standing off the letters.
+const off = 46;
+const len = 64;
+const corners = [
+  [0, top, -1, -1],
+  [WORDMARK.width, top, 1, -1],
+  [0, top + height, -1, 1],
+  [WORDMARK.width, top + height, 1, 1],
+] as const;
+const marks = corners
+  .map(([x, y, dx, dy]) => `M${x + dx * off} ${y}h${dx * len}M${x} ${y + dy * off}v${dy * len}`)
+  .join('');
+---
+
+<svg
+  class="wordmark"
+  viewBox={`0 ${top} ${WORDMARK.width} ${height}`}
+  style={`aspect-ratio: ${WORDMARK.width} / ${height}`}
+  aria-hidden="true"
+  focusable="false">
+  <use href="#press-wordmark"></use>
+  {crop && <path class="wordmark__crop" d={marks}></path>}
+</svg>
+
+<style>
+  .wordmark {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .wordmark__crop {
+    fill: none;
+    stroke: var(--ink-3);
+    stroke-width: var(--rule-hair);
+    vector-effect: non-scaling-stroke;
+  }
+</style>

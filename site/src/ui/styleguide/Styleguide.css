@@ -1,0 +1,240 @@
+/* The styleguide page (/styleguide): specimen sheets. Not part of the site's look. */
+.sg {
+  display: grid;
+  gap: var(--space-9);
+  padding-block: var(--space-6) var(--space-10);
+}
+
+.sg-section {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.sg-section > h2 {
+  padding-top: var(--space-3);
+  border-top: var(--rule-heavy) solid var(--ink);
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  text-transform: uppercase;
+}
+
+.sg-intro {
+  max-width: var(--measure);
+  font-size: var(--step-3);
+  color: var(--ink-2);
+}
+
+.sg-label {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.sg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-5) var(--gutter);
+}
+
+.sg-grid--wide {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
+
+.sg-cell {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.sg-swatch {
+  height: var(--space-8);
+  border: var(--rule-hair) solid var(--ink-hair);
+}
+
+.sg-code {
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  color: var(--ink);
+}
+
+.sg-note {
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+.sg-type {
+  display: grid;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-2) var(--gutter);
+  padding-block: var(--space-3);
+  border-bottom: var(--rule-hair) solid var(--ink-hair);
+}
+
+.sg-type > :last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The spacing scale on one line, never wrapped: it scrolls sideways on narrow screens. */
+.sg-space {
+  display: flex;
+  align-items: end;
+  gap: var(--space-3);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+}
+
+.sg-space span {
+  flex: none;
+  display: block;
+  background: var(--blue);
+}
+
+.sg-halftone {
+  display: block;
+  width: 100%;
+  height: var(--space-8);
+  border: var(--rule-hair) solid var(--ink-hair);
+}
+
+.sg-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: var(--space-4) var(--gutter);
+}
+
+.sg-icons .icon {
+  font-size: var(--step-4);
+}
+
+.sg-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  --flap-card: var(--paper);
+}
+
+.sg-demo__figure {
+  font-family: var(--font-head);
+  font-size: var(--step-6);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+}
+
+.sg-button {
+  min-height: var(--target);
+  padding: 0 var(--space-4);
+  border: var(--rule) solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.sg-button:hover {
+  background: var(--blue-08);
+}
+
+.sg-sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-7) var(--gutter);
+}
+
+.sg-tables {
+  display: grid;
+  gap: var(--space-8);
+}
+
+/* The loop page's drawings, one under another with their labels. */
+.sg-loop {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sg-loop > .sg-label:not(:first-child) {
+  margin-top: var(--space-6);
+}
+
+.sg-tables > div {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sg-figure {
+  font-family: var(--font-head);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+  color: var(--ink);
+  --flap-card: var(--paper);
+}
+
+.sg-arrows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--space-9), 1fr));
+  gap: var(--space-4);
+}
+
+.sg-arrow {
+  position: relative;
+  height: var(--annotation-h);
+}
+
+.sg-arrow .annotation {
+  left: 0;
+  top: 0;
+  width: 100%;
+  max-width: var(--annotation-w);
+  height: var(--annotation-h);
+}
+
+/* The full family's rows, behind a disclosure so the sheet stays a sheet. */
+.sg-more > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sg-more[open] > summary {
+  margin-bottom: var(--space-3);
+}
+
+.sg-wordmark {
+  width: min(100%, calc(var(--step-7) * 8.3)); /* capitals one step tall where the column allows */
+}
+
+.sg-legend {
+  display: grid;
+  gap: var(--space-2);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+}
+
+.sg-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}

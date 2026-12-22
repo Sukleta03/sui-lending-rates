@@ -1,0 +1,116 @@
+/*
+ * CoinTables: every coin's offers on /earn or loans on /borrow, a ruled block per coin (see CoinBlock.tsx). The
+ * section opens with its band head, the lead and the rates' time; each coin then runs under a
+ * heavy rule: the coin's name in the condensed face, its kind in mono capitals, the jump to its
+ * page on the right; the answer in roman under it; the table.
+ */
+
+.coins {
+  display: grid;
+  row-gap: var(--space-7);
+}
+
+.coins__top {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.coins__lead {
+  max-width: var(--measure);
+  font-family: var(--font-text);
+  font-size: var(--step-3);
+  font-style: italic;
+  line-height: var(--lh-text);
+  color: var(--ink-2);
+}
+
+.coins__asof,
+.cpage__asof {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.coin {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.coin__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-4);
+  row-gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: var(--rule-heavy) solid var(--ink);
+  --logo-ring: var(--paper);
+}
+
+.coin__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-head);
+  color: var(--ink);
+}
+
+.coin__title-link {
+  gap: var(--space-2);
+  color: var(--ink);
+}
+
+.coin__kind {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.coin__page {
+  margin-left: auto;
+}
+
+.coin__summary {
+  max-width: var(--measure);
+  font-size: var(--step-3);
+  line-height: var(--lh-text);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.coin__note {
+  max-width: var(--measure);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: var(--lh-text);
+  color: var(--ink-2);
+}
+
+@media (max-width: 639px) {
+  .coins {
+    row-gap: var(--space-6);
+  }
+
+  .coin__title {
+    font-size: var(--step-4);
+  }
+
+  .coin__page {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+
+  .coin__summary {
+    font-size: var(--step-2);
+  }
+}

@@ -1,0 +1,133 @@
+{
+ "capturedOn": "2026-12-08",
+ "spring": {
+  "accrued_spread_fees": "0",
+  "extra_fields": {
+   "id": "0x2a41a384f6f3cc7cb2ba0bdcbf3624de7977c4e0d9881fd8b381c0bfd82d50e7",
+   "size": "0"
+  },
+  "fee_config": {
+   "element": {
+    "custom_redeem_fee_bps": "0",
+    "extra_fields": {
+     "id": "0x2bc4b6307631f1ab05311be04db7ea49397c65490edd9ab46902a1875f1268d4",
+     "size": "0"
+    },
+    "redeem_fee_bps": "2",
+    "spread_fee_bps": "0",
+    "staked_sui_mint_fee_bps": "0",
+    "staked_sui_redeem_fee_bps": "0",
+    "sui_mint_fee_bps": "0"
+   }
+  },
+  "fees": "2311109453578",
+  "id": "0x15eda7330c8f99c30e430b4d82fd7ab2af3ead4ae17046fcb224aa9bad394f6b",
+  "lst_treasury_cap": {
+   "id": "0x49b8f498b50d3243ce3339bce71d1741afbb13f557e4d9b00cd204de035c6746",
+   "total_supply": {
+    "value": "60216603215585723"
+   }
+  },
+  "storage": {
+   "extra_fields": {
+    "id": "0x4595c8ce6139569c679b738ab0aff3d4c4769d106809e68aed6429f77ad13aa3",
+    "size": "0"
+   },
+   "last_refresh_epoch": "1335",
+   "sui_pool": "0",
+   "total_sui_supply": "62579407779322400",
+   "validator_infos": [
+    {
+     "active_stake": {
+      "id": "0x24f088f026a982a0d6ef884893deaea27e1c85641480d6719e9f516826fac687",
+      "pool_id": "0x077f98f271dc4eeb57c266442b0e6b837449539b748fc5d7b52d5c1da1cec6db",
+      "value": "59888780645124502"
+     },
+     "exchange_rate": {
+      "pool_token_amount": "104456193581421225",
+      "sui_amount": "109071684458554057"
+     },
+     "extra_fields": {
+      "id": "0xad2806625d587fa65df9d78567d0e6439fb0f8ff6334e6862791d9a66c67a8f7",
+      "size": "0"
+     },
+     "inactive_stake": {
+      "id": "0x8af2a07ef8621ddb97330c39ce01904fbb8061f8d67fc725349f10435a8ec490",
+      "pool_id": "0x077f98f271dc4eeb57c266442b0e6b837449539b748fc5d7b52d5c1da1cec6db",
+      "principal": "44387488343664",
+      "stake_activation_epoch": "1336"
+     },
+     "staking_pool_id": "0x077f98f271dc4eeb57c266442b0e6b837449539b748fc5d7b52d5c1da1cec6db",
+     "total_sui_amount": "62579407779322400",
+     "validator_address": "0xce8e537664ba5d1d5a6a857b17bd142097138706281882be6805e17065ecde89"
+    }
+   ]
+  },
+  "version": {
+   "pos0": 1
+  }
+ },
+ "haedal": {
+  "claim_sui_vault": {
+   "cache_pool": "0",
+   "id": "0x5fececbdbf603477c4deb3eefb1c7870869100abaf80b4e979cebc4856dc8257"
+  },
+  "config": {
+   "deposit_fee": "0",
+   "reward_fee": "600000",
+   "service_fee": "2000",
+   "validator_count": "4",
+   "validator_reward_fee": "0",
+   "withdraw_time_limit": "72000000"
+  },
+  "id": "0x47b224762220393057ebf4f70501b6e657c3e56684737568439a04f80849b2ca",
+  "pause_stake": false,
+  "pause_unstake": false,
+  "pools": {
+   "id": "0xa6dbf46499e09be2d0149cdaa2dfc64d5be018def478fb8661b504704f96a652",
+   "size": "3"
+  },
+  "protocol_sui_vault": {
+   "cache_pool": "0",
+   "id": "0x2c7a6964767127d8bc2a2801f8da2e6428b5753dd141fbaa23ed92056afe1530"
+  },
+  "rewards_last_updated_epoch": "286",
+  "service_sui_vault": {
+   "cache_pool": "24693479173792",
+   "id": "0x0fd1bfb6d4bf7c235ad517ebfdf8772852c37c95ef4190fe6b73b6bafaeaed8e"
+  },
+  "stsui_supply": "30775256871668508",
+  "stsui_treasury_cap": {
+   "id": "0xd2fa2481a1a62a608b51fcca8b0eee1f0ec0c3f1519d1cf756daf7a44510618c",
+   "total_supply": {
+    "value": "30775256871668508"
+   }
+  },
+  "sui_vault": {
+   "cache_pool": "5069050370379",
+   "id": "0x3c657a8b32668b6352e2782ba55d989327bd2c450f926ecd45bc26e4c3ae6e57"
+  },
+  "total_protocol_fees": "83828492729546",
+  "total_rewards": "2713198096795212",
+  "total_staked": "469873908909055221",
+  "total_unstaked": "439043805536178392",
+  "unclaimed_sui_amount": "286492996031493",
+  "uncollected_protocol_fees": "71319721145024",
+  "unstake_epochs": [
+   {
+    "amount": "999999999",
+    "approved": true,
+    "epoch": "147"
+   }
+  ],
+  "user_selected_validator_bals": {
+   "contents": []
+  },
+  "validators": [
+   "0x4fffd0005522be4bc029724c7f0f6ed7093a6bf3a09b90e62f61dc15181e1a3e",
+   "0x00ae78d3e5ba5d6b8de32455474f52811b95617cbad39ebf4f9e2daf67187407",
+   "0xc8a57a7ae3b814afc15a907d963a288454b2c0f1a323fd556cb2d56d85a94583"
+  ],
+  "version": "5"
+ }
+}

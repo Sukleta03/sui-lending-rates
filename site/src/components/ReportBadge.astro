@@ -1,0 +1,20 @@
+---
+/**
+ * ReportBadge: the "Found a bug?" tab in the page's right margin, on windows wide enough to have one
+ * (Report.css): elsewhere the footer's "Report a problem" is the way in. Printed hidden: the report
+ * runtime (ui/report/runtime.ts) shows it and opens the dialog on a click, so a page without scripts
+ * has no dead button. Its accessible name (aria-label, which starts with the words it shows) is
+ * "Found a bug? Report a problem", also where only the icon shows.
+ * Words: core/views/report.ts. Styles: ui/report/Report.css.
+ */
+import { REPORT_WORDS } from '../core/views/report.ts';
+import '../ui/report/Report.css';
+---
+
+<button type="button" class="reportbadge" data-report="badge" data-report-badge hidden aria-haspopup="dialog" aria-label={`${REPORT_WORDS.badge} ${REPORT_WORDS.footer}`}>
+  <span class="reportbadge__mark" aria-hidden="true"></span>
+  <svg class="reportbadge__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">
+    <path d="M7 5.5a3 3 0 0 1 6 0M6 8h8v4.5a4 4 0 0 1-8 0zM10 8v8.5M6 10H3M14 10h3M6 13.5l-2.5 1.5M14 13.5l2.5 1.5M6.5 6.5 4 5M13.5 6.5 16 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path>
+  </svg>
+  <span class="reportbadge__words">{REPORT_WORDS.badge}</span>
+</button>

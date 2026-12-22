@@ -1,0 +1,143 @@
+---
+/**
+ * "What can go wrong": the home view's four risks (RISKS_HEADING, RISKS_LEAD, RISKS) in a box
+ * ruled in red, the one place on the front page where the risk ink is used in bulk. Each notice
+ * has its number, a halftone pictogram drawn for the paper, its heading and its text.
+ */
+import { RISKS, RISKS_HEADING, RISKS_LEAD } from '../../core/views/home/copy.ts';
+import Pictogram from '../../ui/home/Pictograms.tsx';
+import Notice from '../../ui/Notice.tsx';
+---
+
+<section class="cautions" aria-labelledby="risks-title">
+  <header class="cautions__head">
+    <h2 class="cautions__title" id="risks-title">{RISKS_HEADING}</h2>
+    <p class="cautions__lead">{RISKS_LEAD}</p>
+  </header>
+  <div class="cautions__list">
+    {
+      RISKS.map((risk, i) => (
+        <Notice number={i + 1} title={risk.title}>
+          <Pictogram slot="picture" index={i} />
+          <p>{risk.text}</p>
+        </Notice>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .cautions {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+    padding: var(--space-5) var(--space-6) var(--space-7);
+    background: var(--sheet);
+    border: var(--rule) solid var(--red);
+    border-top: calc(var(--rule-heavy) * 3) solid var(--red);
+  }
+
+  .cautions__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: end;
+  }
+
+  .cautions__title {
+    grid-column: 1 / span 7;
+    font-family: var(--font-head);
+    font-size: var(--step-6);
+    font-weight: var(--wght-head-heavy);
+    line-height: var(--lh-tight);
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .cautions__lead {
+    grid-column: 1 / span 7;
+    max-width: var(--measure-deck);
+    margin-top: var(--space-3);
+    font-size: var(--step-4);
+    font-style: italic;
+    line-height: var(--lh-deck);
+    color: var(--ink-2);
+  }
+
+  .cautions__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--space-6);
+  }
+
+  .cautions__list > :global(.notice + .notice)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--gutter) / -2);
+    border-left: var(--rule-hair) solid var(--red-hair);
+  }
+
+  @media (max-width: 1023px) {
+    .cautions__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cautions__list > :global(.notice:nth-child(odd))::before {
+      content: none;
+    }
+
+    .cautions__title,
+    .cautions__lead {
+      grid-column: 1 / span 9;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .cautions {
+      padding: var(--space-4) var(--space-4) var(--space-6);
+    }
+
+    .cautions__head {
+      display: block;
+    }
+
+    .cautions__title {
+      font-size: var(--step-5);
+    }
+
+    .cautions__lead {
+      font-size: var(--step-3);
+    }
+
+    .cautions__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cautions__list > :global(.notice + .notice)::before {
+      content: none;
+    }
+
+    .cautions__list > :global(.notice + .notice) {
+      padding-top: var(--space-5);
+      border-top: var(--rule-hair) solid var(--red-hair);
+    }
+
+    /* The pictogram at six tenths, beside its number: on one column it need not hold the row's height. */
+    .cautions__list > :global(.notice) {
+      grid-template-columns: auto auto minmax(0, 1fr);
+      grid-template-areas:
+        'number picture .'
+        'title title title'
+        'text text text';
+    }
+
+    .cautions__list :global(.notice__picture) {
+      justify-self: start;
+      width: calc(var(--notice-picture) * 0.6);
+      height: calc(var(--notice-picture) * 0.6);
+    }
+  }
+</style>

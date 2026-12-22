@@ -1,0 +1,364 @@
+/* The deposit-rates clipping: the question and its jump line left, the coin index right. */
+.deposit {
+  --flap-card: var(--sheet);
+}
+
+.deposit__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: var(--space-7);
+  row-gap: var(--space-5);
+}
+
+/* The question, its jump line, the three steps; the promises close the column level with the index's foot. */
+.deposit__ask {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.deposit__steps {
+  align-self: stretch;
+  margin-top: var(--space-4);
+}
+
+.deposit__steps-head {
+  padding-bottom: var(--space-2);
+  border-bottom: var(--rule) solid var(--ink);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  line-height: var(--lh-data);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.deposit__step-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One step: the number in the headline face, hung in its own column; title and text run on. */
+.deposit__step {
+  display: grid;
+  grid-template-columns: var(--space-6) minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: baseline;
+  padding-block: var(--space-3);
+  border-bottom: var(--rule-hair) solid var(--ink-hair);
+}
+
+.deposit__step:last-child {
+  border-bottom: 0;
+}
+
+.deposit__step-number {
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+  color: var(--blue);
+}
+
+/* The big number is drawn from data-n: the step's text copy is the sr-only "1. " in its title. */
+.deposit__step-number::before {
+  content: attr(data-n);
+}
+
+.deposit__step-words {
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+  color: var(--ink-2);
+}
+
+.deposit__step-title {
+  font-family: var(--font-head);
+  font-size: var(--step-3);
+  font-weight: var(--wght-head);
+  line-height: var(--lh-head);
+  letter-spacing: var(--track-label);
+  color: var(--ink);
+}
+
+.deposit__step-text {
+  font-style: italic;
+}
+
+.deposit__trust {
+  row-gap: var(--space-1);
+  align-self: stretch;
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: var(--rule-heavy) solid var(--ink);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  line-height: var(--lh-data);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.deposit__heading {
+  font-family: var(--font-head);
+  font-size: var(--step-6);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-head);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* The caption of the index and the key of its bars, on one ruled line. */
+.deposit__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--rule) solid var(--ink);
+}
+
+.deposit__caption,
+.deposit__key {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.deposit__caption {
+  font-weight: var(--wght-data-strong);
+}
+
+.deposit__key {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+}
+
+.deposit__swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.deposit__swatch::before {
+  content: '';
+  width: var(--space-4);
+  height: var(--mark);
+}
+
+.deposit__swatch--ink::before {
+  background: var(--ink);
+}
+
+.deposit__swatch--blue::before {
+  background: var(--blue);
+}
+
+.deposit__swatch--sui::before {
+  background: var(--sui);
+}
+
+.deposit__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One coin: name | rate and app | bar, the split in words under the bar. */
+.deposit__row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 3fr) minmax(0, 4fr) minmax(0, 5fr);
+  grid-template-areas:
+    'coin rate bar'
+    'coin rate split';
+  align-items: center;
+  column-gap: var(--space-5);
+  row-gap: var(--space-1);
+  padding-block: var(--space-3);
+  border-bottom: var(--rule-hair) solid var(--ink-hair);
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+}
+
+.deposit__coin {
+  grid-area: coin;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: center;
+}
+
+.deposit__coin .logo {
+  grid-row: span 2;
+}
+
+/* A coin with a page of its own: the entry is a link to it, its symbol underlined in ink on hover. */
+a.deposit__coin {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a.deposit__coin:hover .deposit__symbol {
+  text-decoration: underline;
+  text-decoration-thickness: var(--rule);
+  text-underline-offset: 0.15em;
+}
+
+/* The coin's symbol in the headline face: the index entry. */
+.deposit__symbol {
+  font-family: var(--font-head);
+  font-size: var(--step-5);
+  font-weight: var(--wght-head-heavy);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-label);
+}
+
+.deposit__kind {
+  font-size: var(--step-1);
+  color: var(--ink-2);
+}
+
+.deposit__rate {
+  grid-area: rate;
+  display: grid;
+  justify-items: start;
+}
+
+.deposit__apr {
+  font-size: var(--step-4);
+  font-weight: var(--wght-data-strong);
+  line-height: var(--lh-tight);
+}
+
+/*
+ * The line wraps inside its own column, so on a narrow rate column it does not run into the bar.
+ * The app's name goes to the next line whole, and breaks only if it is wider than the column.
+ */
+.deposit__on {
+  color: var(--ink-2);
+}
+
+.deposit__app {
+  display: inline-block;
+}
+
+.deposit__bar {
+  grid-area: bar;
+  align-self: end;
+}
+
+.deposit__split {
+  grid-area: split;
+  align-self: start;
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+/* A coin's note (who posts its share price, ...) under its split, in the split's column. */
+.deposit__note {
+  grid-column: 3;
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  line-height: var(--lh-data);
+  color: var(--ink);
+}
+
+/*
+ * One column: the ask stands above the index. The steps keep every sentence: on a tablet they run
+ * across in three columns between column rules, on a phone they stack, the number hung beside each.
+ */
+@media (max-width: 1023px) {
+  .deposit__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .deposit__steps {
+    margin-top: var(--space-2);
+  }
+
+  .deposit__trust {
+    margin-top: var(--space-2);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .deposit__step-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .deposit__step {
+    position: relative;
+    border-bottom: 0;
+  }
+
+  .deposit__step + .deposit__step::before {
+    content: '';
+    position: absolute;
+    inset-block: var(--space-3);
+    left: calc(var(--gutter) / -2);
+    border-left: var(--rule-hair) solid var(--ink-hair);
+  }
+}
+
+/* Phones: the coin and its rate on one line, the bar under them, the words under the bar. */
+@media (max-width: 639px) {
+  .deposit__heading {
+    font-size: var(--step-5);
+  }
+
+  .deposit__row {
+    /* The coin's words keep their width; a long app name goes to a line of its own under the rate. */
+    grid-template-columns: minmax(6.5rem, 1fr) minmax(0, auto);
+    grid-template-areas:
+      'coin rate'
+      'bar bar'
+      'split split';
+    column-gap: var(--space-3);
+    row-gap: var(--space-2);
+  }
+
+  .deposit__coin {
+    column-gap: var(--space-2);
+  }
+
+  .deposit__symbol {
+    font-size: var(--step-4);
+  }
+
+  .deposit__note {
+    grid-column: 1 / -1;
+  }
+
+  .deposit__rate {
+    justify-items: end;
+    text-align: right;
+  }
+
+  .deposit__apr {
+    font-size: var(--step-3);
+  }
+
+  .deposit__on {
+    font-size: var(--step-1);
+  }
+}
+

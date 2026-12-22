@@ -1,0 +1,126 @@
+/* The edition line: mono capitals, items parted by blue squares, the live mark in the last one. */
+.edition {
+  --flap-card: var(--paper);
+  display: flex;
+  align-items: center;
+  min-height: var(--space-6);
+  padding-block: var(--space-1);
+}
+
+.edition__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: 0;
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  line-height: var(--lh-data);
+  text-transform: uppercase;
+}
+
+/* A group keeps its items on one line; the bullet sits between items and between groups. */
+.edition__group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+}
+
+.edition__item {
+  position: relative;
+  white-space: nowrap;
+}
+
+/* Room for the fuse under the live item. Every item of the last group has it, so that line is as high with the age as without. */
+.edition__group:last-child .edition__item {
+  padding-bottom: var(--rule-heavy);
+}
+
+.edition__group + .edition__group::before,
+.edition__item + .edition__item::before {
+  content: '';
+  display: inline-block;
+  width: var(--bullet);
+  height: var(--bullet);
+  margin-right: var(--space-3);
+  vertical-align: 0.2em;
+  background: var(--blue);
+}
+
+.edition__group + .edition__group::before {
+  margin-right: 0;
+}
+
+.edition__rates .live-mark {
+  margin-right: var(--space-1);
+}
+
+.edition__rates--stale {
+  color: var(--ink-2);
+}
+
+.edition__short {
+  display: none;
+}
+
+/* The date's short form has no text of its own: the long form is the page's only copy. */
+.edition__date .edition__short::before {
+  content: attr(data-text);
+}
+
+/*
+ * On a tablet the whole line, the age included, is wider than the frame (with the longest
+ * date, "Wednesday 30 September"), so the arrival of the age would wrap it and push the page down. Here
+ * the epoch and the words "Rates as of" go, and the line fits with the age in it.
+ */
+@media (min-width: 640px) and (max-width: 899px) {
+  .edition__group:not(:last-child),
+  .edition__group + .edition__group::before,
+  .edition__words {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .edition__line {
+    display: grid;
+    row-gap: var(--space-1);
+  }
+
+  /* Two lines: the edition, then the date and the time; no bullet starts a line. */
+  .edition__group + .edition__group::before {
+    content: none;
+  }
+
+  .edition__group {
+    column-gap: var(--space-2);
+  }
+
+  .edition__item + .edition__item::before {
+    margin-right: var(--space-2);
+  }
+
+  .edition__long,
+  .edition__words {
+    display: none;
+  }
+
+  /* The long date stays readable as text (screen readers, copy): hidden from sight only. */
+  .edition__date .edition__long {
+    display: inline;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .edition__short {
+    display: inline;
+  }
+}

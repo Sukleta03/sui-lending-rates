@@ -1,0 +1,27 @@
+---
+/**
+ * The runs of a paragraph, a list item or a table cell: plain words, and words that link. A link
+ * that leaves the site opens in a new tab and sends no referrer; one to a page of the site or a
+ * mail address does not.
+ */
+import { isExternal, type Run } from '../core/views/prose.ts';
+
+interface Props {
+  runs: Run[];
+}
+const { runs } = Astro.props;
+---
+
+{
+  runs.map((run) =>
+    typeof run === 'string' ? (
+      run
+    ) : isExternal(run.href) ? (
+      <a href={run.href} target="_blank" rel="noopener noreferrer">
+        {run.text}
+      </a>
+    ) : (
+      <a href={run.href}>{run.text}</a>
+    ),
+  )
+}

@@ -1,0 +1,302 @@
+---
+/**
+ * Prose: a page of running text in the paper's look (/about, the legal pages, /report, the rating
+ * method). The section head (kicker, heading, and the page's own lead paragraphs in the default
+ * slot), the contents in the left columns, and the sections as running text. All words come from the
+ * core (the shapes are core/views/prose.ts); the component only sets them.
+ *
+ *   <Prose kicker heading contentsHeading sections>
+ *     <p class="deck deck--m doc__lead">...</p>
+ *   </Prose>
+ */
+import type { ProseSection } from '../core/views/prose.ts';
+import { Headline, Kicker } from '../ui/Type.tsx';
+import ProseRuns from './ProseRuns.astro';
+
+interface Props {
+  kicker: string;
+  heading: string;
+  contentsHeading: string;
+  sections: ProseSection[];
+}
+const { kicker, heading, contentsHeading, sections } = Astro.props;
+---
+
+<div class="frame doc">
+  <header class="doc__head" data-enter="rise">
+    <Kicker>{kicker}</Kicker>
+    <Headline level={1} size="front">{heading}</Headline>
+    <slot />
+  </header>
+
+  <nav class="doc__contents" aria-labelledby="contents-title">
+    <h2 class="doc__contents-title" id="contents-title">{contentsHeading}</h2>
+    <ol role="list">
+      {
+        sections.map((section) => (
+          <li>
+            <a href={`#${section.id}`}>{section.heading}</a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  <div class="doc__body">
+    {
+      sections.map((section) => (
+        <section class="doc__section" id={section.id} aria-labelledby={`${section.id}-title`}>
+          <Headline level={2} size="story" id={`${section.id}-title`}>
+            {section.heading}
+          </Headline>
+          {section.blocks.map((block) =>
+            block.kind === 'p' ? (
+              <p>
+                <ProseRuns runs={block.runs} />
+              </p>
+            ) : block.kind === 'list' ? (
+              <ul>
+                {block.items.map((item) => (
+                  <li>
+                    <ProseRuns runs={item} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div class="doc__table">
+                <table>
+                  <caption>{block.caption}</caption>
+                  <thead>
+                    <tr>
+                      {block.head.map((cell) => (
+                        <th scope="col">{cell}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {block.rows.map((row) => (
+                      <tr>
+                        {row.map((cell, i) =>
+                          i === 0 ? (
+                            <th scope="row">
+                              <ProseRuns runs={cell} />
+                            </th>
+                          ) : (
+                            <td>
+                              <ProseRuns runs={cell} />
+                            </td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ),
+          )}
+        </section>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .doc {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--space-7);
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .doc__head {
+    grid-column: 1 / span 9;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  /* The lead paragraphs are the page's own (slotted), so they are styled from here as global. */
+  .doc__head :global(.doc__lead) {
+    max-width: var(--measure);
+  }
+
+  .doc__head :global(.doc__lead time) {
+    color: var(--ink);
+  }
+
+  /* The day a legal page last changed: a line in the data face under the headline. */
+  .doc__head :global(.doc__updated) {
+    margin: 0;
+    font-family: var(--font-data);
+    font-size: var(--step-2);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  .doc__head :global(.doc__updated time) {
+    color: var(--ink);
+  }
+
+  /* The contents: a narrow column of links, held in view while the text runs past it. */
+  .doc__contents {
+    grid-column: 1 / span 3;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--runninghead-h) + var(--space-4));
+    padding-top: var(--space-3);
+    border-top: var(--rule-heavy) solid var(--ink);
+  }
+
+  .doc__contents-title {
+    margin-bottom: var(--space-2);
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    font-weight: var(--wght-data-strong);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  .doc__contents ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .doc__contents a {
+    display: flex;
+    align-items: center;
+    min-height: var(--target);
+    border-bottom: var(--rule-hair) solid var(--ink-hair);
+    font-family: var(--font-head);
+    font-size: var(--step-4);
+    font-weight: var(--wght-head);
+    line-height: var(--lh-head);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .doc__contents a:hover {
+    color: var(--blue);
+  }
+
+  .doc__body {
+    grid-column: 4 / span 8;
+    display: grid;
+    row-gap: var(--space-7);
+    max-width: var(--measure);
+  }
+
+  .doc__section {
+    display: grid;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: var(--rule-hair) solid var(--ink-hair);
+    font-family: var(--font-text);
+    font-size: var(--step-3);
+    line-height: var(--lh-text);
+    color: var(--ink);
+    scroll-margin-top: calc(var(--runninghead-h) + var(--space-4));
+  }
+
+  .doc__section p,
+  .doc__section ul {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .doc__section ul {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: var(--space-5);
+  }
+
+  .doc__section ul li::marker {
+    color: var(--blue);
+  }
+
+  .doc__section :global(a) {
+    position: relative;
+    color: var(--blue-deep);
+    text-decoration-thickness: var(--rule-hair);
+    text-underline-offset: 0.18em;
+  }
+
+  /* Inline links: a hit area as tall as a target, wider than the words. */
+  .doc__section :global(a)::before {
+    content: '';
+    position: absolute;
+    inset: calc((var(--target) - 1lh) / -2) 0;
+  }
+
+  .doc__table {
+    overflow-x: auto;
+  }
+
+  .doc__table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step-2);
+    line-height: var(--lh-data);
+  }
+
+  .doc__table caption {
+    padding-bottom: var(--space-2);
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    font-weight: var(--wght-data-strong);
+    letter-spacing: var(--track-caps);
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  .doc__table th,
+  .doc__table td {
+    padding: var(--space-2) var(--space-3) var(--space-2) 0;
+    border-bottom: var(--rule-hair) solid var(--ink-hair);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .doc__table thead th {
+    border-bottom: var(--rule) solid var(--ink);
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    font-weight: var(--wght-data-strong);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+  }
+
+  .doc__table tbody th {
+    font-family: var(--font-data);
+    font-weight: var(--wght-data-strong);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1023px) {
+    .doc__head {
+      grid-column: 1 / -1;
+    }
+
+    .doc__contents {
+      grid-column: 1 / span 4;
+    }
+
+    .doc__body {
+      grid-column: 5 / -1;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .doc__contents,
+    .doc__body {
+      grid-column: 1 / -1;
+    }
+
+    .doc__contents {
+      position: static;
+    }
+  }
+</style>

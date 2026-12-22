@@ -1,0 +1,155 @@
+{
+  "array_index": "0",
+  "attributed_borrow_value": {
+    "value": "0"
+  },
+  "available_amount": "22252826899000239",
+  "borrowed_amount": {
+    "value": "27429515920595800211677093559523369"
+  },
+  "borrows_pool_reward_manager": {
+    "id": "0x814dc43fea0b185fb569ff4225e87cac4d16e999df74d19586b612029ccd40ec",
+    "last_update_time_ms": "1796766333488",
+    "pool_rewards": [
+      {
+        "additional_fields": {
+          "id": "0x8884a5f783fc00323e68a0b03262c22d96c294b25d2375ebc0b39dacacb4920f",
+          "size": "1"
+        },
+        "allocated_rewards": {
+          "value": "31617888659999999999999999996832"
+        },
+        "coin_type": "83556891f4a0f233ce7b05cfe7f957d4020492a34f5405b2cb9377d060bef4bf::spring_sui::SPRING_SUI",
+        "cumulative_rewards_per_share": {
+          "value": "1295369921610965"
+        },
+        "end_time_ms": "1782172800000",
+        "id": "0x29696c2731eab94bcf995037a194575e85ff8bd68669c48d2066702f9a3e8964",
+        "num_user_reward_managers": "16",
+        "pool_reward_manager_id": "0x814dc43fea0b185fb569ff4225e87cac4d16e999df74d19586b612029ccd40ec",
+        "start_time_ms": "1780963200000",
+        "total_rewards": "31617888660000"
+      },
+      null,
+      {
+        "additional_fields": {
+          "id": "0xc5319c48976ae9f0f06edf60c24310084fdfc2ffe040347828a2b39bdaf565a2",
+          "size": "1"
+        },
+        "allocated_rewards": {
+          "value": "1303849500316290343915343915216"
+        },
+        "coin_type": "83556891f4a0f233ce7b05cfe7f957d4020492a34f5405b2cb9377d060bef4bf::spring_sui::SPRING_SUI",
+        "cumulative_rewards_per_share": {
+          "value": "55585916573919"
+        },
+        "end_time_ms": "1797897600000",
+        "id": "0xe530b7a7a2f38934576e8c481dfdf338ce2529469b92da7b2393991fb0035155",
+        "num_user_reward_managers": "449",
+        "pool_reward_manager_id": "0x814dc43fea0b185fb569ff4225e87cac4d16e999df74d19586b612029ccd40ec",
+        "start_time_ms": "1796688000000",
+        "total_rewards": "20133615850000"
+      }
+    ],
+    "total_shares": "23457948062770939"
+  },
+  "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+  "config": {
+    "element": {
+      "additional_fields": {
+        "id": "0x168aac9ca1b31249cf57529fdbf4f7e4e28d34f12fcc7bed91e0f33b6c0c1533",
+        "size": "0"
+      },
+      "borrow_fee_bps": "1",
+      "borrow_limit": "80000000000000000",
+      "borrow_limit_usd": "190000000",
+      "borrow_weight_bps": "10000",
+      "close_attributed_borrow_limit_usd": "1000000000",
+      "close_ltv_pct": 75,
+      "deposit_limit": "100000000000000000",
+      "deposit_limit_usd": "600000000",
+      "interest_rate_aprs": [
+        "100",
+        "300",
+        "1800",
+        "30000"
+      ],
+      "interest_rate_utils": "AEtVZA==",
+      "isolated": false,
+      "liquidation_bonus_bps": "300",
+      "max_close_ltv_pct": 75,
+      "max_liquidation_bonus_bps": "300",
+      "open_attributed_borrow_limit_usd": "1000000000",
+      "open_ltv_pct": 70,
+      "protocol_liquidation_fee_bps": "399",
+      "spread_fee_bps": "2000"
+    }
+  },
+  "ctoken_supply": "47191547858726683",
+  "cumulative_borrow_rate": {
+    "value": "1169296103858056935"
+  },
+  "deposits_pool_reward_manager": {
+    "id": "0x87d2b144be7e7b8b1f2c1b8c72eaf5bf82a5a3d4d284c4723e897d60d78108b2",
+    "last_update_time_ms": "1796766853034",
+    "pool_rewards": [
+      {
+        "additional_fields": {
+          "id": "0xd1f93a3dca2f52c166763561a50a9362cc346ced4f65b18617aa74fd42f5e2a0",
+          "size": "1"
+        },
+        "allocated_rewards": {
+          "value": "13550662079999999999999999998335"
+        },
+        "coin_type": "83556891f4a0f233ce7b05cfe7f957d4020492a34f5405b2cb9377d060bef4bf::spring_sui::SPRING_SUI",
+        "cumulative_rewards_per_share": {
+          "value": "254266526139960"
+        },
+        "end_time_ms": "1782172800000",
+        "id": "0x64da16539606e9471f84753a41c91c0223744d1654a12b6f6081e44db566341e",
+        "num_user_reward_managers": "40",
+        "pool_reward_manager_id": "0x87d2b144be7e7b8b1f2c1b8c72eaf5bf82a5a3d4d284c4723e897d60d78108b2",
+        "start_time_ms": "1780963200000",
+        "total_rewards": "13550662080000"
+      },
+      null,
+      {
+        "additional_fields": {
+          "id": "0xea77005c83b1b9cdb1d19f8bc2da9c521f10a16f6d21def3b73ecfeba3e8e582",
+          "size": "1"
+        },
+        "allocated_rewards": {
+          "value": "432112224874839209656084655712"
+        },
+        "coin_type": "83556891f4a0f233ce7b05cfe7f957d4020492a34f5405b2cb9377d060bef4bf::spring_sui::SPRING_SUI",
+        "cumulative_rewards_per_share": {
+          "value": "9236467578674"
+        },
+        "end_time_ms": "1797897600000",
+        "id": "0xe784a13540877b85a5829d7ed560eeae8320d9bbfb6abde398454bf18247faa7",
+        "num_user_reward_managers": "815",
+        "pool_reward_manager_id": "0x87d2b144be7e7b8b1f2c1b8c72eaf5bf82a5a3d4d284c4723e897d60d78108b2",
+        "start_time_ms": "1796688000000",
+        "total_rewards": "6628571162000"
+      }
+    ],
+    "total_shares": "46735385267603703"
+  },
+  "id": "0x321d5e28d3a570882331b5f76b3bc9fd2650414d2264b8115606482e1fb76e97",
+  "interest_last_update_timestamp_s": "1796766853",
+  "lending_market_id": "0x84030d26d85eaa7035084a057f2f11f701b7e2e4eda87551becbc7c97505ece1",
+  "mint_decimals": 9,
+  "price": {
+    "value": "591466740000000000"
+  },
+  "price_identifier": {
+    "bytes": "I9cxURP1sdO6eoNgTES5TXn0/Wmvd/gE/H+SCm3GV0Q="
+  },
+  "price_last_update_timestamp_s": "1796766853",
+  "smoothed_price": {
+    "value": "592395660000000000"
+  },
+  "unclaimed_spread_fees": {
+    "value": "1500682526193761087628431490854"
+  }
+}

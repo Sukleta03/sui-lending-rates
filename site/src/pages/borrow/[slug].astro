@@ -1,0 +1,60 @@
+---
+/**
+ * What borrowing a coin costs (/borrow/<slug>): one page per coin that at least two markets lend at
+ * build time (`borrowPagesOf`), at the same slug as its deposit page. The head is static; the body
+ * (BorrowCoin) follows the rates every minute.
+ */
+import { buildTimeHistory, buildTimeRates } from '../../core/data/build.ts';
+import { breadcrumbs, indexable } from '../../core/data/seo.ts';
+import { BORROW_HERO, BORROW_NOTES, borrowCoinDescription, borrowCoinTitle, borrowCrumbs, borrowPagesOf, borrowPast } from '../../core/views/borrow.ts';
+import PageHead from '../../components/PageHead.astro';
+import Paper from '../../layouts/Paper.astro';
+import { providePageRates } from '../../lib/page-rates.ts';
+import BorrowCoin from '../../ui/borrow/BorrowCoin.tsx';
+import BorrowNotes from '../../ui/borrow/BorrowNotes.tsx';
+import { CoinIcon } from '../../ui/Logo.tsx';
+import { Headline } from '../../ui/Type.tsx';
+
+export function getStaticPaths() {
+  return borrowPagesOf(buildTimeRates()).map((table) => ({ params: { slug: table.slug } }));
+}
+
+const slug = Astro.params.slug!;
+const rates = buildTimeRates();
+providePageRates(rates);
+const table = borrowPagesOf(rates).find((one) => one.slug === slug)!;
+const crumbs = borrowCrumbs(table.name, table.pageHref!);
+const site = indexable() ? Astro.site : undefined;
+const past = borrowPast(rates, buildTimeHistory(), table.coinType);
+---
+
+<Paper
+  title={borrowCoinTitle(table.name)}
+  description={borrowCoinDescription(table.name)}
+  data={[breadcrumbs(site, crumbs.map((crumb) => ({ name: crumb.label, path: crumb.path })))]}
+  section="borrow"
+  rates={rates}
+>
+  <div class="frame bcoin">
+    <PageHead crumbs={crumbs} kicker={`${table.kindText} · ${BORROW_HERO.heading}`}>
+      <CoinIcon slot="icon" symbol={table.symbol} size="l" decorative />
+      <Headline slot="heading" level={1} size="lead">Borrow <span class="headline__keep">{table.name}</span> on Sui</Headline>
+    </PageHead>
+    <BorrowCoin client:load slug={slug} symbol={table.symbol} past={past} />
+    <BorrowNotes notes={BORROW_NOTES} />
+  </div>
+</Paper>
+
+<style>
+  .bcoin {
+    display: grid;
+    row-gap: var(--space-6);
+    padding-block: var(--space-5) var(--space-8);
+  }
+
+  @media (max-width: 639px) {
+    .bcoin {
+      padding-block: var(--space-4) var(--space-7);
+    }
+  }
+</style>

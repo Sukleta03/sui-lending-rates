@@ -1,0 +1,149 @@
+/* ChoiceTabs: section tabs. The plate of ink under the tab in force slides (transform only). */
+.tabs {
+  /* The sliding plate's unit: drawn 100 px wide, scaled to the tab (--plate-w is in px). */
+  --plate-unit: 100px;
+  --plate-unit-n: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-4);
+  row-gap: var(--space-2);
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.tabs__legend {
+  color: var(--ink-2);
+}
+
+.tabs__row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tabs__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  padding: 0 var(--space-4);
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  white-space: nowrap;
+  color: var(--ink);
+  transition:
+    color var(--dur-1) var(--ease-ink),
+    background-color var(--dur-1) var(--ease-ink);
+}
+
+/* Column rules between tabs. */
+.tabs__tab + .tabs__tab::before {
+  content: '';
+  position: absolute;
+  top: var(--space-3);
+  bottom: var(--space-3);
+  left: 0;
+  border-left: var(--rule-hair) solid var(--ink-hair);
+}
+
+.tabs__tab:hover {
+  color: var(--blue-deep);
+  background: var(--blue-08);
+}
+
+.tabs__tab:active {
+  background: var(--blue-20);
+}
+
+.tabs__tab[aria-pressed='true'],
+.tabs__tab[aria-pressed='true']:hover {
+  color: var(--on-reverse);
+  background: var(--reverse);
+  cursor: default;
+}
+
+/* Once the plate is measured it carries the ink, and slides when the choice changes. */
+.tabs__row.has-plate .tabs__tab[aria-pressed='true'],
+.tabs__row.has-plate .tabs__tab[aria-pressed='true']:hover {
+  background: transparent;
+}
+
+/* The label's colour turns at the plate's pace, so light type never stands on paper (nor dark on ink)
+   while the plate is still sliding. A hovered tab not in force still answers at once. */
+.tabs__row.has-plate .tabs__tab {
+  transition:
+    color var(--dur-2) var(--ease-press),
+    background-color var(--dur-1) var(--ease-ink);
+}
+
+.tabs__row.has-plate .tabs__tab:not([aria-pressed='true']):hover {
+  transition:
+    color var(--dur-1) var(--ease-ink),
+    background-color var(--dur-1) var(--ease-ink);
+}
+
+.tabs__tab[aria-pressed='true']::before,
+.tabs__tab[aria-pressed='true'] + .tabs__tab::before {
+  content: none;
+}
+
+.tabs__plate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: var(--plate-unit);
+  height: var(--plate-h);
+  background: var(--reverse);
+  transform-origin: left top;
+  transform: translate(var(--plate-x), var(--plate-y)) scaleX(calc(var(--plate-w) / var(--plate-unit-n)));
+}
+
+.tabs__row.is-moved .tabs__plate {
+  transition: transform var(--dur-2) var(--ease-press);
+}
+
+/* Section tabs stand on a heavy rule. */
+.tabs--m .tabs__row {
+  border-bottom: var(--rule-heavy) solid var(--ink);
+}
+
+/* Chips: coins, with their logos; a hairline frame each. */
+.tabs--s .tabs__tab {
+  padding: 0 var(--space-3);
+  --logo-ring: var(--paper);
+}
+
+.tabs--s .tabs__row {
+  gap: var(--space-1);
+}
+
+.tabs--s .tabs__tab {
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--ink-hair);
+}
+
+.tabs--s .tabs__tab + .tabs__tab::before {
+  content: none;
+}
+
+.tabs--s .tabs__tab[aria-pressed='true'] {
+  box-shadow: none;
+}
+
+.tabs--s .tabs__tab[aria-pressed='true'] .logo {
+  box-shadow: 0 0 0 var(--rule) var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs__row.is-moved .tabs__plate,
+  .tabs__tab {
+    transition: none;
+  }
+}

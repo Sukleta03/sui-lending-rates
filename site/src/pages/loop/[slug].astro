@@ -1,0 +1,69 @@
+---
+import { buildTimeHistory, buildTimeRates } from '../../core/data/build.ts';
+import { breadcrumbs, indexable } from '../../core/data/seo.ts';
+import { allLoops, groupOfLoop, historyOf, hrefOfGroup, hrefOfLoop, slugOfLoop, titleOf } from '../../core/data/strategy.ts';
+import { loopPageDescription, loopPageTitle, relatedLoops } from '../../core/views/loop/address.ts';
+import { type BuiltHistory, DEFAULT_HISTORY_RANGE, historyStopped, pastAverages } from '../../core/views/loop/history.ts';
+import Paper from '../../layouts/Paper.astro';
+import { buildTimeLoopShare, pageOgImage } from '../../lib/og-image.ts';
+import { providePageRates } from '../../lib/page-rates.ts';
+import LoopArticle from '../../ui/loop/LoopArticle.tsx';
+import RelatedLoops from '../../ui/loop/RelatedLoops.astro';
+
+// A page for every loop the rates hold at build time, rendered in full so it reads without
+// scripts. A loop that appears later is served by the not-found page, which draws it in the browser.
+export function getStaticPaths() {
+  const rates = buildTimeRates();
+  const loops = allLoops(rates);
+  const seen = new Map<string, string>();
+  for (const loop of loops) {
+    const slug = slugOfLoop(loop, rates);
+    const other = seen.get(slug);
+    if (other !== undefined) throw new Error(`two loops share the address /loop/${slug}: ${other} and ${loop.id}`);
+    seen.set(slug, loop.id);
+  }
+  return loops.map((loop) => ({ params: { slug: slugOfLoop(loop, rates) }, props: { loopId: loop.id } }));
+}
+
+const { loopId } = Astro.props;
+const rates = buildTimeRates();
+providePageRates(rates);
+const loops = allLoops(rates);
+const loop = loops.find((candidate) => candidate.id === loopId)!;
+const group = groupOfLoop(loop, rates);
+const site = indexable() ? Astro.site : undefined;
+// A shared link shows the loop's share card as the page starts (pages/og/loop/[slug].png.ts draws it).
+const image = pageOgImage('loop', Astro.params.slug!, buildTimeLoopShare(loopId, rates));
+
+// The loop's history at its highest leverage, as the build has it: the article prints it until the
+// browser's arrives. Only the days the longest range shows, a few more for slack.
+const history = buildTimeHistory();
+const past = history ? historyOf(loopId, rates, history, 1) : [];
+const built: BuiltHistory | null = history
+  ? {
+      average: pastAverages([loop], rates, history)[loopId] ?? null,
+      points: past.slice(-(DEFAULT_HISTORY_RANGE + 5)).map((point) => [point.atMs, Math.round(point.netApr * 1e7) / 1e7] as [number, number]),
+      stopped: historyStopped(past, history),
+    }
+  : null;
+---
+
+<Paper
+  title={loopPageTitle(loop, rates)}
+  description={loopPageDescription(loop, rates)}
+  data={[
+    breadcrumbs(site, [
+      { name: 'Loops', path: '/' },
+      ...(group ? [{ name: group.name, path: hrefOfGroup(group) }] : []),
+      { name: titleOf(loop, rates), path: hrefOfLoop(loop, rates) },
+    ]),
+  ]}
+  section="loops"
+  rates={rates}
+  image={image}
+>
+  <div class="frame" data-shared-host="loop-title">
+    <LoopArticle client:load loopId={loopId} built={built} />
+    <RelatedLoops links={relatedLoops(loop, loops, rates)} />
+  </div>
+</Paper>

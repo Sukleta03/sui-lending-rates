@@ -1,0 +1,7 @@
+# Hides what else runs on your server from these services. Put your own paths in and install it
+# as a drop-in (root:root 644); systemd adds them to each unit's own InaccessiblePaths:
+#   /etc/systemd/system/sui-lending-rates-.service.d/isolation.conf   every sui-lending-rates-* service
+#   /etc/systemd/system/postgresql@16-rates.service.d/isolation.conf  its database cluster
+# A leading "-" skips a path that does not exist.
+[Service]
+InaccessiblePaths=-/opt/other-project -/etc/other-project -/var/lib/other-service

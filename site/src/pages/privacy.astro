@@ -1,0 +1,7 @@
+---
+/** The privacy policy; its cookies section is /privacy#cookies. Words: core/views/legal.ts. */
+import LegalPage from '../components/LegalPage.astro';
+import { PRIVACY_PAGE, privacyView } from '../core/views/legal.ts';
+---
+
+<LegalPage page={PRIVACY_PAGE} view={privacyView()} />

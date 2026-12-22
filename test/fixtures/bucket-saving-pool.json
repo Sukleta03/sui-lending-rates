@@ -1,0 +1,35 @@
+{
+ "address": "0xa0bfd8f31cc869c5f91cc23cb24414f3e225f015d269803279dc8a2179ce964f",
+ "type": "0x872d08a70db3db498aa7853276acea8091fdd9871b2d86bc8dcb8524526df622::saving::SavingPool<0x38f61c75fa8407140294c84167dd57684580b55c3066883b48dedc344b1cde1e::susdb::SUSDB>",
+ "json": {
+  "id": "0xa0bfd8f31cc869c5f91cc23cb24414f3e225f015d269803279dc8a2179ce964f",
+  "lp_supply": {
+   "value": "1109620002622"
+  },
+  "deposit_cap_amount": null,
+  "usdb_reserve_balance": "1125398965466",
+  "positions": {
+   "id": "0x4810387f10e5ca9bb3a87457fefc02414bec3586089d700ee222c1404b4332ff",
+   "size": "1037"
+  },
+  "saving_config": {
+   "saving_rate": {
+    "value": "30000000000000000"
+   },
+   "last_emitted": "1796915630459"
+  },
+  "deposit_response_checklist": {
+   "contents": [
+    "39692320d6fc01c27315a7972ed4717e4fd32eed43531ad6f55fd7f24b74e207::saving_incentive::SavingPoolIncentives"
+   ]
+  },
+  "withdraw_response_checklist": {
+   "contents": [
+    "39692320d6fc01c27315a7972ed4717e4fd32eed43531ad6f55fd7f24b74e207::saving_incentive::SavingPoolIncentives"
+   ]
+  },
+  "position_locker": {
+   "contents": []
+  }
+ }
+}

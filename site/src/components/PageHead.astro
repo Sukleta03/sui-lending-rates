@@ -1,0 +1,46 @@
+---
+import { CRUMBS_LABEL, CRUMBS_SEPARATOR } from '../core/views/apps/copy.ts';
+import Crumbs, { type Crumb } from '../ui/Crumbs.tsx';
+import { Kicker } from '../ui/Type.tsx';
+
+/**
+ * The head of a page about one thing (a coin, an app): where the reader is, the kicker, then the
+ * thing's logo (`icon` slot) beside the page's heading (`heading` slot). What a page sets under
+ * them goes in the default slot.
+ */
+interface Props {
+  crumbs: readonly Crumb[];
+  kicker: string;
+}
+
+const { crumbs, kicker } = Astro.props;
+---
+
+<header class="page-head">
+  <Crumbs crumbs={crumbs} label={CRUMBS_LABEL} separator={CRUMBS_SEPARATOR} />
+  <Kicker>{kicker}</Kicker>
+  <div class="page-head__name">
+    <slot name="icon" />
+    <slot name="heading" />
+  </div>
+  <slot />
+</header>
+
+<style>
+  .page-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .page-head__name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-width: 0;
+    --logo-ring: var(--paper);
+  }
+
+  .page-head__name :global(.logo) {
+    flex: none;
+  }
+</style>

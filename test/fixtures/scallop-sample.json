@@ -1,0 +1,461 @@
+{
+ "capturedAtMs": 1796769000000,
+ "tables": {
+  "balanceSheets": [
+   {
+    "id": "0x0565254220e7ca857a87341898bdebeb9e5d6f8f8fe68eb25dd3e257d41a0b0c",
+    "name": "e44df51c0b21a27ab915fa1fe2ca610cd3eaa6d9666fe5e62b988bf7f0bd8722::musd::MUSD",
+    "value": {
+     "cash": "9154254021938",
+     "debt": "5640675982522",
+     "market_coin_supply": "13753816451814",
+     "revenue": "69516961150"
+    }
+   },
+   {
+    "id": "0x186a998dd93384fad43711ab99417a4c0b5223a5c6759483c786397d43d60d79",
+    "name": "f22da9a24ad027cccb5f2d496cbe91de953d363513db08a3a734d361c7c17503::LOFI::LOFI",
+    "value": {
+     "cash": "407604569560",
+     "debt": "0",
+     "market_coin_supply": "406580328780",
+     "revenue": "0"
+    }
+   },
+   {
+    "id": "0x9c9077abf7a29eebce41e33addbcd6f5246a5221dd733e56ea0f00ae1b25c9e8",
+    "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "value": {
+     "cash": "2057916747331473",
+     "debt": "792528323324488",
+     "market_coin_supply": "2548172633825134",
+     "revenue": "9954006708885"
+    }
+   },
+   {
+    "id": "0xd3be98bf540f7603eeb550c0c0a19dbfc78822f25158b5fa84ebd9609def415f",
+    "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+    "value": {
+     "cash": "1081519440436",
+     "debt": "455348506061",
+     "market_coin_supply": "1335691913298",
+     "revenue": "4499226647"
+    }
+   }
+  ],
+  "borrowDynamics": [
+   {
+    "id": "0x77837ecd4f26fac9a410fff594f2c0bd3288904a15492ca77cb8a52684dbb866",
+    "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+    "value": {
+     "borrow_index": "1267411528",
+     "interest_rate": {
+      "value": "74186043"
+     },
+     "interest_rate_scale": "10000000",
+     "last_updated": "1796768838"
+    }
+   },
+   {
+    "id": "0x901b6ba37a43e51ac4a544c75a7fae890d9c2fc0d24d5e6ecb58ec86e4446cb4",
+    "name": "f22da9a24ad027cccb5f2d496cbe91de953d363513db08a3a734d361c7c17503::LOFI::LOFI",
+    "value": {
+     "borrow_index": "1268239590",
+     "interest_rate": {
+      "value": "272385039"
+     },
+     "interest_rate_scale": "10000000",
+     "last_updated": "1796768838"
+    }
+   },
+   {
+    "id": "0x9448dc2ae8054d5b735fd617fb4ca57046ddc98bfff91ce31de1df452f3bf695",
+    "name": "e44df51c0b21a27ab915fa1fe2ca610cd3eaa6d9666fe5e62b988bf7f0bd8722::musd::MUSD",
+    "value": {
+     "borrow_index": "1210118621",
+     "interest_rate": {
+      "value": "86506093"
+     },
+     "interest_rate_scale": "10000000",
+     "last_updated": "1796768838"
+    }
+   },
+   {
+    "id": "0xbf68e6159c99dcaf87717385f1143d2891c2d19663bd51f0bc9b6909e4bb7c27",
+    "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "value": {
+     "borrow_index": "1284896119",
+     "interest_rate": {
+      "value": "91845768"
+     },
+     "interest_rate_scale": "10000000",
+     "last_updated": "1796768838"
+    }
+   }
+  ],
+  "interestModels": [
+   {
+    "id": "0x0dad9baa89b863c15a0487575de7cc428b01f1aa3998ad7a9e9752d96e83ffa9",
+    "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "value": {
+     "base_borrow_rate_per_sec": {
+      "value": "68096259"
+     },
+     "borrow_rate_on_high_kink": {
+      "value": "408577558"
+     },
+     "borrow_rate_on_mid_kink": {
+      "value": "136192519"
+     },
+     "borrow_weight": {
+      "value": "4294967296"
+     },
+     "high_kink": {
+      "value": "3865470566"
+     },
+     "interest_rate_scale": "10000000",
+     "max_borrow_rate": {
+      "value": "2042887792"
+     },
+     "mid_kink": {
+      "value": "3435973836"
+     },
+     "min_borrow_amount": "10000000",
+     "revenue_factor": {
+      "value": "858993459"
+     },
+     "type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI"
+    }
+   },
+   {
+    "id": "0x9aae55d520587530464520820e53be6b256c5b19108d62807b5dce626b8a90cd",
+    "name": "f22da9a24ad027cccb5f2d496cbe91de953d363513db08a3a734d361c7c17503::LOFI::LOFI",
+    "value": {
+     "base_borrow_rate_per_sec": {
+      "value": "272385039"
+     },
+     "borrow_rate_on_high_kink": {
+      "value": "680962597"
+     },
+     "borrow_rate_on_mid_kink": {
+      "value": "408577558"
+     },
+     "borrow_weight": {
+      "value": "5368709120"
+     },
+     "high_kink": {
+      "value": "3865470566"
+     },
+     "interest_rate_scale": "10000000",
+     "max_borrow_rate": {
+      "value": "8171551171"
+     },
+     "mid_kink": {
+      "value": "3435973836"
+     },
+     "min_borrow_amount": "1000000000",
+     "revenue_factor": {
+      "value": "2147483648"
+     },
+     "type": "f22da9a24ad027cccb5f2d496cbe91de953d363513db08a3a734d361c7c17503::LOFI::LOFI"
+    }
+   },
+   {
+    "id": "0xaae3f179d63009380cbdcb9acb12907afc9c3cb79cc3460be296a9c6d28f3ff3",
+    "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+    "value": {
+     "base_borrow_rate_per_sec": {
+      "value": "40857755"
+     },
+     "borrow_rate_on_high_kink": {
+      "value": "340481298"
+     },
+     "borrow_rate_on_mid_kink": {
+      "value": "136192519"
+     },
+     "borrow_weight": {
+      "value": "4294967296"
+     },
+     "high_kink": {
+      "value": "4080218931"
+     },
+     "interest_rate_scale": "10000000",
+     "max_borrow_rate": {
+      "value": "2042887792"
+     },
+     "mid_kink": {
+      "value": "3650722201"
+     },
+     "min_borrow_amount": "10000",
+     "revenue_factor": {
+      "value": "858993459"
+     },
+     "type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC"
+    }
+   },
+   {
+    "id": "0xc3b57c57814e22ac42c7062922a0437ebf40495e37aee32cbb94cba0693970ed",
+    "name": "e44df51c0b21a27ab915fa1fe2ca610cd3eaa6d9666fe5e62b988bf7f0bd8722::musd::MUSD",
+    "value": {
+     "base_borrow_rate_per_sec": {
+      "value": "40857755"
+     },
+     "borrow_rate_on_high_kink": {
+      "value": "340481298"
+     },
+     "borrow_rate_on_mid_kink": {
+      "value": "136192519"
+     },
+     "borrow_weight": {
+      "value": "4294967296"
+     },
+     "high_kink": {
+      "value": "3865470566"
+     },
+     "interest_rate_scale": "10000000",
+     "max_borrow_rate": {
+      "value": "2042887792"
+     },
+     "mid_kink": {
+      "value": "3435973836"
+     },
+     "min_borrow_amount": "10000000",
+     "revenue_factor": {
+      "value": "1717986918"
+     },
+     "type": "e44df51c0b21a27ab915fa1fe2ca610cd3eaa6d9666fe5e62b988bf7f0bd8722::musd::MUSD"
+    }
+   }
+  ],
+  "riskModels": [
+   {
+    "id": "0x198b24db213bfeb8b3c80ae63dde92e32fd24984d25da8233ff777b851edd574",
+    "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+    "value": {
+     "collateral_factor": {
+      "value": "3650722201"
+     },
+     "liquidation_discount": {
+      "value": "85899345"
+     },
+     "liquidation_factor": {
+      "value": "3865470566"
+     },
+     "liquidation_penalty": {
+      "value": "214748364"
+     },
+     "liquidation_revenue_factor": {
+      "value": "128849019"
+     },
+     "max_collateral_amount": "30000000000000",
+     "type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC"
+    }
+   },
+   {
+    "id": "0xcd6675864690b5648a6e309f2f02a66914b2b2bd9c31936f4e0f7fc0f792bc86",
+    "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "value": {
+     "collateral_factor": {
+      "value": "3650722201"
+     },
+     "liquidation_discount": {
+      "value": "85899345"
+     },
+     "liquidation_factor": {
+      "value": "3865470566"
+     },
+     "liquidation_penalty": {
+      "value": "214748364"
+     },
+     "liquidation_revenue_factor": {
+      "value": "128849019"
+     },
+     "max_collateral_amount": "100000000000000000",
+     "type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI"
+    }
+   }
+  ],
+  "lendingActive": [
+   {
+    "id": "0x0ca8835e6752b99100c051f6989b482906c93f6b7da4ce00d0e4acc46ef006f8",
+    "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+    "value": true
+   },
+   {
+    "id": "0x4a5368c40f786b84767f8278bc31994c07d32b9d52bca773e98114e0f62aeacc",
+    "name": "f22da9a24ad027cccb5f2d496cbe91de953d363513db08a3a734d361c7c17503::LOFI::LOFI",
+    "value": true
+   },
+   {
+    "id": "0x534bb308a9e67bec8d36e3a9e5cda0a4c93e2d5254d093f5838d5e95120284be",
+    "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "value": true
+   },
+   {
+    "id": "0xa775a942f5d1cfa13573acba50514ac0cb3d23866ed10d5685801bcdf1979659",
+    "name": "e44df51c0b21a27ab915fa1fe2ca610cd3eaa6d9666fe5e62b988bf7f0bd8722::musd::MUSD",
+    "value": true
+   }
+  ],
+  "collateralActive": [
+   {
+    "id": "0x229852ada09eba63ad34bc24ca207b4c21d7b91b0dd2d645c51d3d4f5fce4332",
+    "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+    "value": true
+   },
+   {
+    "id": "0xb8f417b1d53f4dad1b1c70667a1b86ac111ce15b9581047de1b70b9261ec091f",
+    "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "value": true
+   }
+  ],
+  "supplyLimits": [
+   {
+    "id": "0x0602418e66fb7a73fa997077bd66f248ad5b090d43344a14b9f1db598ecc1d47",
+    "name": {
+     "type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI"
+    },
+    "value": "100000000000000000"
+   },
+   {
+    "id": "0x0d497d3680b2517ce37b3326cb874f5c2dab6007457fe86e2ccee2a891adcddb",
+    "name": {
+     "type": "f22da9a24ad027cccb5f2d496cbe91de953d363513db08a3a734d361c7c17503::LOFI::LOFI"
+    },
+    "value": "0"
+   },
+   {
+    "id": "0x340aaae070f9489b59c4257610babf6f170abf43fbe51cf7de1e2e04492f6823",
+    "name": {
+     "type": "e44df51c0b21a27ab915fa1fe2ca610cd3eaa6d9666fe5e62b988bf7f0bd8722::musd::MUSD"
+    },
+    "value": "0"
+   },
+   {
+    "id": "0x4be9ae54ac4d320f4f9c14cae78cb85c8e0e67791dd9bdba6d2db20614a28a24",
+    "name": {
+     "type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC"
+    },
+    "value": "70000000000000"
+   }
+  ],
+  "borrowLimits": [
+   {
+    "id": "0x077722075b388c38f03b638831ae0619a4d277f8c95bbf925c87296753b01715",
+    "name": {
+     "type": "f22da9a24ad027cccb5f2d496cbe91de953d363513db08a3a734d361c7c17503::LOFI::LOFI"
+    },
+    "value": "0"
+   },
+   {
+    "id": "0x2af09dd392e5fa0bb1895b021d871f42dd1bdf4843173836d9611c8c6484031a",
+    "name": {
+     "type": "e44df51c0b21a27ab915fa1fe2ca610cd3eaa6d9666fe5e62b988bf7f0bd8722::musd::MUSD"
+    },
+    "value": "0"
+   },
+   {
+    "id": "0x2b33a7efdcf6a6df24f4d8a356dd52f58d75bc023c3f171d99502d4d008b53f0",
+    "name": {
+     "type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI"
+    },
+    "value": "100000000000000000"
+   },
+   {
+    "id": "0x6b01093cba95b835181f00e3a2c31ed8dfc8d64fe3db0fb80933a09f66e1ccf1",
+    "name": {
+     "type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC"
+    },
+    "value": "50000000000000"
+   }
+  ],
+  "borrowFees": [
+   {
+    "id": "0x9bc2a2db2b5908cbd736e54233db674929cbce36753311db3298aa756e412cb3",
+    "name": {
+     "type": "f22da9a24ad027cccb5f2d496cbe91de953d363513db08a3a734d361c7c17503::LOFI::LOFI"
+    },
+    "value": {
+     "value": "85899345"
+    }
+   },
+   {
+    "id": "0xd37c5316cfe0a5967d14264fa6b423f880518b294a1ee6581ccbb49ccc401fb8",
+    "name": {
+     "type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC"
+    },
+    "value": {
+     "value": "12884901"
+    }
+   },
+   {
+    "id": "0xda5ede87a05c0677b17511c859b22d0a2b0229ee374d5d7a1274cb836b9fe5f8",
+    "name": {
+     "type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI"
+    },
+    "value": {
+     "value": "12884901"
+    }
+   },
+   {
+    "id": "0xfdb02d76dc67553fd15f42f1de49ca79cd2812bdaf8bcd079cfe17ce23ed9fc4",
+    "name": {
+     "type": "e44df51c0b21a27ab915fa1fe2ca610cd3eaa6d9666fe5e62b988bf7f0bd8722::musd::MUSD"
+    },
+    "value": {
+     "value": "42949672"
+    }
+   }
+  ],
+  "isolated": [
+   {
+    "id": "0x2553f563dca4e22c8e47223d97f53498b7ce4929452bb97637b119787c901528",
+    "name": {
+     "type": "f22da9a24ad027cccb5f2d496cbe91de953d363513db08a3a734d361c7c17503::LOFI::LOFI"
+    },
+    "value": true
+   },
+   {
+    "id": "0xe10f03b13d2cdb46543130bafaf1884c9a5a7712b5932aae15b2f8d4fc31a774",
+    "name": {
+     "type": "e44df51c0b21a27ab915fa1fe2ca610cd3eaa6d9666fe5e62b988bf7f0bd8722::musd::MUSD"
+    },
+    "value": true
+   }
+  ]
+ },
+ "prices": [
+  {
+   "id": "0x7bd67b7d09e649a0f273605d34bf3fb8ca00563121c4fd7e35a91e74cd3ec13b",
+   "name": "e44df51c0b21a27ab915fa1fe2ca610cd3eaa6d9666fe5e62b988bf7f0bd8722::musd::MUSD",
+   "value": {
+    "last_updated": "1796474967",
+    "value": "999806800"
+   }
+  },
+  {
+   "id": "0x7d383495c60edbd7b233f6b981be391f58d2a75d2bf99c33173025761618c915",
+   "name": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+   "value": {
+    "last_updated": "1796768655",
+    "value": "999869380"
+   }
+  },
+  {
+   "id": "0x913c952cc4a0aecb0f7794447706f7f9892f6618912a24a0eeac170970d4f9af",
+   "name": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+   "value": {
+    "last_updated": "1796765135",
+    "value": "593110960"
+   }
+  },
+  {
+   "id": "0xaa3f644b445fdca8ac67ac16aebb2fa9bb400cd52025b5189d354982adabdfad",
+   "name": "f22da9a24ad027cccb5f2d496cbe91de953d363513db08a3a734d361c7c17503::LOFI::LOFI",
+   "value": {
+    "last_updated": "1760249704",
+    "value": "11305000"
+   }
+  }
+ ]
+}

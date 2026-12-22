@@ -1,0 +1,46 @@
+// Cloudflare Workers static assets: the built site (dist/) served as files, plus one small Worker
+// for POST /api/report (the problem-report form, worker/report.ts). Pages are built as `earn.html`,
+// `apps/navi.html`; "auto-trailing-slash" serves them at /earn and /apps/navi. Unknown paths get
+// dist/404.html with status 404. Response headers come from public/_headers (copied into dist/).
+// Deploy: `npx wrangler deploy` after a build with SITE_URL set.
+{
+  "name": "sui-apr-compass",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-11",
+  // The site answers on its own domain only; the account's workers.dev address is off. www serves
+  // the same files; every page's canonical link names the bare domain.
+  "routes": [
+    { "pattern": "suiaprcompass.com", "custom_domain": true },
+    { "pattern": "www.suiaprcompass.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  // No logs, no traces: the privacy policy says a report's words are kept nowhere but in the email.
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // /api/* runs the Worker first; every page and file that exists stays a static asset (free,
+    // unlimited). A request for a missing file that is not a page navigation also reaches the
+    // Worker, which hands it back to ASSETS (the 404 page).
+    "run_worker_first": ["/api/*"]
+  },
+  // Where reports go, who they come from and which site addresses may send them (comma-separated;
+  // keep it in step with the routes above). REPORT_FROM must be on a domain onboarded for Email
+  // Service; REPORT_TO must be a verified destination address.
+  "vars": {
+    "REPORT_TO": "dima.suklieta@gmail.com",
+    "REPORT_FROM": "reports@suiaprcompass.com",
+    "REPORT_ORIGINS": "https://suiaprcompass.com,https://www.suiaprcompass.com"
+  },
+  // The binding can mail this one address from this one sender and nothing else, whatever the code does.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "dima.suklieta@gmail.com",
+      "allowed_sender_addresses": ["reports@suiaprcompass.com"]
+    }
+  ]
+}

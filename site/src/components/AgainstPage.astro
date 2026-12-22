@@ -1,0 +1,69 @@
+---
+/**
+ * A page of dollar loans against one kind of collateral (/borrow/against-sui, /borrow/against-btc):
+ * the head, every app's loans with a calculator (LoanAgainst) and what to know before taking one.
+ */
+import { buildTimeRates } from '../core/data/build.ts';
+import { breadcrumbs, indexable } from '../core/data/seo.ts';
+import { CRUMBS_LABEL, CRUMBS_SEPARATOR } from '../core/views/apps/copy.ts';
+import { BORROW_COIN_TEXT, BORROW_PATH, borrowCrumbs, type AgainstPage } from '../core/views/borrow.ts';
+import Paper from '../layouts/Paper.astro';
+import { providePageRates } from '../lib/page-rates.ts';
+import { typeset } from '../lib/typeset.ts';
+import BorrowNotes from '../ui/borrow/BorrowNotes.tsx';
+import LoanAgainst from '../ui/borrow/LoanAgainst.tsx';
+import Crumbs from '../ui/Crumbs.tsx';
+import { JumpLink } from '../ui/Links.tsx';
+import { Deck, Headline, Kicker } from '../ui/Type.tsx';
+
+interface Props {
+  page: AgainstPage;
+}
+
+const { page } = Astro.props;
+const rates = buildTimeRates();
+providePageRates(rates);
+const crumbs = borrowCrumbs(page.heading, page.path);
+const site = indexable() ? Astro.site : undefined;
+---
+
+<Paper
+  title={page.title}
+  description={page.description}
+  index={page.index}
+  data={[breadcrumbs(site, crumbs.map((crumb) => ({ name: crumb.label, path: crumb.path })))]}
+  section="borrow"
+  rates={rates}
+>
+  <div class="frame against">
+    <header class="against__head">
+      <Crumbs crumbs={crumbs} label={CRUMBS_LABEL} separator={CRUMBS_SEPARATOR} />
+      <Kicker>{page.eyebrow}</Kicker>
+      <Headline level={1} size="front">{page.heading}</Headline>
+      <Deck size="m">{typeset(page.lead)}</Deck>
+    </header>
+    <LoanAgainst client:load kind={page.kind} start={page.start} />
+    <BorrowNotes notes={page.notes} />
+    <p><JumpLink href={BORROW_PATH}>{BORROW_COIN_TEXT.back}</JumpLink></p>
+  </div>
+</Paper>
+
+<style>
+  .against {
+    display: grid;
+    row-gap: var(--space-6);
+    padding-block: var(--space-5) var(--space-8);
+  }
+
+  .against__head {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  @media (max-width: 639px) {
+    .against {
+      padding-block: var(--space-4) var(--space-7);
+    }
+  }
+</style>

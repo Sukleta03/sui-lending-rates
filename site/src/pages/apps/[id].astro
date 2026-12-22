@@ -1,0 +1,119 @@
+---
+/**
+ * An app's profile, read as a company report: the crumbs, the kicker and the app's name (static, so
+ * the name in the directory can fly into it on the way here), the answer-first lead (a dated deck
+ * and the facts in roman, from core's `lead`), then the report itself (AppProfile). Indexed with a
+ * profile, with the breadcrumbs as schema.org data.
+ * One page per app the site lists and per vault provider with a profile (named by its profile and
+ * drawn with its provider's logo); an app without a profile prints the core's missing text.
+ */
+import { appPageIds, lookOf } from '../../core/data/apps.ts';
+import { buildTimeProfiles, buildTimeRates } from '../../core/data/build.ts';
+import { breadcrumbs, indexable } from '../../core/data/seo.ts';
+import { APP_CATEGORIES, APP_MISSING } from '../../core/views/apps/copy.ts';
+import {
+  DEFAULT_TVL_RANGE,
+  appPageDescription,
+  appPageIndexed,
+  appPageTitle,
+  appProfileProps,
+  appProfileView,
+  isVaultApp,
+} from '../../core/views/apps/profile.ts';
+import { appRatesView } from '../../core/views/apps/rates.ts';
+import PageHead from '../../components/PageHead.astro';
+import Paper from '../../layouts/Paper.astro';
+import { providePageRates } from '../../lib/page-rates.ts';
+import { typeset } from '../../lib/typeset.ts';
+import AppProfile from '../../ui/apps/AppProfile.tsx';
+import { AppIcon } from '../../ui/Logo.tsx';
+import { Deck, Headline } from '../../ui/Type.tsx';
+
+export function getStaticPaths() {
+  return appPageIds().map((id) => ({ params: { id } }));
+}
+
+const id = Astro.params.id!;
+const rates = buildTimeRates();
+providePageRates(rates);
+const profiles = buildTimeProfiles();
+const profile = profiles.protocols.find((candidate) => candidate.id === id);
+const look = lookOf(id, profile);
+const name = look.name;
+const view = appProfileView(id, profiles, rates, profiles.updatedAtMs, DEFAULT_TVL_RANGE, false);
+const crumbs = view ? view.crumbs : [{ label: APP_MISSING.linkText, href: APP_MISSING.href }];
+const category = profile?.category ?? (isVaultApp(id) ? 'vaults' : 'lending');
+const site = indexable() ? Astro.site : undefined;
+
+/** Design words of the page. */
+const WORDS = {
+  kicker: `Company report · ${APP_CATEGORIES[category].title}`,
+};
+---
+
+<Paper
+  title={appPageTitle(name)}
+  description={appPageDescription(name, isVaultApp(id))}
+  index={appPageIndexed(view)}
+  data={view ? [breadcrumbs(site, view.crumbs.map((crumb) => ({ name: crumb.label, path: crumb.href ?? `/apps/${id}` })))] : []}
+  section="apps"
+  rates={rates}
+  updatedAtMs={profiles.updatedAtMs}
+>
+  <div class="frame ppage">
+    <PageHead crumbs={crumbs} kicker={WORDS.kicker}>
+      <AppIcon slot="icon" protocol={look.icon} size="l" decorative />
+      <Headline slot="heading" level={1} size="front" shared={`app-${id}`}>{name}</Headline>
+      {
+        view && (
+          <div class="ppage__lead">
+            {/* The first sentence is the deck; the facts a standfirst in roman under it. */}
+            <Deck size="m">As of <time datetime={view.lead.dateIso}>{view.lead.dateText}</time>{view.lead.rest}</Deck>
+            <p class="ppage__standfirst">{typeset(view.lead.facts.join(' '))}</p>
+          </div>
+        )
+      }
+    </PageHead>
+    <AppProfile client:load id={id} name={name} initialProfiles={appProfileProps(profiles, id)} rates={appRatesView(id, name, rates)} />
+  </div>
+</Paper>
+
+<style>
+  .ppage {
+    display: grid;
+    row-gap: var(--space-6);
+    padding-block: var(--space-5) var(--space-8);
+  }
+
+  .ppage__lead {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .ppage__standfirst {
+    max-width: var(--measure);
+    font-family: var(--font-text);
+    font-size: var(--step-3);
+    line-height: var(--lh-text);
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  /* An app's mark is set half again as large as a coin's. */
+  .ppage :global(.page-head__name .logo) {
+    transform: scale(1.5);
+    transform-origin: left center;
+    margin-right: var(--space-4);
+  }
+
+  @media (max-width: 639px) {
+    .ppage {
+      padding-block: var(--space-4) var(--space-7);
+    }
+
+    .ppage :global(.page-head__name .logo) {
+      transform: none;
+      margin-right: 0;
+    }
+  }
+</style>

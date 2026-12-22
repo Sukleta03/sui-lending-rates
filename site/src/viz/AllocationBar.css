@@ -1,0 +1,160 @@
+/* AllocationBar: a fund's deposits by place, one stacked bar in the inks and its key. */
+.alloc {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.alloc__label {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.alloc__bar {
+  position: relative;
+  display: block;
+  height: var(--space-4);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--ink);
+  clip-path: inset(0);
+  transition: clip-path var(--dur-4) var(--ease-ink);
+}
+
+/*
+ * Each part is placed by its left edge and width, not scaled: a scaled halftone would squeeze its
+ * dots into stripes and stop matching its swatch in the key.
+ */
+.alloc__bar .alloc__part {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--start) * 100%);
+  width: calc(var(--share) * 100%);
+  /* One timing for every part: neighbours share an edge, so they must move together or a gap opens. */
+  transition:
+    left var(--dur-4) var(--ease-ink),
+    width var(--dur-4) var(--ease-ink);
+}
+
+/* The inks: hard edges between parts come from the paper line on each part's left. */
+.alloc__part--ink {
+  background-color: var(--ink);
+}
+
+.alloc__part--blue {
+  background-color: var(--blue);
+}
+
+.alloc__part--dots {
+  background-color: var(--blue-20);
+  background-image: radial-gradient(circle, var(--blue) 1.2px, transparent 1.6px);
+  background-size: 5px 5px;
+}
+
+.alloc__part--hatch {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(-45deg, var(--ink) 0 1.5px, transparent 1.5px 4px);
+}
+
+.alloc__part--light {
+  background-color: var(--paper);
+  background-image: radial-gradient(circle, var(--ink-2) 1px, transparent 1.4px);
+  background-size: 4px 4px;
+}
+
+.alloc__part--wash {
+  background-color: var(--blue-20);
+}
+
+.alloc__part--bluehatch {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(45deg, var(--blue) 0 1.5px, transparent 1.5px 4px);
+}
+
+.alloc__part--idle {
+  background-color: transparent;
+}
+
+.alloc__bar .alloc__part + .alloc__part {
+  border-left: var(--rule) solid var(--paper);
+}
+
+/* Drawn in: the bar is uncovered from the left, as TvlSpark's plate is. */
+html.draw-ready .alloc__bar:not(.is-drawn) {
+  clip-path: inset(0 100% 0 0);
+  transition: none;
+}
+
+.alloc__key {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  line-height: var(--lh-data);
+}
+
+.alloc__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Rows at least 24 px tall, so the names' links are fair touch targets (WCAG 2.5.8). */
+.alloc__item,
+a.alloc__name {
+  min-block-size: 24px;
+}
+
+a.alloc__name {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (pointer: coarse) {
+  .alloc__item {
+    min-block-size: 32px;
+  }
+}
+
+.alloc__swatch {
+  display: inline-block;
+  flex: none;
+  width: var(--space-3);
+  height: var(--space-3);
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--ink);
+}
+
+.alloc__name {
+  color: var(--ink);
+}
+
+a.alloc__name {
+  text-decoration-color: var(--ink-hair);
+  text-underline-offset: 0.2em;
+}
+
+a.alloc__name:hover {
+  color: var(--blue-deep);
+  text-decoration-color: currentColor;
+}
+
+.alloc__share {
+  font-weight: var(--wght-data-strong);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alloc__bar,
+  .alloc__bar .alloc__part {
+    transition: none;
+  }
+}

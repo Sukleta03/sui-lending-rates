@@ -1,0 +1,124 @@
+/* FamilyLead: a family page's head in two columns: the figure with its facts and logos; the loop behind it over its chart. */
+.family-lead {
+  --flap-card: var(--paper);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--gutter);
+  row-gap: var(--space-5);
+  align-items: start;
+}
+
+.family-lead__main {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+@media (max-width: 639px) {
+  .family-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.family-lead__facts {
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  color: var(--ink-2);
+}
+
+.family-lead__facts strong {
+  font-weight: var(--wght-data-strong);
+  color: var(--ink);
+}
+
+.family-lead__past {
+  font-family: var(--font-data);
+  font-size: var(--step-2);
+  color: var(--ink-2);
+}
+
+.family-lead__past.is-below {
+  color: var(--red-deep);
+}
+
+.family-lead__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-4);
+  row-gap: var(--space-2);
+}
+
+/* The loop behind the figure, over its chart. */
+.family-lead__loop {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.family-lead__loop::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--gutter) / -2);
+  border-left: var(--rule-hair) solid var(--ink-hair);
+}
+
+@media (max-width: 639px) {
+  .family-lead__loop {
+    padding-top: var(--space-3);
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .family-lead__loop::before {
+    content: none;
+  }
+}
+
+.family-lead__label {
+  font-family: var(--font-data);
+  font-size: var(--step-1);
+  font-weight: var(--wght-data-strong);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.family-lead__title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  font-family: var(--font-head);
+  font-size: var(--step-4);
+  font-weight: var(--wght-head);
+  line-height: var(--lh-head);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.family-lead__title:hover {
+  color: var(--blue);
+}
+
+.family-lead__arrow {
+  font-size: 0.7em;
+  color: var(--blue);
+  transition: transform var(--dur-2) var(--ease-press);
+}
+
+.family-lead__title:hover .family-lead__arrow {
+  transform: translateX(var(--space-1));
+}
+
+.family-lead .spark {
+  margin-top: calc(var(--space-2) * -1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .family-lead__arrow {
+    transition: none;
+  }
+}

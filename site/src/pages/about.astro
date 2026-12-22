@@ -1,0 +1,27 @@
+---
+/**
+ * About: how the numbers are made. The section head (kicker, heading, the lead sentence with the
+ * time of the rates), the contents and the sections as running text (components/Prose.astro): what
+ * the site is, where every number comes from, how rewards and loops are counted, the data files
+ * with their units, the licence, what is not covered and that none of it is advice. All words are
+ * the core's (core/views/about.ts); the page only sets them.
+ */
+import Prose from '../components/Prose.astro';
+import { buildTimeRates } from '../core/data/build.ts';
+import { stamp, stampIso } from '../core/data/format.ts';
+import { ABOUT_PAGE, aboutView } from '../core/views/about.ts';
+import Paper from '../layouts/Paper.astro';
+import { providePageRates } from '../lib/page-rates.ts';
+
+const rates = buildTimeRates();
+providePageRates(rates);
+const view = aboutView(rates);
+---
+
+<Paper title={ABOUT_PAGE.title} description={ABOUT_PAGE.description} index={ABOUT_PAGE.index} section="about" rates={rates}>
+  <Prose kicker={view.kicker} heading={view.heading} contentsHeading={view.contentsHeading} sections={view.sections}>
+    <p class="deck deck--m doc__lead">
+      {view.lead.before}<time datetime={stampIso(view.lead.atMs)}>{stamp(view.lead.atMs)}</time>{view.lead.after}
+    </p>
+  </Prose>
+</Paper>

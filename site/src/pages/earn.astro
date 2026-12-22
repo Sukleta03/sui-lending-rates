@@ -1,0 +1,376 @@
+---
+/**
+ * Deposit rates: the paper's rates-table section. The section head (headline, the dated answer, deck,
+ * the ways on, the three steps run in as one numbered paragraph, the three promises) with, beside it,
+ * a bank's front whose window holds the best rate of each of the largest coins (RateBoard); the finder (the
+ * calculator as a clipping, every app's offer for the coin split into its parts); how the coin's
+ * rates moved over 90 days (RateHistory) with "why you can trust the number" boxed beside it as
+ * footnoted prose; every coin's offers, each under its own anchor (CoinTables: each coin with a
+ * page of its own links to it); and the way back to the loops.
+ * Everything is rendered at build time; the islands follow the rates every minute.
+ */
+import { buildTimeHistory, buildTimeProfiles, buildTimeRates } from '../core/data/build.ts';
+import { appRatings } from '../core/views/apps/ratings.ts';
+import { EARN_CTA, EARN_HERO, EARN_PAGE, EARN_REASONS, EARN_STEPS } from '../core/views/earn/copy.ts';
+import { FINDER_DEFAULT_AMOUNT, finderView } from '../core/views/earn/finder.ts';
+import Paper from '../layouts/Paper.astro';
+import { monthAverageOf, rateLinesOf, type BuiltMonthAverages, type BuiltRateHistory } from '../lib/charts.ts';
+import { providePageRates } from '../lib/page-rates.ts';
+import { typeset } from '../lib/typeset.ts';
+import CoinTables from '../ui/earn/CoinTables.tsx';
+import EarnAsOf from '../ui/earn/EarnAsOf.tsx';
+import Finder from '../ui/earn/Finder.tsx';
+import RateBoard from '../ui/earn/RateBoard.tsx';
+import RateHistory from '../ui/earn/RateHistory.tsx';
+import { JumpLink } from '../ui/Links.tsx';
+import { Deck, Headline, Kicker } from '../ui/Type.tsx';
+
+const rates = buildTimeRates();
+providePageRates(rates);
+// The chart of the finder's first coin, printed at build time (the browser redraws it from history.json).
+const history = buildTimeHistory();
+const first = finderView(rates, null, FINDER_DEFAULT_AMOUNT);
+const built: BuiltRateHistory | null =
+  history && first
+    ? { symbol: first.symbol, lines: rateLinesOf(rates, history, first.symbol, first.offers.map((offer) => offer.protocol)) }
+    : null;
+
+// What each of the coin's offers paid over 30 days: the finder prints the best place's.
+const averages: BuiltMonthAverages | null =
+  history && first ? { symbol: first.symbol, apps: Object.fromEntries(first.offers.map((offer) => [offer.protocol, monthAverageOf(rates, history, offer.protocol, first.symbol)])) } : null;
+
+/** Design words of the page (the rest is the core's). */
+const WORDS = {
+  headline: 'Deposit rates',
+  seeAlso: 'See also',
+  loops: 'Loops',
+};
+---
+
+<Paper title={EARN_PAGE.title} description={EARN_PAGE.description} index={EARN_PAGE.index} section="earn" rates={rates}>
+  <div class="frame earn">
+    <header class="earn__head">
+      <div class="earn__words" data-enter="rise">
+        <Kicker>{EARN_HERO.eyebrow}</Kicker>
+        <Headline level={1} size="front">{WORDS.headline}</Headline>
+        <p class="asof"><EarnAsOf client:load /></p>
+        <Deck size="m">{typeset(EARN_HERO.lead)}</Deck>
+        <p class="earn__ways">
+          <JumpLink href={EARN_HERO.primaryAction.href}>{EARN_HERO.primaryAction.label}</JumpLink>
+          <a class="earn__quiet" href={EARN_HERO.secondaryAction.href}>{EARN_HERO.secondaryAction.label}</a>
+        </p>
+        {/* The three steps, run in: one paragraph a reader takes in a breath, not three cards. */}
+        <section class="earn__steps" aria-labelledby="steps-title">
+          <h2 class="earn__steps-title" id="steps-title">{EARN_STEPS.heading}</h2>
+          <ol class="earn__step-list" role="list">
+            {
+              EARN_STEPS.steps.map((step) => (
+                <li class="earn__step">
+                  <span class="earn__step-number" aria-hidden="true" data-n={step.number} />
+                  <h3 class="earn__step-title">
+                    <span class="sr-only">{step.number}. </span>
+                    {step.title}.
+                  </h3>{' '}
+                  <span>{typeset(step.text)}</span>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+        <ul class="earn__trust parted" role="list">
+          {EARN_HERO.trust.map((line) => <li>{line}</li>)}
+        </ul>
+      </div>
+      <div class="earn__board">
+        <RateBoard client:load />
+      </div>
+    </header>
+
+    <Finder client:load ratings={appRatings(buildTimeProfiles(), rates)} averages={averages} />
+
+    <div class="earn__history">
+      <div class="earn__chart">
+        <RateHistory client:load built={built} />
+      </div>
+      {/* Why the number can be trusted: a boxed note beside the chart, its points as footnotes. */}
+      <aside class="earn__about" aria-labelledby="reasons-title">
+        <h2 class="earn__about-title" id="reasons-title">{EARN_REASONS.heading}</h2>
+        {
+          EARN_REASONS.reasons.map((reason, i) => (
+            <p class="earn__note">
+              <span class="earn__note-mark" aria-hidden="true">{i + 1}</span>
+              <strong class="earn__note-title">{reason.title}.</strong> {typeset(reason.text)}
+            </p>
+          ))
+        }
+      </aside>
+    </div>
+
+    {/* Every coin's offers, each under its own anchor (#usdc), with a link to its own page. */}
+    <CoinTables client:idle />
+
+    <aside class="earn__see" aria-label={WORDS.seeAlso}>
+      <p class="earn__see-label">{WORDS.seeAlso} · {WORDS.loops}</p>
+      <p class="earn__see-text">{EARN_CTA.heading}</p>
+      <JumpLink href={EARN_CTA.action.href}>{EARN_CTA.action.label}</JumpLink>
+    </aside>
+  </div>
+</Paper>
+
+<style>
+  .earn {
+    display: grid;
+    row-gap: var(--band-gap);
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  /* ---------- the head: the words in seven columns, the rate board in the other five; the jump comes straight after the deck */
+  .earn__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .earn__words {
+    grid-column: 1 / span 7;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  /* The bank with the rate board, a little below the top of the head: high enough for a laptop to show it whole on arrival. */
+  .earn__board {
+    grid-column: 8 / span 5;
+    align-self: start;
+    margin-top: var(--space-8);
+  }
+
+  .earn__ways {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-6);
+    row-gap: var(--space-2);
+  }
+
+  .earn__quiet {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    font-family: var(--font-text);
+    font-size: var(--step-3);
+    font-style: italic;
+    color: var(--ink-2);
+  }
+
+  /* The steps run in as one paragraph between hairlines: a mono head, then each step's blue number, its title in the condensed face and its sentences in roman. */
+  .earn__steps {
+    max-width: var(--measure);
+    padding-block: var(--space-3);
+    border-block: var(--rule-hair) solid var(--ink-hair);
+  }
+
+  .earn__steps-title {
+    display: inline;
+    margin-right: var(--space-2);
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    font-weight: var(--wght-data-strong);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .earn__step-list,
+  .earn__step,
+  .earn__step-title {
+    display: inline;
+    margin: 0;
+    padding: 0;
+  }
+
+  .earn__step-list {
+    font-size: var(--step-3);
+    line-height: var(--lh-text);
+    color: var(--ink-2);
+  }
+
+  .earn__step + .earn__step::before {
+    content: ' ';
+  }
+
+  .earn__step-number {
+    display: inline-block;
+    min-width: 1.4em;
+    margin-right: var(--space-1);
+    padding-inline: var(--space-1);
+    background: var(--blue);
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    font-weight: var(--wght-data-strong);
+    line-height: 1.4;
+    text-align: center;
+    color: var(--paper);
+    vertical-align: 0.15em;
+  }
+
+  /* The number is drawn from data-n: the step's text copy is the sr-only "1. " in its title. */
+  .earn__step-number::before {
+    content: attr(data-n);
+  }
+
+  .earn__step-title {
+    font-family: var(--font-head);
+    font-size: 1.15em;
+    font-weight: var(--wght-head-heavy);
+    color: var(--ink);
+  }
+
+  .earn__trust {
+    align-items: center;
+    row-gap: var(--space-1);
+    margin-block: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    font-weight: var(--wght-data-strong);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* ---------- the rates' history in nine columns, why the number can be trusted boxed in the last three */
+  .earn__history {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--space-6);
+    align-items: start;
+  }
+
+  .earn__chart {
+    grid-column: 1 / span 9;
+    min-width: 0;
+  }
+
+  .earn__about {
+    grid-column: 10 / -1;
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    background: var(--sheet);
+    border-top: var(--rule-heavy) solid var(--ink);
+    border-bottom: var(--rule) solid var(--ink);
+  }
+
+  .earn__about-title {
+    padding-bottom: var(--space-3);
+    border-bottom: var(--rule-hair) solid var(--ink-hair);
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    font-weight: var(--wght-data-strong);
+    line-height: var(--lh-data);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* A point: its footnote figure hung in the margin, the title run in. */
+  .earn__note {
+    position: relative;
+    padding-left: var(--space-5);
+    font-size: var(--step-2);
+    line-height: var(--lh-text);
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  .earn__note-mark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    font-weight: var(--wght-data-strong);
+    line-height: calc(var(--step-2) * var(--lh-text));
+    color: var(--blue-deep);
+  }
+
+  .earn__note-title {
+    font-weight: var(--wght-text-strong);
+    color: var(--ink);
+  }
+
+  /* ---------- see also: a ruled line at the foot of the section */
+  .earn__see {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-5);
+    row-gap: var(--space-2);
+    padding-block: var(--space-4);
+    border-block: var(--rule-heavy) solid var(--ink);
+  }
+
+  .earn__see-label {
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    font-weight: var(--wght-data-strong);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--blue-deep);
+  }
+
+  .earn__see-text {
+    flex: 1 1 24rem;
+    font-family: var(--font-text);
+    font-size: var(--step-4);
+    font-style: italic;
+    line-height: var(--lh-deck);
+    color: var(--ink);
+  }
+
+  @media (max-width: 1023px) {
+    .earn__board {
+      grid-column: 1 / -1;
+      width: 100%;
+      max-width: 34rem;
+      margin-top: var(--space-6);
+    }
+
+    .earn__words,
+    .earn__chart,
+    .earn__about {
+      grid-column: 1 / -1;
+    }
+
+    /* Under the chart the note runs its points in three columns. */
+    .earn__about {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--gutter);
+    }
+
+    .earn__about-title {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .earn {
+      padding-block: var(--space-4) var(--space-7);
+    }
+
+    .earn__step-list {
+      font-size: var(--step-2);
+    }
+
+    .earn__about {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--space-4);
+    }
+
+    .earn__see-text {
+      font-size: var(--step-3);
+    }
+  }
+</style>

@@ -1,0 +1,251 @@
+/*
+ * Flap: split-flap characters. Size from the context's font-size; colours and timing from tokens.
+ * --flap-card: the colour of a flap's card, the background the numerals sit on.
+ * --flap-hinge: where the halves meet, from the top of the line box (tuned per face below).
+ */
+
+.flap {
+  --flap-card: var(--paper);
+  --flap-hinge: 50%;
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+  vertical-align: baseline;
+}
+
+.flap__row {
+  display: inline-block;
+}
+
+.flap__cell {
+  position: relative;
+  display: inline-block;
+}
+
+/*
+ * A cell holds no text: its character is in data-c, drawn here, so the figure's one text copy is
+ * the sr-only label (Flap.tsx). A space is a character of the figure too ("4,988.10 USDC"): kept
+ * at its width inside its cell.
+ */
+.flap__cell::before {
+  content: attr(data-c);
+  display: inline-block;
+  white-space: pre;
+}
+
+/* The glyph: an empty box over its cell, carrying the CSS rattle of a hard load (below). */
+.flap__glyph {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flap__stage {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+
+.is-flipping > .flap__stage {
+  display: block;
+}
+
+.flap__cell.is-flipping::before {
+  visibility: hidden;
+}
+
+.flap__part {
+  position: absolute;
+  inset: 0;
+  display: block;
+  text-align: center;
+  background: var(--flap-card);
+  backface-visibility: hidden;
+}
+
+.flap__part::before {
+  content: attr(data-c);
+  white-space: pre;
+}
+
+.flap__part--top,
+.flap__part--leaf-top {
+  clip-path: inset(0 0 calc(100% - var(--flap-hinge)) 0);
+}
+
+.flap__part--bottom,
+.flap__part--leaf-bottom {
+  clip-path: inset(var(--flap-hinge) 0 0 0);
+}
+
+.flap__part--leaf-top,
+.flap__part--leaf-bottom {
+  z-index: 1;
+  transform-origin: 50% var(--flap-hinge);
+}
+
+/*
+ * The hinge: a cut through a flap at its middle, shown only while the flap turns (the JS flips set
+ * .is-flipping; the CSS rattle of a hard load runs flap-hinge for its own length). At rest a figure
+ * is a clean printed numeral: a seam across still glyphs reads as strike-through.
+ */
+.flap--cut .flap__cell::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: var(--flap-hinge);
+  z-index: 3;
+  height: max(1px, 0.014em);
+  transform: translateY(-50%);
+  background: var(--flap-card);
+  opacity: 0;
+  transition: opacity var(--dur-1) linear;
+  pointer-events: none;
+}
+
+.flap--cut .flap__cell.is-flipping::after {
+  opacity: 1;
+  transition: none;
+}
+
+@keyframes flap-hinge {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+html.js.first .flap--cut.flap--rattle .flap__cell[data-drum]::after {
+  animation: flap-hinge calc(var(--dur-flap) * 4) linear calc(var(--delay-rattle) + var(--i) * var(--stagger-flap)) 1 none;
+}
+
+/* Two plates: blue under black. On the first paint of a hard load the blue plate is out of
+   register; it slides into place and stays. */
+.flap--plates {
+  isolation: isolate;
+}
+
+.flap__row--blue {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: var(--blue);
+}
+
+@keyframes flap-register {
+  from {
+    transform: translate(var(--plate-offset), calc(var(--plate-offset) * 0.55));
+  }
+}
+
+html.js.first .flap--plates .flap__row--blue {
+  animation: flap-register var(--dur-plates) var(--ease-press) var(--delay-plates) both;
+}
+
+/*
+ * The rattle of a hard load, printed by CSS from the server's markup so that it never depends on
+ * when scripts wake. Each digit cell carries its drum as custom properties (--d0 where it starts,
+ * --d1..--d4 the faces it lands on) and its place among the digits (--i). Two pseudo-elements of
+ * the glyph do the work for four flips of --dur-flap each: ::after is the drum showing the new face
+ * (the bottom half lands at once), ::before the leaf with the old face, falling about the hinge.
+ * Both exist only while the animation runs (fill-mode none), so at rest the glyph is all there is.
+ */
+@keyframes flap-drum {
+  0% {
+    content: var(--d1);
+    background-color: var(--flap-card);
+  }
+  25% {
+    content: var(--d2);
+    background-color: var(--flap-card);
+  }
+  50% {
+    content: var(--d3);
+    background-color: var(--flap-card);
+  }
+  75%,
+  100% {
+    content: var(--d4);
+    background-color: var(--flap-card);
+  }
+}
+
+@keyframes flap-leaf-face {
+  0% {
+    content: var(--d0);
+    background-color: var(--flap-card);
+  }
+  25% {
+    content: var(--d1);
+    background-color: var(--flap-card);
+  }
+  50% {
+    content: var(--d2);
+    background-color: var(--flap-card);
+  }
+  75%,
+  100% {
+    content: var(--d3);
+    background-color: var(--flap-card);
+  }
+}
+
+@keyframes flap-leaf-fall {
+  from {
+    transform: perspective(3em) rotateX(0deg);
+  }
+  to {
+    transform: perspective(3em) rotateX(-90deg);
+  }
+}
+
+.flap__cell[data-drum] > .flap__glyph::before,
+.flap__cell[data-drum] > .flap__glyph::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.flap__cell[data-drum] > .flap__glyph::after {
+  z-index: 1;
+}
+
+.flap__cell[data-drum] > .flap__glyph::before {
+  z-index: 2;
+  clip-path: inset(0 0 calc(100% - var(--flap-hinge)) 0);
+  transform-origin: 50% var(--flap-hinge);
+  backface-visibility: hidden;
+}
+
+html.js.first .flap--rattle .flap__cell[data-drum] > .flap__glyph::after {
+  animation: flap-drum calc(var(--dur-flap) * 4) step-end calc(var(--delay-rattle) + var(--i) * var(--stagger-flap)) 1 none;
+}
+
+html.js.first .flap--rattle .flap__cell[data-drum] > .flap__glyph::before {
+  animation:
+    flap-leaf-face calc(var(--dur-flap) * 4) step-end calc(var(--delay-rattle) + var(--i) * var(--stagger-flap)) 1 none,
+    flap-leaf-fall var(--dur-flap) var(--ease-fall) calc(var(--delay-rattle) + var(--i) * var(--stagger-flap)) 4 none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js.first .flap--plates .flap__row--blue,
+  html.js.first .flap--cut.flap--rattle .flap__cell[data-drum]::after,
+  html.js.first .flap--rattle .flap__cell[data-drum] > .flap__glyph::before,
+  html.js.first .flap--rattle .flap__cell[data-drum] > .flap__glyph::after {
+    animation: none;
+  }
+}
+
+/* Face tuning: where the visual middle of the digits falls in each face's line box. */
+.flap--head {
+  --flap-hinge: 52%;
+}
+
+.flap--data {
+  --flap-hinge: 54%;
+}

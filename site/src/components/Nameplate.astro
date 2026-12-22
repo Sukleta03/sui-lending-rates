@@ -1,0 +1,100 @@
+---
+/**
+ * Nameplate: the lettered wordmark (Wordmark.astro). `front` is the front page's nameplate, an h1,
+ * with crop marks, as wide as --nameplate-w (the full measure on phones); `inside` the small one of
+ * the other pages, a link home. Printed at once: a paper's name is never late.
+ * Hover (both forms, and the running head and the colophon): the hinge cut fills with the blue ink.
+ * The small form's cut is drawn thicker on hover (--wordmark-hinge-h, in the mark's units, chosen
+ * from the width below) so that it still reads as a line at about 1.5 px.
+ */
+import { SITE_NAME } from '../core/views/chrome.ts';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  variant?: 'front' | 'inside';
+}
+const { variant = 'inside' } = Astro.props;
+---
+
+{
+  variant === 'front' ? (
+    <h1 class="nameplate nameplate--front">
+      <a href="/" aria-current="page">
+        <Wordmark crop />
+        <span class="sr-only">{SITE_NAME}</span>
+      </a>
+    </h1>
+  ) : (
+    <p class="nameplate nameplate--inside">
+      <a href="/">
+        <Wordmark />
+        <span class="sr-only">{SITE_NAME}</span>
+      </a>
+    </p>
+  )
+}
+
+<style>
+  .nameplate {
+    margin: 0;
+    line-height: 0;
+  }
+
+  .nameplate a {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nameplate a:hover {
+    --wordmark-hinge: var(--blue);
+  }
+
+  .nameplate a:focus-visible {
+    outline-offset: var(--space-2);
+  }
+
+  .nameplate--front {
+    width: var(--nameplate-w);
+    padding-block: var(--space-5) var(--space-4);
+  }
+
+  .nameplate--front :global(.wordmark) {
+    width: 100%;
+  }
+
+  /* Widths in steps: the mark is about 8.3 times as wide as tall, so these give capitals of 0.8 step. */
+  .nameplate--inside :global(.wordmark) {
+    width: calc(var(--step-5) * 6.6);
+    --wordmark-hinge: var(--paper);
+  }
+
+  /* 237 px wide: 1.5 px is 36 of the mark's units. The cut only thickens on hover, so the resting mark is unchanged. */
+  .nameplate--inside a:hover :global(.wordmark) {
+    --wordmark-hinge: var(--blue);
+    --wordmark-hinge-h: 36;
+  }
+
+  .nameplate--inside a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+  }
+
+  @media (max-width: 639px) {
+    .nameplate--front {
+      padding-block: var(--space-4) var(--space-3);
+    }
+
+    /* 119 px wide, so that the sections fit beside it (Masthead.astro). */
+    .nameplate--inside :global(.wordmark) {
+      width: calc(var(--step-3) * 7);
+      --wordmark-hinge: transparent;
+    }
+
+    /* 119 px wide: 1.5 px is 71 units. */
+    .nameplate--inside a:hover :global(.wordmark) {
+      --wordmark-hinge-h: 71;
+    }
+  }
+</style>

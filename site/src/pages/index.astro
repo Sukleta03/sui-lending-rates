@@ -1,0 +1,124 @@
+---
+/**
+ * The front page: the dated answer in a sentence (the best deposit, the best loop), the families of loops as the home view returns them (lead, secondary stories,
+ * index), the market table of their top loops, how a loop works, what can go wrong and the way to
+ * the plain deposit rates. Everything is rendered at build time, the charts from the history the
+ * build has; the islands then follow the rates every minute.
+ */
+import Cautions from '../components/home/Cautions.astro';
+import Explainer from '../components/home/Explainer.astro';
+import { buildTimeHistory, buildTimeRates } from '../core/data/build.ts';
+import { indexable, organization } from '../core/data/seo.ts';
+import { HERO, HOME_DESCRIPTION, HOME_TITLE } from '../core/views/home/copy.ts';
+import { homeStructuredData } from '../core/views/home/view.ts';
+import { pastAverages } from '../core/views/loop/history.ts';
+import { shownGroups } from '../core/data/strategy.ts';
+import Paper from '../layouts/Paper.astro';
+import { builtFamilySeries, familySeries, type FamilySeries } from '../lib/edition.ts';
+import { providePageRates } from '../lib/page-rates.ts';
+import DepositBox from '../ui/home/DepositBox.tsx';
+import FrontPage from '../ui/home/FrontPage.tsx';
+import HomeAsOf from '../ui/home/HomeAsOf.tsx';
+import TopLoops from '../ui/home/TopLoops.tsx';
+import { Headline } from '../ui/Type.tsx';
+
+/** The text of the ear beside the nameplate, under HERO.eyebrow: a shorter wording of HERO.lead. */
+const EAR_TEXT = 'What every loop on Sui pays, and how close it runs to liquidation.';
+
+const rates = buildTimeRates();
+providePageRates(rates);
+const site = indexable() ? Astro.site : undefined;
+// The site as a WebSite and, with absolute addresses only, its publisher with a logo.
+const data = [...homeStructuredData(site ? new URL('/', site).href : undefined), ...organization(site)];
+const history = buildTimeHistory();
+const series: Record<string, FamilySeries> = {};
+for (const [id, found] of Object.entries(history ? familySeries(rates, history) : {})) series[id] = builtFamilySeries(found);
+// The loops the page may come to print: the best of each family, more than it shows, since the browser's fresher rates reorder them.
+const averages = pastAverages(
+  shownGroups(rates).flatMap((summary) => summary.loops.slice(0, 8)),
+  rates,
+  history,
+);
+---
+
+<Paper title={HOME_TITLE} description={HOME_DESCRIPTION} data={data} section="loops" rates={rates} front>
+  <div slot="ear" class="ear">
+    <p class="ear__kicker">{HERO.eyebrow}</p>
+    <p class="ear__text">{EAR_TEXT}</p>
+  </div>
+
+  <div class="frame">
+    <p class="asof home__asof"><HomeAsOf client:load /></p>
+    <FrontPage client:load series={series} averages={averages} />
+
+    <section class="home__band" aria-labelledby="markets-title">
+      <Headline level={2} size="section" id="markets-title">Top loops of each family</Headline>
+      <div class="home__table">
+        <TopLoops client:idle caption="Top loops of each family" averages={averages} />
+      </div>
+    </section>
+
+    <div class="home__band">
+      <Explainer />
+    </div>
+
+    <div class="home__band home__band--risks">
+      <Cautions />
+    </div>
+
+    <div class="home__band">
+      <DepositBox client:idle />
+    </div>
+  </div>
+</Paper>
+
+<style>
+  .ear {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 24rem;
+  }
+
+  .ear__kicker {
+    font-family: var(--font-data);
+    font-size: var(--step-1);
+    font-weight: var(--wght-data-strong);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--blue-deep);
+  }
+
+  .ear__text {
+    font-family: var(--font-text);
+    font-size: var(--step-3);
+    font-style: italic;
+    line-height: var(--lh-deck);
+    color: var(--ink-2);
+  }
+
+  /* The dated answer over the stories, set off by a hairline under it. */
+  .home__asof {
+    padding-block: var(--space-4) var(--space-3);
+    margin-bottom: var(--space-4);
+    border-bottom: var(--rule-hair) solid var(--ink-hair);
+  }
+
+  .home__band {
+    margin-top: var(--band-gap);
+  }
+
+  .home__band--risks {
+    margin-top: calc(var(--band-gap) + var(--space-6));
+  }
+
+  /* Room above the table for the pen note over its health column. */
+  .home__table {
+    margin-top: var(--space-8);
+  }
+
+  @media (max-width: 639px) {
+    .home__table {
+      margin-top: var(--space-4);
+    }
+  }
+</style>

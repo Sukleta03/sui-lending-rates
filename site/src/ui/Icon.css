@@ -1,0 +1,35 @@
+/* The icon set: one stroke that follows the type size (never thinner than --stroke-icon). */
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: max(var(--stroke-icon), var(--icon-weight, 0.085em));
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  vertical-align: -0.125em;
+}
+
+.icon path {
+  vector-effect: non-scaling-stroke;
+}
+
+.icon .icon__fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* An arrow or swap sign standing in for a character inside running text. */
+.glyph {
+  display: inline-block;
+  margin-inline: 0.06em;
+  white-space: nowrap;
+}
+
+.glyph .icon {
+  width: 0.92em;
+  height: 0.92em;
+  vertical-align: -0.1em;
+}
