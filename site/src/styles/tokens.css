@@ -22,19 +22,19 @@
 
 /*
  * Georgia cut to Newsreader's measure, for the moment before the text face arrives: the swap then
- * barely moves a line. Newsreader's metrics (2000 units: ascent 1470, descent 530, no line gap) over
- * the size adjustment; the adjustment is Newsreader's width over Georgia's on the site's long
- * paragraphs (roman, the 18 px body: 0.923; italic, decks and captions by their share: 0.87).
- * Newsreader's optical sizes widen its small text, so 13 px lines still differ a little. The range
- * is Newsreader's own: a sign it lacks (≈, ≤) falls to plain Georgia.
+ * barely moves a line. Android has no Georgia: its own serif, Noto Serif, is cut the same way.
+ * Newsreader's metrics (2000 units: ascent 1470, descent 530, no line gap) over the size adjustment;
+ * the adjustment is Newsreader's width over the stand-in's on the site's sentences, the same at every
+ * size, since the file served has no optical sizes. The range is Newsreader's own: a sign it lacks
+ * (≈, ≤) falls to plain Georgia.
  */
 @font-face {
   font-family: 'Newsreader Fallback';
   font-style: normal;
   src: local('Georgia');
-  size-adjust: 92.3%;
-  ascent-override: 79.63%;
-  descent-override: 28.71%;
+  size-adjust: 95.48%;
+  ascent-override: 76.98%;
+  descent-override: 27.75%;
   line-gap-override: 0%;
   unicode-range: U+0000-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+2000-206F, U+20A0-20C0, U+2113, U+2122, U+2191, U+2193, U+2212, U+2215, U+2C60-2C7F, U+A720-A7FF, U+FEFF, U+FFFD;
 }
@@ -43,9 +43,31 @@
   font-family: 'Newsreader Fallback';
   font-style: italic;
   src: local('Georgia Italic'), local('Georgia-Italic');
-  size-adjust: 87%;
-  ascent-override: 84.48%;
-  descent-override: 30.46%;
+  size-adjust: 87.71%;
+  ascent-override: 83.80%;
+  descent-override: 30.21%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+2000-206F, U+20A0-20C0, U+2113, U+2122, U+2191, U+2193, U+2212, U+2215, U+2C60-2C7F, U+A720-A7FF, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Newsreader Fallback Noto';
+  font-style: normal;
+  src: local('Noto Serif'), local('Noto Serif Regular'), local('NotoSerif-Regular'), local('NotoSerif');
+  size-adjust: 88.38%;
+  ascent-override: 83.16%;
+  descent-override: 29.98%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+2000-206F, U+20A0-20C0, U+2113, U+2122, U+2191, U+2193, U+2212, U+2215, U+2C60-2C7F, U+A720-A7FF, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Newsreader Fallback Noto';
+  font-style: italic;
+  src: local('Noto Serif Italic'), local('NotoSerif-Italic');
+  size-adjust: 85.04%;
+  ascent-override: 86.43%;
+  descent-override: 31.16%;
   line-gap-override: 0%;
   unicode-range: U+0000-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+2000-206F, U+20A0-20C0, U+2113, U+2122, U+2191, U+2193, U+2212, U+2215, U+2C60-2C7F, U+A720-A7FF, U+FEFF, U+FFFD;
 }
@@ -94,8 +116,8 @@
 
   /* ------------------------------------------------------------------ type families */
   --font-head: 'Sofia Sans Extra Condensed Variable', 'Sofia Fallback', 'Arial Narrow', sans-serif-condensed, sans-serif;
-  /* The text face swaps in late (it is not preloaded): until then Georgia stands in, cut to its size. */
-  --font-text: 'Newsreader Variable', 'Newsreader Fallback', Georgia, 'Times New Roman', serif;
+  /* Until the text face arrives, the device's own serif stands in, cut to its size. */
+  --font-text: 'Newsreader Variable', 'Newsreader Fallback', 'Newsreader Fallback Noto', Georgia, 'Times New Roman', serif;
   --font-data: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   /* ------------------------------------------------------------------ the modular scale (7 steps) */

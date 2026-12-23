@@ -179,8 +179,8 @@ export function strategiesFor(
   const amountUsd = Math.max(0, options.amountUsd ?? 0);
   const best = new Map<string, { strategy: Strategy; build: Build; start: SiteLeg }>();
   const offer = (slot: string, build: Build, start: SiteLeg, floor = 0) => {
+    if (!(build.netApr(amountUsd) > floor)) return;
     const strategy = build(amountUsd);
-    if (!(strategy.netApr > floor)) return;
     // A swap it needs cannot be made even for a small amount.
     if (strategy.swapLimitUsd !== null && strategy.swapLimitUsd < MIN_ROOM_USD) return;
     const current = best.get(slot);
@@ -191,13 +191,26 @@ export function strategiesFor(
     best.set(slot, { strategy, build, start });
   };
   const inApp = (protocol: SiteProtocol) => legs.filter((leg) => leg.protocol === protocol);
+  // The second app's side of a cross-loop does not depend on the first's: worked out once per pair of legs.
+  const backs = new Map<SiteLeg, Array<{ back: SiteLeg; position: PositionRisk }>>();
+  const backsOf = (second: SiteLeg) => {
+    let found = backs.get(second);
+    if (found === undefined) {
+      found = inApp(second.protocol).flatMap((back) => {
+        const position = positionFor(second, back, forLoans, level);
+        return position === null ? [] : [{ back, position }];
+      });
+      backs.set(second, found);
+    }
+    return found;
+  };
 
   for (const start of legs.filter((leg) => leg.coinType === coinType)) {
     const home = start.protocol;
     const plain = deposit(start);
     if (hasRoom(start)) offer(`deposit|${home}`, plain, start);
     // Borrowing adds risk: it has to beat simply leaving the coin where it starts.
-    const floor = Math.max(0, plain(amountUsd).netApr);
+    const floor = Math.max(0, plain.netApr(amountUsd));
 
     for (const debt of inApp(home)) {
       const looped = positionFor(start, debt, pairs, level);
@@ -209,9 +222,8 @@ export function strategiesFor(
         if (second.protocol === home || !samePrice(debt, second) || !hasRoom(second)) continue;
         offer(`relay|${home}|${second.protocol}`, relay(start, debt, position, second, book), start, floor);
 
-        for (const back of inApp(second.protocol)) {
-          const backPosition = positionFor(second, back, forLoans, level);
-          if (backPosition === null || !samePrice(back, start)) continue;
+        for (const { back, position: backPosition } of backsOf(second)) {
+          if (!samePrice(back, start)) continue;
           offer(
             `cross-loop|${home}|${second.protocol}`,
             crossLoop(start, debt, position, second, back, backPosition, book),
@@ -252,7 +264,7 @@ export function strategyAt(
  */
 export function netAprOf(id: string, rates: StrategyRates, level: Level, amountUsd = 0): number | null {
   const build = builderAt(id, rates, level);
-  return build === null ? null : build(Math.max(0, amountUsd)).netApr;
+  return build === null ? null : build.netApr(Math.max(0, amountUsd));
 }
 
 /** A strategy as a function of the amount, rebuilt from its id; `start` is the coin it begins with. */
@@ -299,14 +311,14 @@ const SIZE_STEP_FROM_USD = 100;
 function withSizeLimit(strategy: Strategy, build: Build, plain: Build, book: SwapBook): Strategy {
   const exit = exitLimitOf(strategy.swaps, book);
   const maxSizeUsd = sizeLimitOf(strategy, lowest(lowest(strategy.roomLimitUsd, strategy.swapLimitUsd), exit?.usd ?? null), build, plain);
-  const halfSizeApr = strategy.kind === 'deposit' || maxSizeUsd === null ? null : build(maxSizeUsd / 2).netApr;
+  const halfSizeApr = strategy.kind === 'deposit' || maxSizeUsd === null ? null : build.netApr(maxSizeUsd / 2);
   return { ...strategy, exit, maxSizeUsd, halfSizeApr };
 }
 
 /** The size limit alone; `room` is what the pools and the swaps take. */
 function sizeLimitOf(strategy: Strategy, room: number | null, build: Build, plain: Build): number | null {
   if (strategy.kind === 'deposit') return room;
-  const ahead = (amountUsd: number) => build(amountUsd).netApr - Math.max(0, plain(amountUsd).netApr);
+  const ahead = (amountUsd: number) => build.netApr(amountUsd) - Math.max(0, plain.netApr(amountUsd));
   const top = room ?? NO_ROOM_LIMIT_USD;
   if (!(ahead(0) > 0)) return 0;
   let low = 0;
@@ -417,7 +429,11 @@ function hasCollateralRoom(leg: SiteLeg): boolean {
 }
 
 /** A strategy as a function of the visitor's own money, in dollars. */
-type Build = (amountUsd: number) => Strategy;
+interface Build {
+  (amountUsd: number): Strategy;
+  /** Its `netApr` alone: a search for sizes asks for it many times and needs nothing else. */
+  netApr(amountUsd: number): number;
+}
 
 /** One pile of the strategy before rates are applied: which leg, which side, how big. */
 interface Part {
@@ -430,8 +446,14 @@ interface Part {
   borrowRoomUsd: number;
 }
 
+function buildOf(kind: StrategyKind, parts: Part[], risks: PositionRisk[], needs: SwapNeed[], book: SwapBook): Build {
+  return Object.assign((amountUsd: number) => assemble(kind, parts, risks, needs, book, amountUsd), {
+    netApr: (amountUsd: number) => netAprAt(parts, amountUsd),
+  });
+}
+
 function deposit(leg: SiteLeg): Build {
-  return (amountUsd) => assemble('deposit', [lent(leg, 1)], [], [], NO_SWAPS, amountUsd);
+  return buildOf('deposit', [lent(leg, 1)], [], [], NO_SWAPS);
 }
 
 /** Deposit, borrow against it, swap the loan back into the deposited coin, deposit again, to the limit. */
@@ -440,7 +462,7 @@ function loop(collateral: SiteLeg, debt: SiteLeg, position: PositionRisk, book: 
   const deposits = 1 / (1 - share);
   const parts = [pledged(collateral, deposits), owed(debt, deposits * share, position)];
   const swaps = swapsOf([debt, collateral, deposits * share]);
-  return (amountUsd) => assemble('loop', parts, [position], swaps, book, amountUsd);
+  return buildOf('loop', parts, [position], swaps, book);
 }
 
 /** Deposit, borrow against it, and lend the loan in another app that pays more for it. */
@@ -448,7 +470,7 @@ function relay(collateral: SiteLeg, debt: SiteLeg, position: PositionRisk, secon
   const share = position.marketShare;
   const parts = [pledged(collateral, 1), owed(debt, share, position), lent(second, share)];
   const swaps = swapsOf([debt, second, share]);
-  return (amountUsd) => assemble('relay', parts, [position], swaps, book, amountUsd);
+  return buildOf('relay', parts, [position], swaps, book);
 }
 
 /** A loop through two apps: what is borrowed in the first backs a loan in the second, which returns to the first. */
@@ -471,7 +493,7 @@ function crossLoop(
     owed(back, first * share * backShare, backPosition),
   ];
   const swaps = swapsOf([debt, second, first * share], [back, collateral, first * share * backShare]);
-  return (amountUsd) => assemble('cross-loop', parts, [position, backPosition], swaps, book, amountUsd);
+  return buildOf('cross-loop', parts, [position, backPosition], swaps, book);
 }
 
 /** A swap of one leg's coin into another's, as a multiple of own money. */
@@ -506,6 +528,41 @@ function owed(leg: SiteLeg, multiple: number, position: PositionRisk): Part {
   return { side: 'debt', leg, multiple, lent: false, borrowRoomUsd: position.borrowRoomUsd };
 }
 
+/**
+ * What one pile earns or costs a year, a fraction of it, once the whole strategy's money is in the
+ * pools. Multiples are dollars at market value; pools count in the app's dollars.
+ */
+function partRates(parts: Part[], part: Part, amountUsd: number): Pick<Holding, 'interestApr' | 'rewardApr' | 'tokenApr'> {
+  const { leg } = part;
+  let supplied = 0;
+  let borrowed = 0;
+  for (const other of parts) {
+    if (other.leg !== leg) continue;
+    const appUsd = (other.multiple * amountUsd) / valueOf(leg);
+    if (other.side === 'debt') borrowed += appUsd;
+    else if (other.lent) supplied += appUsd;
+  }
+  const at = legRatesAtSize(leg, supplied, borrowed);
+  // A staking token grows against its base coin wherever it is held, and a debt in it grows too.
+  const tokenApr = leg.tokenApr ?? 0;
+  if (part.side === 'debt') return { interestApr: at.borrowApr + tokenApr, rewardApr: at.borrowRewardApr, tokenApr };
+  return { interestApr: (part.lent ? at.supplyApr : 0) + tokenApr, rewardApr: part.lent ? at.supplyRewardApr : 0, tokenApr };
+}
+
+/** `netApr` of the strategy `parts` make up, summed as `assemble` does. */
+function netAprAt(parts: Part[], amountUsd: number): number {
+  let interestEarned = 0;
+  let interestPaid = 0;
+  let rewards = 0;
+  for (const part of parts) {
+    const { interestApr, rewardApr } = partRates(parts, part, amountUsd);
+    if (part.side === 'debt') interestPaid += part.multiple * interestApr;
+    else interestEarned += part.multiple * interestApr;
+    rewards += part.multiple * rewardApr;
+  }
+  return interestEarned + rewards - interestPaid;
+}
+
 function assemble(
   kind: StrategyKind,
   parts: Part[],
@@ -514,17 +571,6 @@ function assemble(
   book: SwapBook,
   amountUsd: number,
 ): Strategy {
-  // What the strategy adds to each pool, so the rates it gets can be worked out. Multiples are
-  // dollars at market value; pools count in the app's dollars.
-  const added = new Map<SiteLeg, { supplied: number; borrowed: number }>();
-  for (const part of parts) {
-    const entry = added.get(part.leg) ?? { supplied: 0, borrowed: 0 };
-    const appUsd = (part.multiple * amountUsd) / valueOf(part.leg);
-    if (part.side === 'debt') entry.borrowed += appUsd;
-    else if (part.lent) entry.supplied += appUsd;
-    added.set(part.leg, entry);
-  }
-
   let interestEarned = 0;
   let interestPaid = 0;
   let growthEarned = 0;
@@ -536,22 +582,13 @@ function assemble(
   const holdings: Holding[] = [];
   for (const part of parts) {
     const { leg, multiple } = part;
-    const extra = added.get(leg)!;
-    const at = legRatesAtSize(leg, extra.supplied, extra.borrowed);
-    // A staking token grows against its base coin wherever it is held, and a debt in it grows too.
-    const tokenApr = leg.tokenApr ?? 0;
-    let interestApr: number;
-    let rewardApr: number;
+    const { interestApr, rewardApr, tokenApr } = partRates(parts, part, amountUsd);
     if (part.side === 'debt') {
-      interestApr = at.borrowApr + tokenApr;
-      rewardApr = at.borrowRewardApr;
       interestPaid += multiple * interestApr;
       growthPaid += multiple * tokenApr;
       openCost += multiple * leg.borrowFee;
       roomLimitUsd = Math.min(roomLimitUsd, (part.borrowRoomUsd * valueOf(leg)) / multiple);
     } else {
-      interestApr = (part.lent ? at.supplyApr : 0) + tokenApr;
-      rewardApr = part.lent ? at.supplyRewardApr : 0;
       interestEarned += multiple * interestApr;
       growthEarned += multiple * tokenApr;
       leverage += multiple;

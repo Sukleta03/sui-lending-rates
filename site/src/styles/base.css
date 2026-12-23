@@ -305,16 +305,18 @@ html.is-theming *::after {
  * load choreography plays once and the page wipe takes over afterwards.
  * Every entrance below is a CSS animation that finishes on its own: no observer can strand it.
  */
+/* From 0.01, not 0: a browser does not count text first painted at 0 as shown, and dated the page's
+   main text (LCP) by its next repaint, seconds later. */
 @keyframes press-rise {
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translateY(var(--space-3));
   }
 }
 
 @keyframes press-fade {
   from {
-    opacity: 0;
+    opacity: 0.01;
   }
 }
 

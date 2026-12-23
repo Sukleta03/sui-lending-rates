@@ -11,8 +11,8 @@
  *   </Paper>
  */
 import '@fontsource-variable/sofia-sans-extra-condensed/wght.css';
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/newsreader/wght.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '@fontsource/ibm-plex-mono/600.css';
@@ -21,6 +21,7 @@ import '../styles/base.css';
 import headFont from '@fontsource-variable/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-wght-normal.woff2?url';
 import dataFont from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 import dataFontStrong from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2?url';
+import textFont from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 import { ClientRouter } from 'astro:transitions';
 import Colophon from '../components/Colophon.astro';
 import Defs from '../components/Defs.astro';
@@ -57,10 +58,10 @@ const { title, description, index = true, data = [], section, rates, front = fal
 providePageRates(rates);
 const epoch = buildTimeEpoch();
 // Preloaded: only the small files the first screen needs (the heads and figures, the data face in
-// both its weights: the strong one carries the labels and figures, and swapping it in moved them).
-// Newsreader (273 KB, text) loads from its stylesheet and swaps in; preloading it held back the
-// render-blocking CSS on slow links.
-const fonts = [headFont, dataFont, dataFontStrong];
+// both its weights: the strong one carries the labels and figures, and swapping it in moved them,
+// and the roman text). The files with Newsreader's optical sizes are over twice as heavy (273 KB
+// for the pair) and came seconds late on a phone, so the ones with weights alone are served.
+const fonts = [headFont, dataFont, dataFontStrong, textFont];
 ---
 
 <!doctype html>

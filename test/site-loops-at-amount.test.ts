@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { netAprOf, strategiesFor } from '../src/site/loops.ts';
 import { closeSwapCostOf } from '../src/site/swap-costs.ts';
 import type { SiteRates } from '../src/site/types.ts';
 import { noteMarkets } from '../site/src/core/data/apps.ts';
@@ -23,6 +24,13 @@ describe('the loops at an amount', () => {
     const left = loopsOf(groupById('stable')!, full);
     expect(left.some((loop) => loop.id === 'loop:scallop.USDC:scallop.USDT')).toBe(false);
     expect(left.every((loop) => loop.maxSizeUsd === null || loop.maxSizeUsd >= 1_000)).toBe(true);
+  });
+
+  it('works out the rate alone to the same figure as the whole strategy, at any size', () => {
+    const starts = [...new Set(rates.legs.map((leg) => leg.coinType))];
+    const all = starts.flatMap((coinType) => strategiesFor(coinType, rates, 1, { everyPair: true }));
+    expect(new Set(all.map((strategy) => strategy.kind))).toEqual(new Set(['deposit', 'loop', 'relay', 'cross-loop']));
+    for (const { id } of all) for (const usd of [0, 1_000, 250_000]) expect(netAprOf(id, rates, 1, usd)).toBe(strategyAt(id, rates, 1, usd)!.netApr);
   });
 
   it('opens the calculator with an amount no larger than the one asked for', () => {

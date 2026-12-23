@@ -41,7 +41,16 @@ export const NO_SWAPS: SwapBook = () => undefined;
  * a typical cost and with no limit. A coin quoted only against such a coin is not judged by it.
  */
 export function swapBookOf(rates: StrategyRates): SwapBook {
-  const swaps = rates.swaps ?? [];
+  if (rates.swaps === undefined) return NO_SWAPS;
+  let book = books.get(rates.swaps);
+  if (book === undefined) books.set(rates.swaps, (book = bookOf(rates.swaps)));
+  return book;
+}
+
+/** The book of each list of quotes: a list is read once, however many loops ask. */
+const books = new WeakMap<SiteSwap[], SwapBook>();
+
+function bookOf(swaps: SiteSwap[]): SwapBook {
   const byPair = new Map(swaps.map((swap) => [`${swap.fromCoinType}>${swap.toCoinType}`, swap]));
   // An Ember share's own way in or out is no route for its other swaps.
   const onDex = (swap: SiteSwap) => (swap.via === undefined ? swap.costs : (swap.dex?.costs ?? [])).length > 0;

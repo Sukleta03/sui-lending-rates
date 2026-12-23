@@ -16,9 +16,12 @@ export interface HistoryPoint {
  */
 export function historyOf(id: string, rates: Pick<SiteRates, 'legs' | 'pairs'>, history: SiteHistory, level: number): HistoryPoint[] {
   const points: HistoryPoint[] = [];
+  // Only the legs the strategy names ("loop:navi.USDC:navi.USDT"): the others change nothing in it.
+  const named = new Set(id.split(':').slice(1));
+  const own = rates.legs.filter((leg) => named.has(`${leg.protocol}.${leg.symbol}`));
   history.days.forEach((day, i) => {
     const legs: SiteLeg[] = [];
-    for (const leg of rates.legs) {
+    for (const leg of own) {
       const row = history.legs[`${leg.protocol}|${leg.coinType}`]?.[i];
       if (row == null) continue;
       legs.push({ ...leg, supplyApr: row[0], supplyRewardApr: row[1], borrowApr: row[2], borrowRewardApr: row[3], tokenApr: row[4] });

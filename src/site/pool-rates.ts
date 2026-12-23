@@ -1,4 +1,5 @@
 import { borrowAprAt, supplyAprAt } from '../math/rates.ts';
+import type { RateModel } from '../model.ts';
 import type { SiteLeg, SiteOffer, SitePool } from './types.ts';
 
 /**
@@ -27,14 +28,15 @@ export function legRatesAtSize(leg: SiteLeg, suppliedUsd: number, borrowedUsd: n
   };
   const pool = leg.pool;
   if (pool === undefined || (suppliedUsd <= 0 && borrowedUsd <= 0)) return today;
-  const before = curveRates(pool, pool.suppliedUsd, pool.borrowedUsd);
+  const before = ratesNow(pool);
   const after = curveRates(pool, pool.suppliedUsd + suppliedUsd, pool.borrowedUsd + borrowedUsd);
   const shared = (apr: number, base: number, added: number) => (added > 0 && base + added > 0 ? (apr * base) / (base + added) : apr);
   // Program by program where some are shared by fewer dollars than the pool holds (Scallop's
   // staked deposits and debts): a new dollar takes a larger part of a smaller pot.
   const rewardsOf = (side: 'supply' | 'borrow', counted: number, poolUsd: number, added: number) => {
+    if (added <= 0) return counted;
     const programs = (leg.rewards ?? []).filter((reward) => reward.side === side);
-    if (added <= 0 || !programs.some((reward) => reward.sharedByUsd !== undefined)) return shared(counted, poolUsd, added);
+    if (!programs.some((reward) => reward.sharedByUsd !== undefined)) return shared(counted, poolUsd, added);
     return programs.reduce((sum, reward) => sum + shared(reward.countedApr ?? 0, reward.sharedByUsd ?? poolUsd, added), 0);
   };
   return {
@@ -67,10 +69,31 @@ export function offerAtSize(leg: SiteLeg, offer: SiteOffer, usd: number): SiteOf
   };
 }
 
-function curveRates(pool: SitePool, suppliedUsd: number, borrowedUsd: number): { supplyApr: number; borrowApr: number } {
+type CurveRates = Pick<LegRates, 'supplyApr' | 'borrowApr'>;
+
+/** The curve of each pool as a rate model, and the rates it gives now: a search for loops asks thousands of times. */
+const models = new WeakMap<SitePool, RateModel>();
+const nowRates = new WeakMap<SitePool, CurveRates>();
+
+function modelOf(pool: SitePool): RateModel {
+  let model = models.get(pool);
+  if (model === undefined) {
+    model = { points: pool.curve.map(([at, borrowApr]) => ({ utilization: at, borrowApr })), reserveFactor: pool.reserveFactor };
+    models.set(pool, model);
+  }
+  return model;
+}
+
+function ratesNow(pool: SitePool): CurveRates {
+  let rates = nowRates.get(pool);
+  if (rates === undefined) nowRates.set(pool, (rates = curveRates(pool, pool.suppliedUsd, pool.borrowedUsd)));
+  return rates;
+}
+
+function curveRates(pool: SitePool, suppliedUsd: number, borrowedUsd: number): CurveRates {
   // A pool without a curve neither pays nor costs anything here.
   if (pool.curve.length === 0) return { supplyApr: 0, borrowApr: 0 };
   const utilization = suppliedUsd > 0 ? Math.min(1, Math.max(0, borrowedUsd / suppliedUsd)) : 0;
-  const model = { points: pool.curve.map(([at, borrowApr]) => ({ utilization: at, borrowApr })), reserveFactor: pool.reserveFactor };
+  const model = modelOf(pool);
   return { borrowApr: borrowAprAt(model, utilization), supplyApr: supplyAprAt(model, utilization) };
 }
