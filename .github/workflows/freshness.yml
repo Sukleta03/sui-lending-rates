@@ -1,0 +1,48 @@
+# Checks from outside that the live site is still being updated: the rates every few minutes, the
+# pages every three hours. A failed run is what GitHub mails about. It needs no secrets.
+name: Freshness
+
+on:
+  schedule:
+    - cron: '37 */3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  live:
+    if: github.repository == 'Sukleta03/sui-lending-rates'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: The rates and the pages are fresh
+        shell: node {0}
+        run: |
+          const SITE = 'https://suiaprcompass.com';
+          const TRIES = 3;
+          const minutesOld = (at) => Math.round((Date.now() - at) / 60_000);
+          const get = async (path) => {
+            const response = await fetch(SITE + path, { signal: AbortSignal.timeout(20_000) });
+            if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+            return response.text();
+          };
+          const check = async () => {
+            const rates = minutesOld(JSON.parse(await get('/rates.json')).updatedAtMs);
+            const pages = minutesOld(Date.parse(/"dateModified":"([^"]+)"/.exec(await get('/'))?.[1] ?? ''));
+            console.log(`rates: ${rates} min old, pages: ${pages} min old`);
+            // Written so that a time that cannot be read fails too.
+            if (!(rates <= 40)) throw new Error(`rates.json is ${rates} minutes old`);
+            if (!(pages <= 8 * 60)) throw new Error(`the pages are ${pages} minutes old`);
+          };
+          const run = async () => {
+            for (let tries = 1; ; tries++) {
+              try {
+                return await check();
+              } catch (error) {
+                console.log(`try ${tries}: ${error.message}`);
+                if (tries === TRIES) process.exit(1);
+                await new Promise((resolve) => setTimeout(resolve, 90_000));
+              }
+            }
+          };
+          run();

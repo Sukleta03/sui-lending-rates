@@ -161,3 +161,9 @@ A check: `git grep -nE "suiaprcompass|suklieta|sui-apr-compass|Sui APR Compass"`
 
 `SITE_URL` also controls indexing: a build without it asks search engines to stay away
 ([site.md](site.md#search-engines-and-answer-engines)).
+
+## Watching the live site
+
+`.github/workflows/freshness.yml` asks the live site every three hours, from GitHub, how old its
+rates and pages are, and fails when the rates are over 40 minutes old or the pages over 8 hours.
+GitHub mails about a failed run. It only runs in this repository; a fork changes the address in it.
