@@ -122,6 +122,8 @@ export interface SiteSwap {
   paidAtOnce?: number;
   /** With 'atomic': the smallest sale it takes, in dollars. */
   minUsd?: number;
+  /** With 'atomic': dollars the reserve can pay at once for every share it buys, together. */
+  reserveUsd?: number;
   /** With `via`: what a DEX gives for the same swap, where it was quoted. */
   dex?: Pick<SiteSwap, 'costs' | 'noRouteUsd'>;
 }

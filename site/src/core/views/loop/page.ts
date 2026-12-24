@@ -11,7 +11,7 @@ import { familyBest, isLoopId, type Crumb, loopCrumbs, type RelatedLoop } from '
 import { LOOP_COPY } from './copy.ts';
 import { type BuiltHistory, DEFAULT_HISTORY_RANGE, type HistorySectionView, historyCaveat, historySection, joinNotes, readySection, type PastAverage } from './history.ts';
 import { type LoopHeadView, loopHead, type LoopTile, loopTiles, loopAsOf, sizeLimitKind, type DiagramView, loopDiagram } from './overview.ts';
-import { type PositionView, paybackCaution, positionView, levelForSlider } from './position.ts';
+import { type PositionView, levelForSlider, openingLevel, paybackCaution, positionView } from './position.ts';
 
 /**
  * The page of one loop as a whole: where the result comes from, its bonus programs, the facts to read
@@ -37,7 +37,7 @@ export interface ResultPart {
 
 /** The yearly result split into what is earned and what is paid, on one scale. */
 export interface ResultPartsView {
-  /** The heading: "Where the 47.59% comes from". */
+  /** The heading: "Where the 47.59% at ×3.12 comes from"; no leverage for the plain deposit. */
   heading: string;
   /** The parts larger than 0.005%, earned first. */
   parts: ResultPart[];
@@ -74,7 +74,7 @@ export function resultParts(loop: Strategy): ResultPartsView {
   const rows = all.map((row, i) => ({ ...row, shown: rounded[i]! })).filter((row) => Math.abs(row.shown) >= 0.00005);
   const scale = Math.max(loop.interestEarned + Math.max(0, loop.rewards), loop.interestPaid, 0.0001);
   return {
-    heading: `Where the ${percent(loop.netApr)}% comes from`,
+    heading: `Where the ${percent(loop.netApr)}%${loop.leverage > 1.005 ? ` at ×${loop.leverage.toFixed(2)}` : ''} comes from`,
     parts: rows.map(({ shown, ...row }) => ({
       ...row,
       text: `${shown < 0 ? '−' : '+'}${percent(Math.abs(shown))}%`,
@@ -209,7 +209,9 @@ export function sizeLimitText(loop: Strategy): string {
       ? `The way out sets this limit: above it ${back} finds no route that keeps the price, so you could not leave in one go.`
       : `The way out sets this limit: above it ${back} is larger than any size we price (${upToUsd(swap.limitUsd)}), so we do not know what leaving costs.`;
   }
-  return 'Above that your own deposits and loans move the rates so far that a plain deposit pays more.';
+  return loop.costsCounted
+    ? 'Above that your own deposits and loans move the rates so far that, with opening and closing paid, a plain deposit brings more in the first year.'
+    : 'Above that your own deposits and loans move the rates so far that a plain deposit pays more. Opening and closing are left out here: they cost more than this loop gains on the deposit in its first year.';
 }
 
 /** The size note at the end of the notes; `null` when the loop has no size limit at this leverage. */
@@ -229,7 +231,7 @@ export function sizeNote(base: Strategy | null): string | null {
     base.halfSizeApr === null
       ? ''
       : beats
-        ? ` With that much it pays the same as the deposit; with ${half}, it pays ${percent(base.halfSizeApr)}%.`
+        ? ` With that much ${base.costsCounted ? 'the first year brings the same as the deposit, opening and closing paid' : 'it pays the same as the deposit'}; with ${half}, it pays ${percent(base.halfSizeApr)}% a year.`
         : ` With ${half}, it pays ${percent(base.halfSizeApr)}%.`;
   return `${beats ? `Beats a plain deposit for ${upTo}` : `Works for ${upTo}`}.${pays} ${sizeLimitText(base)}`;
 }
@@ -344,11 +346,13 @@ export interface LoopModels {
 }
 
 /**
- * The strategies of a page: `level` 1 is the highest leverage the apps allow; `typed` is `null`
+ * The strategies of a page: `level` 1 is the highest leverage the apps allow, `null` the one the
+ * calculator opens at (`openingLevel`); `typed` is `null`
  * until the visitor types, then the field holds about $1,000 in the loop's first coin.
  */
-export function loopModels(id: string | null, rates: SiteRates, level: number, typed: string | null, refusals = 0): LoopModels {
+export function loopModels(id: string | null, rates: SiteRates, picked: number | null, typed: string | null, refusals = 0): LoopModels {
   const top = id ? listedLoop(id, rates) : null;
+  const level = picked ?? (top ? openingLevel(top) : 1);
   const amountText = typed ?? (top ? startingAmount(priceOf(top.holdings[0]!, rates)) : '1000');
   const amount = amountOf(amountText);
   const ownUsd = top ? amount * priceOf(top.holdings[0]!, rates) : 0;
@@ -433,13 +437,13 @@ export function startingPositionView(view: LoopReadyView, rates: SiteRates): Loo
 
 /**
  * The history section shown: the view's own, or, until the browser's history arrives (and when it
- * could not be loaded), the one of `built` (worked out at build time at the highest leverage) while the
- * leverage is the highest.
+ * could not be loaded), the one of `built` (worked out at build time at the leverage the page opens at)
+ * while the leverage is that.
  */
 export function builtHistoryView(view: LoopReadyView, built: BuiltHistory | null, range: number): HistorySectionView {
   const live = view.history;
   const { leverage } = view.position;
-  if (live.state === 'ready' || !built || built.points.length < 2 || leverage.fill < 0.9999) return live;
+  if (live.state === 'ready' || !built || built.points.length < 2 || Math.abs(leverage.value - leverage.opening) > 0.005) return live;
   const points: HistoryPoint[] = built.points.map(([atMs, netApr]) => ({ atMs, netApr }));
   return readySection(live.heading, live.hint, points, range, joinNotes(built.stopped, live.caveat));
 }

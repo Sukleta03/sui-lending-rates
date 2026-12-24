@@ -146,6 +146,32 @@ describe('strategies with quoted swaps', () => {
       expect(loop.maxSizeUsd).toBeCloseTo(30_000 / debt, 6);
     });
 
+    it('adds up the sales to the one reserve of Ember Atomic', () => {
+      const [EEARN, PPLUS] = ['0xc::eearn::EEARN', '0xc::pplus::PPLUS'];
+      const sale = (coinType: string, reserveUsd?: number): SiteSwap => ({
+        ...swap([[1_000, 0.002], [577_000, 0.003]], 600_000),
+        fromCoinType: coinType,
+        toCoinType: USDC,
+        ...(reserveUsd === undefined ? {} : { via: 'atomic' as const, reserveUsd }),
+      });
+      const step = (toCoinType: string, toSymbol: string, multiple: number) => ({ fromCoinType: USDC, fromSymbol: 'USDC', toCoinType, toSymbol, multiple, cost: null, limitUsd: null, routeEnds: false });
+      const steps = [step(EEARN, 'eEARN', 2), step(PPLUS, 'PPLUS', 1.6)];
+      const bookOf = (swaps: SiteSwap[]) => swapBookOf({ legs: [], pairs: [], swaps });
+      // Each sale alone would fit up to $288,500 of own money.
+      expect(exitLimitOf(steps, bookOf([sale(EEARN, 720_000), sale(PPLUS, 720_000)]))).toEqual({
+        usd: 720_000 / 3.6,
+        reason: 'route',
+        swap: { fromSymbol: 'eEARN and PPLUS', toSymbol: 'USDC', limitUsd: 720_000, via: 'atomic' },
+      });
+      expect(exitLimitOf(steps, bookOf([sale(EEARN, 720_000), sale(PPLUS)]))!.usd).toBe(577_000 / 2);
+      // One share sold twice is one sale to that share's own limit.
+      const twice = [step(EEARN, 'eEARN', 2), { ...step(EEARN, 'eEARN', 1.6), fromCoinType: USDT }];
+      const toUsdt = { ...sale(EEARN, 720_000), toCoinType: USDT };
+      expect(exitLimitOf(twice, bookOf([sale(EEARN, 720_000), toUsdt]))).toMatchObject({ usd: 577_000 / 3.6, swap: { fromSymbol: 'eEARN', limitUsd: 577_000 } });
+      // A reserve larger than both sales together leaves the limit to each sale's own.
+      expect(exitLimitOf(steps, bookOf([sale(EEARN, 5_000_000), sale(PPLUS, 5_000_000)]))!.usd).toBe(577_000 / 2);
+    });
+
     it('knows no limit without a quote back', () => {
       const loop = loopOf([into])!;
       expect(loop.exit).toBeNull();

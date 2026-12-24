@@ -8,7 +8,7 @@ import { SMALLEST_SHOWN_APR } from '../src/site/thresholds.ts';
 import { upToUsd } from '../src/site/format.ts';
 import type { Strategy } from '../src/site/loops.ts';
 import type { SiteHistory, SiteRates } from '../src/site/types.ts';
-import { allLoops, hrefOfLoop, strategyAt, titleOf, loopAppsText } from '../site/src/core/data/strategy.ts';
+import { allLoops, healthOf, hrefOfLoop, strategyAt, titleOf, loopAppsText } from '../site/src/core/data/strategy.ts';
 import {
   builtPageOf,
   isLoopId,
@@ -24,7 +24,7 @@ import { historyCaveat, historySection, historyStopped } from '../site/src/core/
 import { loopAsOf, loopHead, loopTiles, sizeLimitKind } from '../site/src/core/views/loop/overview.ts';
 import { builtHistoryView, loopModels, loopPageView, notesAt, resultParts, sizeNote } from '../site/src/core/views/loop/page.ts';
 import { AMOUNT_LIMIT_NOTE, nextAmount } from '../site/src/core/data/amount-field.ts';
-import { levelForSlider, loopRule, paybackCaution } from '../site/src/core/views/loop/position.ts';
+import { levelAsked, levelForSlider, loopRule, openingLevel, paybackCaution } from '../site/src/core/views/loop/position.ts';
 import { DESCRIPTION_MAX, TITLE_MOST } from '../site/src/core/data/seo.ts';
 
 const rates = JSON.parse(readFileSync(resolve(__dirname, '../site/public/rates.json'), 'utf8')) as SiteRates;
@@ -133,7 +133,7 @@ describe('the history of a loop with a bonus paid off the chain', () => {
     const id = loops[0]!.id;
     const built = { average: null, points: points.map(({ atMs, netApr }): [number, number] => [atMs, netApr]), stopped: 'The record stops.' };
     for (const history of [undefined, null]) {
-      const view = loopPageView(loopModels(id, rates, 1, null), { id, rates, history, past: [], range: 180, nowMs: null });
+      const view = loopPageView(loopModels(id, rates, null, null), { id, rates, history, past: [], range: 180, nowMs: null });
       if (view.status !== 'ready') throw new Error('the loop is there');
       expect(view.history.state).toBe(history === null ? 'failed' : 'loading');
       const shown = builtHistoryView(view, built, 180);
@@ -323,7 +323,7 @@ describe('the size limit', () => {
     for (const loop of [byDeposit!, byRoom!]) {
       const [apr, size] = [`${(loop.halfSizeApr! * 100).toFixed(2)}%`, upToUsd(loop.maxSizeUsd! / 2)];
       expect(loopTiles(loop, rates)[3]!.note).toBe(`${apr} at ${size}`);
-      expect(sizeNote(loop)).toContain(`ith half of that, ${size}, it pays ${apr}.`);
+      expect(sizeNote(loop)).toContain(`ith half of that, ${size}, it pays ${apr}`);
     }
   });
 
@@ -338,6 +338,45 @@ describe('the size limit', () => {
     expect(sizeNote(exit('cost'))).toContain('cost over 1% of your money more');
     expect(loopTiles(exit('route'), rates)[3]!.label).toBe('Fits up to');
     expect(datedText(loopAsOf(exit('route'), rates))).toMatch(/and it can be closed again with up to \$50K of your own money\.$/);
+  });
+});
+
+describe('the leverage the calculator opens at', () => {
+  const opened = (id: string, picked: number | null) => {
+    const view = loopPageView(loopModels(id, rates, picked, null), { id, rates, history: undefined, past: [], range: 180, nowMs: null });
+    if (view.status !== 'ready') throw new Error(id);
+    return view.position;
+  };
+
+  it('is a health factor of 1.25, or the highest leverage where that is as calm', () => {
+    let below = 0;
+    for (const loop of loops) {
+      const position = opened(loop.id, null);
+      expect(position.leverage.value, loop.id).toBe(position.leverage.opening);
+      expect(position.health.tone, loop.id).toBe('calm');
+      if (healthOf(loop) >= 1.25) {
+        expect(position.leverage.value).toBe(position.leverage.max);
+        expect(position.leverage.note).toBeNull();
+        continue;
+      }
+      below++;
+      expect(healthOf(strategyAt(loop.id, rates, openingLevel(loop))!), loop.id).toBeCloseTo(1.25, 6);
+      expect(position.leverage.note).toMatch(/^Set to a health factor of 1\.25, not to the most this loop takes, ×/);
+      // Picked by hand, the highest leverage is still there, with nothing said under it.
+      expect(opened(loop.id, 1).leverage).toMatchObject({ value: position.leverage.max, note: null });
+    }
+    expect(below).toBeGreaterThan(10);
+  });
+
+  it('is what a link to it opens too, and other links open what they ask for', () => {
+    for (const loop of loops) {
+      const { opening, max } = opened(loop.id, null).leverage;
+      expect(levelAsked(loop.id, rates, loop, Number(opening.toFixed(2))), loop.id).toBeNull();
+      if (opening === max) continue;
+      expect(levelAsked(loop.id, rates, loop, max + 1)).toBe(1);
+      const between = Number(((opening + max) / 2).toFixed(2));
+      if (between - opening > 0.01) expect(strategyAt(loop.id, rates, levelAsked(loop.id, rates, loop, between)!)!.leverage, loop.id).toBeCloseTo(between, 2);
+    }
   });
 });
 

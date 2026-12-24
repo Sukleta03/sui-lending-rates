@@ -1,5 +1,5 @@
 import type { Strategy, StrategyRates, StrategySwap } from './loops.ts';
-import { MAX_EXIT_COST } from './thresholds.ts';
+import { MAX_EXIT_COST, UNQUOTED_SWAP_COST } from './thresholds.ts';
 import type { SiteSwap } from './types.ts';
 
 /**
@@ -11,7 +11,7 @@ import type { SiteSwap } from './types.ts';
 export interface CloseCost {
   /** As a fraction of own money. 0 when it makes no swap; `null` when a swap back has no quote. */
   cost: number | null;
-  /** True when a swap back is larger than any route found for it: no single swap takes it. */
+  /** True when a swap back is larger than any route found for it, or the sales to Ember Atomic are together more than its reserve pays. */
   overLimit: boolean;
 }
 
@@ -98,7 +98,8 @@ export function swapCostAt(swap: SiteSwap, usd: number): number | null {
 export function closeSwapCostOf(strategy: Strategy, rates: StrategyRates, dexOnly = false): CloseCost {
   const book = swapBookOf(rates);
   let total: number | null = 0;
-  let overLimit = false;
+  const reserve = dexOnly ? null : sharedReserveOf(strategy.swaps, book);
+  let overLimit = reserve !== null && strategy.amountUsd > reserve.usd;
   for (const swap of strategy.swaps) {
     const quote = book(swap.toCoinType, swap.fromCoinType);
     const back = dexOnly && quote?.via !== undefined ? quote.dex && { ...quote, ...quote.dex } : quote;
@@ -112,9 +113,47 @@ export function closeSwapCostOf(strategy: Strategy, rates: StrategyRates, dexOnl
 }
 
 /**
+ * The most own money with which every sale to Ember Atomic a strategy closes by still goes through:
+ * all of them are paid out of one reserve, and the sales of one share are together one sale to the
+ * limits of that share. `null` with fewer than two such sales (one alone is held by its own quotes).
+ */
+function sharedReserveOf(swaps: StrategySwap[], book: SwapBook): ExitLimit | null {
+  const sales = swaps.flatMap((swap) => {
+    const quote = book(swap.toCoinType, swap.fromCoinType);
+    return quote?.via === 'atomic' && quote.reserveUsd !== undefined && swap.multiple > 0 ? [{ swap, quote, reserveUsd: quote.reserveUsd }] : [];
+  });
+  if (sales.length < 2) return null;
+  const limitOf = (together: typeof sales, limitUsd: number): ExitLimit => ({
+    usd: limitUsd / together.reduce((sum, { swap }) => sum + swap.multiple, 0),
+    reason: 'route',
+    swap: { fromSymbol: [...new Set(together.map(({ swap }) => swap.toSymbol))].join(' and '), toSymbol: together[0]!.swap.fromSymbol, limitUsd, via: 'atomic' },
+  });
+  const limits = [limitOf(sales, Math.min(...sales.map((sale) => sale.reserveUsd)))];
+  for (const share of new Set(sales.map(({ swap }) => swap.toCoinType))) {
+    const ofShare = sales.filter(({ swap }) => swap.toCoinType === share);
+    const own = Math.min(...ofShare.map(({ quote }) => swapLimitOf(quote) ?? Infinity));
+    if (ofShare.length > 1 && Number.isFinite(own)) limits.push(limitOf(ofShare, own));
+  }
+  return limits.reduce((least, limit) => (limit.usd < least.usd ? limit : least));
+}
+
+/**
+ * What opening and closing a strategy's swaps costs with `usd` dollars of own money, as a fraction of
+ * it; a swap without a quote is counted at `UNQUOTED_SWAP_COST`.
+ */
+export function roundTripCost(swaps: StrategySwap[], book: SwapBook, usd: number): number {
+  const costOf = (from: string, to: string, swapped: number) => {
+    const quote = book(from, to);
+    return (quote === undefined ? null : swapCostAt(quote, swapped)) ?? UNQUOTED_SWAP_COST;
+  };
+  return swaps.reduce((sum, { fromCoinType, toCoinType, multiple }) => sum + multiple * (costOf(fromCoinType, toCoinType, multiple * usd) + costOf(toCoinType, fromCoinType, multiple * usd)), 0);
+}
+
+/**
  * The most own money a strategy that makes `swaps` can be closed with, its swaps made back in one go
- * each: the smallest size at which one finds no route (or is larger than any size quoted), or at
- * which together they cost `MAX_EXIT_COST` of own money more than for a small position. That is
+ * each: the smallest size at which one finds no route (or is larger than any size quoted), at which
+ * the sales to Ember Atomic are together more than it takes (`sharedReserveOf`), or at which together
+ * they cost `MAX_EXIT_COST` of own money more than for a small position. That is
  * measured from the small position's cost: a coin that is dear to sell at any size (eEARN on a DEX)
  * is no matter of size. `null`: no swap back is quoted, or there is none.
  */
@@ -123,7 +162,7 @@ export function exitLimitOf(swaps: StrategySwap[], book: SwapBook): ExitLimit | 
     const quote = book(swap.toCoinType, swap.fromCoinType);
     return quote === undefined || !(swap.multiple > 0) ? [] : [{ swap, quote }];
   });
-  let limit: ExitLimit | null = null;
+  let limit = sharedReserveOf(swaps, book);
   for (const { swap, quote } of backs) {
     const limitUsd = swapLimitOf(quote);
     if (limitUsd === null || (limit !== null && limitUsd / swap.multiple >= limit.usd)) continue;

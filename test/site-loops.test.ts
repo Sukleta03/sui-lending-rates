@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { positionFor, strategiesFor, strategyAt, type Strategy } from '../src/site/loops.ts';
 import { legRatesAtSize } from '../src/site/pool-rates.ts';
+import { UNQUOTED_SWAP_COST } from '../src/site/thresholds.ts';
 import type { SiteLeg, SitePair, SitePool, SiteRates } from '../src/site/types.ts';
 
 const USDC = '0xa::usdc::USDC';
@@ -407,18 +408,32 @@ describe('rates at a size', () => {
     // Without pool data USDT's rate stays put, so only the USDC deposits dilute the pool.
     const limit = small.maxSizeUsd!;
     expect(limit).toBeGreaterThan(0);
+    expect(small.costsCounted).toBe(true);
     // The rates give out well before the USDT left to borrow does.
     expect(small.roomLimitUsd!).toBeGreaterThan(limit);
     const at = (amountUsd: number) => strategyAt('loop:navi.USDC:navi.USDT', file, 1, amountUsd)!.netApr;
     const plain = (amountUsd: number) => strategyAt('deposit:navi.USDC', file, 1, amountUsd)!.netApr;
-    expect(at(limit * 0.99)).toBeGreaterThan(plain(limit * 0.99));
-    expect(at(limit * 1.01)).toBeLessThan(plain(limit * 1.01));
+    // The first year, with the swap there and back (unquoted: 0.05% each) and the borrow fee paid.
+    const costs = small.borrowFeeCost + 2 * UNQUOTED_SWAP_COST * small.swaps[0]!.multiple;
+    expect(at(limit * 0.99) - costs).toBeGreaterThan(plain(limit * 0.99));
+    expect(at(limit * 1.01) - costs).toBeLessThan(plain(limit * 1.01));
     // Next to the limit: what half of it pays.
     expect(small.halfSizeApr).toBeCloseTo(at(limit / 2), 6);
     expect(small.halfSizeApr!).toBeGreaterThan(at(limit));
     // The same limit comes with the strategy from the list.
     const listed = strategiesFor(USDC, file, 1).find((strategy) => strategy.kind === 'loop')!;
     expect(listed.maxSizeUsd).toBeCloseTo(limit, 0);
+  });
+
+  it('holds a loop that does not earn its costs back in a year to the yearly rates alone', () => {
+    const dear = { fromCoinType: USDC, toCoinType: USDT, costs: [[1_000, 0.05], [10_000_000, 0.05]] as [number, number][], noRouteUsd: null, quotedAtMs: 0 };
+    const back = { ...dear, fromCoinType: USDT, toCoinType: USDC };
+    const file = { ...rates([pooled(), usdt({ borrowApr: 0.03, borrowRoomUsd: 10_000_000 })]), swaps: [back, dear] };
+    const loop = strategyAt('loop:navi.USDC:navi.USDT', file, 1)!;
+    const plain = strategyAt('deposit:navi.USDC', file, 1)!;
+    expect(loop.netApr).toBeGreaterThan(plain.netApr);
+    expect(loop.costsCounted).toBe(false);
+    expect(loop.maxSizeUsd!).toBeGreaterThan(0);
   });
 });
 

@@ -34,7 +34,7 @@ import '../Type.css';
 /** Design words of the chart. */
 const RATE_HISTORY_WORDS = {
   title: (symbol: ReactNode) => <>How the {symbol} rates moved</>,
-  hint: `${RATE_LINE_AVERAGE_DAYS}-day average of the daily rate, last ${RATE_HISTORY_DAYS} days: interest and bonus rewards, read at the end of each epoch`,
+  hint: `${RATE_LINE_AVERAGE_DAYS}-day average of the daily rate, last ${RATE_HISTORY_DAYS} days: interest, bonus rewards and the coin's own price growth if it has any, read at the end of each epoch`,
   /** Added to the hint when an app's bonus is paid off the chain and has no daily record. */
   offRecord: (names: string) => `. Interest only for ${names}: a bonus paid off the chain has no daily record`,
   /** Ends the hint: which app is in blue. */

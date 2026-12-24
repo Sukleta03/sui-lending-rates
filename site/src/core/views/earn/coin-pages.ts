@@ -157,14 +157,14 @@ function answerOf(coin: SiteCoin, name: string, rows: CoinOfferRowView[], appCou
 }
 
 /**
- * For a staking token: its own yield is not in the table, which holds what the apps pay, but it is
- * in the history chart and in the loops. Nothing for other coins, or while it is not measured.
+ * For a staking token: whose the price growth in the table is. Nothing for other coins, or while it
+ * is not measured.
  */
 function stakingNotes(rates: SiteRates, coin: SiteCoin): string[] {
   const own = coin.kind === 'staked-sui' ? rates.legs.find((leg) => leg.coinType === coin.coinType)?.tokenApr : undefined;
   if (own === undefined || own < SMALLEST_SHOWN_APR) return [];
   return [
-    `The table shows what the apps pay. ${coin.symbol} also grows against SUI by about ${percent(own)}% a year from staking, wherever you hold it: the chart of past rates and the loops include that.`,
+    `The price growth is ${coin.symbol}'s own: about ${percent(own)}% a year against SUI from staking, wherever you hold it. The app pays the rest.`,
   ];
 }
 

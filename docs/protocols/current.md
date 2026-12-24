@@ -15,8 +15,12 @@ contract's bytecode.
 
 ## Prices
 
-- XOracle keeps the last recorded price, which may be old. A price older than 24 hours is not
-  trusted, so the coin is not listed and takes no part in rewards.
+- XOracle keeps the last recorded price, which may be old: it is set by the transactions that use
+  the market. A price older than 24 hours is not trusted, so the coin is not listed and takes no
+  part in rewards.
+- A dollar token that grows slowly (eEARN, sUSN) stays listed on a price up to 7 days old while that
+  agrees within 2% with the token's own rate (`isSlowPrice` in `src/site/export.ts`): few people
+  touch those markets, and without this they came and went from the site.
 - The oracle's asset registry says which base each coin is priced in. Base token 0 is the US
   dollar. Base token 1 is SUI: staking tokens are priced that way and their dollar price is that
   rate times SUI's, as the contract computes it. The rate may be up to a week old.

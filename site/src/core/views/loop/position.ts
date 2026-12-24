@@ -1,4 +1,4 @@
-import { amountShown, LISTED_LOOP_USD, upToUsd, type SiteRates } from '../../backend.ts';
+import { amountShown, LISTED_LOOP_USD, UNQUOTED_SWAP_COST, upToUsd, type SiteRates } from '../../backend.ts';
 import { amountFieldNote } from '../../data/amount-field.ts';
 import { appHrefOf, appOf, marketUrlOf } from '../../data/apps.ts';
 import { startingAmount } from '../../data/coins.ts';
@@ -55,10 +55,7 @@ export function closeText(loop: Strategy, rates: SiteRates): { hint: string; sho
   };
 }
 
-/** Swaps without a quote right now are counted at a typical cost, marked with a tilde: 0.05% of the dollars swapped. */
-export const UNQUOTED_SWAP_COST = 0.0005;
-
-/** The opening cost with unquoted swaps guessed, a fraction of own money. */
+/** The opening cost with unquoted swaps guessed (`UNQUOTED_SWAP_COST`, marked with a tilde), a fraction of own money. */
 export function openCostOf(loop: Strategy): number {
   const unquoted = loop.swaps.filter((swap) => swap.cost === null);
   const guess = unquoted.reduce((sum, swap) => sum + swap.multiple * UNQUOTED_SWAP_COST, 0);
@@ -144,7 +141,9 @@ export interface LeverageView {
   maxText: string;
   /** How far along the slider the value is, 0 to 1. */
   fill: number;
-  /** Said under the slider when a link asked for more leverage than the loop takes now; `null` otherwise. */
+  /** The leverage the page opens at (`openingLevel`). */
+  opening: number;
+  /** Said under the slider: that the page opened below the highest leverage, or that a link asked for more than the loop takes now; `null` otherwise. */
   note: string | null;
 }
 
@@ -534,6 +533,7 @@ export function positionView(
   askedLeverage: number | null = null,
 ): PositionView {
   const first: Holding = top.holdings[0]!;
+  const opening = strategyAt(top.id, rates, openingLevel(top))?.leverage ?? top.leverage;
   // A factor beyond any meaningful range (a loan of almost nothing, as at ×1) reads as no debt: ∞.
   const health = shownHealth(healthOf(loop));
   const alone = loop.kind === 'deposit';
@@ -565,7 +565,13 @@ export function positionView(
       minText: '×1.0',
       maxText: `×${top.leverage.toFixed(1)}`,
       fill: (loop.leverage - 1) / (top.leverage - 1 || 1),
-      note: askedLeverage === null ? null : `The link asks for ×${askedLeverage.toFixed(2)}. The most this loop takes now is ×${top.leverage.toFixed(2)}.`,
+      opening,
+      note:
+        askedLeverage !== null
+          ? `The link asks for ×${askedLeverage.toFixed(2)}. The most this loop takes now is ×${top.leverage.toFixed(2)}.`
+          : loop.leverage === opening && opening < top.leverage
+            ? `Set to a health factor of ${OPENING_HEALTH}, not to the most this loop takes, ×${top.leverage.toFixed(1)}.`
+            : null,
     },
     netAprValue: loop.netApr,
     plainText: alone ? plainDepositText(loop) : null,
@@ -657,10 +663,35 @@ export function loopRule(id: string, rates: SiteRates, max: number): { marks: Lo
   return { marks, scale, zones: zones.filter((zone) => zone.to > zone.from) };
 }
 
+/** The health factor the calculator opens at, where the highest leverage leaves less: 1.25, the least that reads as calm. */
+export const OPENING_HEALTH = CALM_FROM;
+
+/**
+ * The level the calculator opens at: 1, the highest leverage, for a loop whose health is
+ * `OPENING_HEALTH` or better there (`top`), else the level at which it is that. The health falls as
+ * the share borrowed grows, one to one.
+ */
+export function openingLevel(top: Strategy): number {
+  const health = healthOf(top);
+  // A hair under, so that rounding does not leave the health a hair short of calm.
+  return health >= OPENING_HEALTH ? 1 : (health / OPENING_HEALTH) * (1 - 1e-9);
+}
+
 /** The level for a leverage picked on the slider: the top end snaps to level 1 (the highest leverage), the low end to 0 (no loan). */
 export function levelForSlider(id: string, rates: SiteRates, top: Strategy, wanted: number): number {
   if (wanted < 1.005) return 0;
   return wanted >= top.leverage - 0.005 ? 1 : levelForLeverage(id, rates, wanted);
+}
+
+/**
+ * The level for the leverage a link asks for, the highest when the loop takes less now. `null` for
+ * the one the page opens at anyway, to the two decimals a link carries: it is left there, and not a
+ * hair above it, where the health already reads as a word worse.
+ */
+export function levelAsked(id: string, rates: SiteRates, top: Strategy, asked: number): number | null {
+  const opening = strategyAt(id, rates, openingLevel(top))?.leverage;
+  if (opening !== undefined && Math.abs(asked - opening) <= 0.00501) return null;
+  return levelForSlider(id, rates, top, Math.min(asked, top.leverage));
 }
 
 /** What `coins` of `symbol` in `protocol` are worth in dollars, at the app's price; a coin without a market counts as a dollar. */

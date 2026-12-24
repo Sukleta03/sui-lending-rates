@@ -43,6 +43,16 @@ export function pageRatesJson(rates: SiteRates): string {
   return JSON.stringify(rates).replace(/</g, '\\u003c');
 }
 
+/**
+ * The inline script for <head> that asks for the published rates while the page still loads: the
+ * page is up to three hours old, and its islands would ask only once they are awake, so a visitor
+ * saw the build's figures for a second or two longer. The store's first refresh takes this answer
+ * (`earlyRates`). Low priority: the page's own styles and fonts go first.
+ */
+export function earlyRatesScript(): string {
+  return `window.pressRates=fetch(${JSON.stringify(`${import.meta.env.BASE_URL}rates.json`)},{cache:'no-store',priority:'low'}).catch(function(){return null});`;
+}
+
 type Hydrate = () => Promise<void>;
 type Directive = (load: () => Promise<Hydrate>, options: unknown, element: unknown) => unknown;
 

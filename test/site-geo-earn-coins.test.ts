@@ -233,9 +233,9 @@ describe('a staking token\u2019s own yield', () => {
       legs: [leg('navi', HASUI, 'haSUI', { kind: 'staked-sui', ...(tokenApr === undefined ? {} : { tokenApr }) })],
     } as unknown as SiteRates)[0]!;
 
-  it('is said to be left out of the table, and not while it is unmeasured', () => {
+  it('is said to be the price growth of the table, and not while it is unmeasured', () => {
     expect(view(0.0125).coinNotes).toEqual([
-      'The table shows what the apps pay. haSUI also grows against SUI by about 1.25% a year from staking, wherever you hold it: the chart of past rates and the loops include that.',
+      "The price growth is haSUI's own: about 1.25% a year against SUI from staking, wherever you hold it. The app pays the rest.",
     ]);
     expect(view(undefined).coinNotes).toEqual([]);
   });

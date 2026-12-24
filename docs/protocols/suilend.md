@@ -33,6 +33,11 @@ its own reserve in the same market when there is one, otherwise by the largest S
 that lists it, and only while that reserve accepts deposits and its price is fresh. A market
 often pays in a coin only another market lists. A coin with no such price gives `apr: null`.
 
+Bonuses are paid on loops of two coins. The contract drops an account's rewards only when it borrows
+from the very reserve it deposits into (`is_looped`, `zero_out_rewards_if_looped`; read from the
+deployed bytecode on 2026-12-24): there is no list of stablecoin pairs, whatever the app's help
+pages suggest.
+
 Programs end at a stated time, so the counted share also looks ahead ([../rewards.md](../rewards.md)).
 The history of emissions is read only for markets that pay rewards now: a market object is large,
 and a line not paying today counts nothing whatever its past.

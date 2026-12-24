@@ -47,7 +47,8 @@ DefiLlama        ───  app profiles ─────────────
   they occur: swap costs and a vault coin with no oracle price are quoted through the public
   Cetus aggregator.
 - **Third-party sources**: Merkl's public API for one reward program paid off chain
-  ([rewards.md](rewards.md)), DefiLlama's public API for app profiles.
+  ([rewards.md](rewards.md)), DefiLlama's public API for app profiles, and public Ethereum nodes for
+  the price Ondo redeems USDY at ([protocols/r25-usdy.md](protocols/r25-usdy.md#usdy)).
 
 ## Load on the node
 
@@ -69,7 +70,8 @@ should look: a reward program whose state cannot be parsed, a coin without a pri
 that cannot be read.
 
 A price older than 24 hours is not trusted (`priceTrusted: false`). Such a reserve values no
-rewards, adds nothing to dollar totals and is not listed on the site.
+rewards, adds nothing to dollar totals and is not listed on the site, unless it is a slow dollar
+token's on Current that still agrees with the token's own rate ([protocols/current.md](protocols/current.md#prices)).
 
 ## Code layout
 

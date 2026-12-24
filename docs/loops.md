@@ -40,7 +40,8 @@ Each rule is a choice that can be argued with.
   the plain deposit ([protocols/navi.md](protocols/navi.md#rewards)).
 - **Leverage.** `u` is never more than 98% of what the app lets a position open with
   (`SHARE_OF_OPEN_LTV`); that point is the "highest leverage" the site shows, and the slider moves
-  `u` between zero and it. The health factor is the liquidation threshold over the weighted debt.
+  `u` between zero and it. The calculator opens at a health factor of 1.25 (`openingLevel`), or at
+  the highest leverage where that leaves as much; the lists and the headline show the highest. The health factor is the liquidation threshold over the weighted debt.
   Suilend and Scallop weigh some debts (`borrowWeight`): the weighted debt is what the open limit
   and the threshold are held against, so `u` is divided by the weight. A pair mode replaces the
   collateral's own terms, and no weight applies on top of it. Named margins (careful, balanced,
@@ -72,13 +73,18 @@ to; a plain deposit is held to the lending pool's.
 
 The size limit is the own money above which the strategy stops working, whichever comes first:
 
-- it pays no more than a plain deposit of its starting coin at the same amount (sizes are walked
-  up by half again to the first that loses, since the gap need not narrow steadily past a curve's
-  kink);
+- its first year, with opening and closing paid, brings no more than a plain deposit of its
+  starting coin at the same amount (sizes are walked up by half again to the first that loses,
+  since the gap need not narrow steadily past a curve's kink). A loop that does not earn its costs
+  back in a year even with $1,000 is held to the yearly rates alone (`costsCounted: false`), and
+  its page says so;
 - a pool involved runs out of room;
 - a swap it needs finds no route;
 - it cannot be left in one go: a swap back finds no route, or the swaps back cost over 1% of own
-  money more than for a small position (`exitLimitOf`, `MAX_EXIT_COST`).
+  money more than for a small position (`exitLimitOf`, `MAX_EXIT_COST`);
+- it sells shares back to Ember Atomic more than once (eEARN and PPLUS, or eEARN twice), and the
+  sales together are more than the one reserve behind them can pay (`SiteSwap.reserveUsd`) or, for
+  one share, than Atomic takes of it (`sharedReserveOf`).
 
 `maxSizeUsd` is that limit; `roomLimitUsd` is the room alone, `swapLimitUsd` the swaps alone,
 `exit` the way out alone. `halfSizeApr` is what the loop pays at half the limit, printed next to

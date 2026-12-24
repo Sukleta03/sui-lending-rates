@@ -13,7 +13,7 @@ import { PROTOCOLS } from '../protocols/index.ts';
 import { toSiteRates } from '../site/export.ts';
 import { dataLicense } from '../site/license.ts';
 import type { SiteHistory, SiteHistoryDay, SiteRates } from '../site/types.ts';
-import { APR_WINDOW_EPOCHS, checkFresh, postedSpan, rateOf, readTokenRates, yieldWindowEpochs, type TrackedToken, type YieldCache } from '../tokens/rates.ts';
+import { APR_WINDOW_EPOCHS, checkFresh, issuerPriced, postedSpan, rateOf, readTokenRates, yieldWindowEpochs, type TrackedToken, type YieldCache } from '../tokens/rates.ts';
 import { findVaultTokens } from '../tokens/vault-providers.ts';
 
 /**
@@ -249,11 +249,37 @@ export async function updateHistory(
   const tip = Math.max(epoch, ...(latest?.days.map((day) => day.epoch + 1) ?? []));
   const window = new Set<number>();
   for (let e = tip - HISTORY_DAYS; e < tip; e++) window.add(e);
-  const history = assembleHistory([before, latest], read, window, Date.now(), vaultFill, counted, shares);
+  const written = read.length > 0 || vaultFill.size > 0;
+  let issued: Map<string, Map<number, number>> = new Map();
+  if (written) {
+    try {
+      issued = await issuedRates([...(before?.days ?? []), ...(latest?.days ?? []), ...read.map((day) => day.end)]);
+    } catch (error) {
+      // Days with the market's price beside days with the issuer's would put the growth off by a
+      // point: nothing is written, and the next update reads these days again.
+      problems.push(`history not written: ${describeError(error)}`);
+      return { history: latest ?? before ?? assembleHistory(null, [], window, Date.now()), added: 0, problems };
+    }
+  }
+  const history = assembleHistory([before, latest], read, window, Date.now(), vaultFill, counted, shares, issued);
   // Nothing new, no day dropped and the licence as it should be: the file stays as it is.
-  const unchanged = read.length === 0 && vaultFill.size === 0 && latest !== null && history.days.length === latest.days.length;
+  const unchanged = !written && latest !== null && history.days.length === latest.days.length;
   if (unchanged && JSON.stringify(latest.license) === JSON.stringify(dataLicense())) return { history: latest, added: 0, problems };
   return { history: writeHistoryFile(path, history), added: read.length, problems };
+}
+
+/**
+ * By token, its issuer's price on each of `days` by epoch, for the tokens measured by it (USDY). Read
+ * whole on every write: a file from before the issuer's prices were read is put right by it.
+ */
+async function issuedRates(days: ReadonlyArray<{ epoch: number; atMs: number }>): Promise<Map<string, Map<number, number>>> {
+  const ends = [...new Map(days.map((day) => [day.epoch, day.atMs]))];
+  const rates = new Map<string, Map<number, number>>();
+  for (const { coinType, issuerPrices } of issuerPriced()) {
+    const prices = await issuerPrices(ends.map(([, atMs]) => atMs));
+    rates.set(coinType, new Map(ends.map(([epoch], i) => [epoch, Number(prices[i]!.toPrecision(8))])));
+  }
+  return rates;
 }
 
 /**
@@ -351,6 +377,7 @@ export async function readVaultRates(past: PastObjects, tokens: TrackedToken[], 
  * its rate from its vault's share price on a day that lacks it, so days written before the share
  * was kept on every day still give a later day the start of its yield window. The growth of a
  * share whose price is posted runs from post to post, as the live yield does (`postedSpan`).
+ * `issued`: rates by token and epoch that replace those of the days (`issuedRates`).
  */
 export function assembleHistory(
   before: SiteHistory | null | ReadonlyArray<SiteHistory | null>,
@@ -360,6 +387,7 @@ export function assembleHistory(
   vaultFill: ReadonlyMap<number, { rates: ReadonlyMap<string, number>; times?: ReadonlyMap<string, number> }> = new Map(),
   counted: ReadonlySet<string> = new Set(),
   shares: ReadonlyArray<Pick<TrackedToken, 'coinType' | 'windowEpochs' | 'stateIds' | 'posted'>> = [],
+  issued: ReadonlyMap<string, ReadonlyMap<number, number>> = new Map(),
 ): SiteHistory {
   // Windows of tokens found by type, as the files and the days read recorded them.
   const windows = new Map<string, number>();
@@ -427,6 +455,12 @@ export function assembleHistory(
       // 0: the vault had no price that day.
       const rate = day.vaultRates.get(share.stateIds[0]!);
       if (rate !== undefined && rate > 0 && !day.tokenRates.has(share.coinType)) day.tokenRates.set(share.coinType, rate);
+    }
+  }
+  for (const [coinType, rates] of issued) {
+    for (const day of days.values()) {
+      const rate = rates.get(day.epoch);
+      if (rate !== undefined) day.tokenRates.set(coinType, rate);
     }
   }
   const ordered = [...days.values()].filter((day) => epochs.has(day.epoch)).sort((a, b) => a.epoch - b.epoch);

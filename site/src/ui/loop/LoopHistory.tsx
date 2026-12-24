@@ -21,10 +21,10 @@ export default function LoopHistory({
 }) {
   const { leverage } = view.position;
 
-  // Until the browser's history arrives, the build's (at the highest leverage, the page's default).
+  // Until the browser's history arrives, the build's (at the leverage the page opens at).
   const history = useMemo(
     () => builtHistoryView(view, built, range),
-    [view.history, built, leverage.fill, range],
+    [view.history, built, leverage.value, leverage.opening, range],
   );
 
   return (

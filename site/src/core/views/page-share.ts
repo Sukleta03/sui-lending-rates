@@ -9,8 +9,8 @@ import { loopRule } from './loop/position.ts';
 import { depositShare, loopShare, type SharePost } from './share.ts';
 
 /**
- * The share post of a page as it starts, with "Show my amounts" off: the loop at its highest
- * leverage and about $1,000, the coin's best deposit at about $1,000. The build draws its card as
+ * The share post of a page as it starts, with "Show my amounts" off: the loop at the
+ * leverage its calculator opens at and about $1,000, the coin's best deposit at about $1,000. The build draws its card as
  * the page's link preview (/og/loop/<slug>.png, /og/earn/<slug>.png); the loop page's Share button
  * builds its post the same way at whatever leverage the slider holds.
  */
@@ -46,9 +46,9 @@ export function loopPageShare(view: LoopReadyView, rates: SiteRates, { pathname,
   });
 }
 
-/** The share post of a loop's page as it starts (highest leverage, starting amount); `null` when the loop cannot be built from `rates`. */
+/** The share post of a loop's page as it starts (`openingLevel`, starting amount); `null` when the loop cannot be built from `rates`. */
 export function pageLoopShare(loopId: string, rates: SiteRates): SharePost | null {
-  const view = loopPageView(loopModels(loopId, rates, 1, null), {
+  const view = loopPageView(loopModels(loopId, rates, null, null), {
     id: loopId,
     rates,
     history: undefined,

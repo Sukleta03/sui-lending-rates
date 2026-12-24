@@ -45,6 +45,8 @@ export interface AtomicWay {
   /** The smallest and the largest sale, before fee and holdback: the reserve's limits and its cash. */
   min: number;
   max: number;
+  /** What the reserve can pay at once for every share it buys, together: `max` is this share's alone. */
+  cash: number;
 }
 
 export function emberFieldId(parentId: string, name: string): string {
@@ -226,7 +228,7 @@ function atomicWay(
       break;
     }
   }
-  return { holdback, tiers: tiers.filter((tier) => tier.from === 0 || tier.from < max), min: coins('min_swap_gross'), max };
+  return { holdback, tiers: tiers.filter((tier) => tier.from === 0 || tier.from < max), min: coins('min_swap_gross'), max, cash: state.cash };
 }
 
 /** What Atomic can take back from Suilend now: its cTokens' worth, within the reserve's idle coins. */

@@ -63,7 +63,10 @@ For the loops and the swap costs the collector also reads, for Ember shares a le
   shares for USDC out of a shared reserve. Part is paid at once and a holdback later. The fee is a
   base fee times a multiplier that grows with the reserve's utilization, and the size is limited by
   the reserve's maximum utilization, a daily share of the source vault, a maximum held value and the
-  cash it has.
+  cash it has. The utilization, the daily share and the held value are counted for each share by
+  itself (`max_utilization` compares what the reserve holds of that share with the reserve's worth;
+  read from the bytecode on 2026-12-24); the cash is one for all, so a loop that sells two shares is
+  held to it by their sum.
 
 Such a way is used instead of a DEX quote when it takes at least $1,000 and is not worse. For other
 coins it is combined with a swap into the deposit coin.

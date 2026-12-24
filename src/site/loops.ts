@@ -1,6 +1,6 @@
 import { legRatesAtSize } from './pool-rates.ts';
-import { type ExitLimit, exitLimitOf, NO_SWAPS, type SwapBook, swapBookOf, swapCostAt, swapLimitOf } from './swap-costs.ts';
-import { MIN_ROOM_USD, SHARE_OF_OPEN_LTV } from './thresholds.ts';
+import { type ExitLimit, exitLimitOf, NO_SWAPS, roundTripCost, type SwapBook, swapBookOf, swapCostAt, swapLimitOf } from './swap-costs.ts';
+import { LISTED_LOOP_USD, MIN_ROOM_USD, SHARE_OF_OPEN_LTV } from './thresholds.ts';
 import type { SiteLeg, SiteProtocol, SitePair, SiteRates, SiteSwap } from './types.ts';
 
 /**
@@ -141,11 +141,17 @@ export interface Strategy {
   amountUsd: number;
   /**
    * Own money, in dollars, above which the strategy stops paying more than a plain deposit of the
-   * coin it starts from (its own size has moved the rates too far), some pool involved runs out of
+   * coin it starts from (its own size has moved the rates too far; see `costsCounted`), some pool involved runs out of
    * room, or a swap that opens or closes it cannot be made in one go at a fair cost, whichever comes
    * first. `null`: none of it happens.
    */
   maxSizeUsd: number | null;
+  /**
+   * True when `maxSizeUsd` counts what opening and closing cost against the first year. False for a
+   * strategy that does not earn them back in a year even with `LISTED_LOOP_USD`: it is then held to
+   * the yearly rates alone.
+   */
+  costsCounted: boolean;
   /** What it pays a year at half of `maxSizeUsd`, a fraction. `null` for a deposit, and without a limit. */
   halfSizeApr: number | null;
   /** Own money above which some pool involved runs out of room. `null`: no limit. */
@@ -302,23 +308,27 @@ function builderAt(id: string, rates: StrategyRates, level: Level): (Build & { s
 const SIZE_STEP_FROM_USD = 100;
 
 /**
- * The strategy with its size limit filled in: the most own money at which it still pays more
- * than the plain deposit it starts from, capped by the room left in its pools and by the sizes its
+ * The strategy with its size limit filled in: the most own money at which its first year, opening
+ * and closing paid, still brings more than the plain deposit it starts from, capped by the room left in its pools and by the sizes its
  * swaps, there and back, go through at (`exitLimitOf`). A plain deposit is limited by room only. The gap need not narrow
  * steadily (a pool past the kink of its curve can lose and then win again), so sizes are walked
  * up in steps of half again to the first that loses, and the edge is found by bisection below it.
  */
 function withSizeLimit(strategy: Strategy, build: Build, plain: Build, book: SwapBook): Strategy {
   const exit = exitLimitOf(strategy.swaps, book);
-  const maxSizeUsd = sizeLimitOf(strategy, lowest(lowest(strategy.roomLimitUsd, strategy.swapLimitUsd), exit?.usd ?? null), build, plain);
+  const room = lowest(lowest(strategy.roomLimitUsd, strategy.swapLimitUsd), exit?.usd ?? null);
+  const lead = (amountUsd: number) => build.netApr(amountUsd) - Math.max(0, plain.netApr(amountUsd));
+  const firstYear = (amountUsd: number) => lead(amountUsd) - strategy.borrowFeeCost - roundTripCost(strategy.swaps, book, amountUsd);
+  const costsCounted = strategy.kind !== 'deposit' && firstYear(Math.min(LISTED_LOOP_USD, room ?? LISTED_LOOP_USD)) > 0;
+  const walked = strategy.kind === 'deposit' ? room : sizeLimitOf(room, costsCounted ? firstYear : lead);
+  // It is ahead with `LISTED_LOOP_USD`: the bisection's last dollar does not take it under that.
+  const maxSizeUsd = costsCounted && walked !== null ? Math.max(walked, Math.min(LISTED_LOOP_USD, room ?? LISTED_LOOP_USD)) : walked;
   const halfSizeApr = strategy.kind === 'deposit' || maxSizeUsd === null ? null : build.netApr(maxSizeUsd / 2);
-  return { ...strategy, exit, maxSizeUsd, halfSizeApr };
+  return { ...strategy, exit, maxSizeUsd, costsCounted, halfSizeApr };
 }
 
-/** The size limit alone; `room` is what the pools and the swaps take. */
-function sizeLimitOf(strategy: Strategy, room: number | null, build: Build, plain: Build): number | null {
-  if (strategy.kind === 'deposit') return room;
-  const ahead = (amountUsd: number) => build.netApr(amountUsd) - Math.max(0, plain.netApr(amountUsd));
+/** The size limit alone: where `ahead` stops being above zero, within `room`, what the pools and the swaps take. */
+function sizeLimitOf(room: number | null, ahead: (amountUsd: number) => number): number | null {
   const top = room ?? NO_ROOM_LIMIT_USD;
   if (!(ahead(0) > 0)) return 0;
   let low = 0;
@@ -640,6 +650,7 @@ function assemble(
     swapCost,
     amountUsd,
     maxSizeUsd: lowest(roomLimit, swapLimitUsd),
+    costsCounted: false,
     halfSizeApr: null,
     roomLimitUsd: roomLimit,
     swapLimitUsd,

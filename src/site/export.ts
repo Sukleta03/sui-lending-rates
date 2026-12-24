@@ -1,4 +1,5 @@
 import { coinTypeTail } from '../chain/coin-type.ts';
+import { MAX_SLOW_PRICE_AGE_MS } from '../math/time.ts';
 import type { ReserveSnapshot, RewardStream, Snapshot } from '../model.ts';
 import { countedAprOf } from '../rewards/counted.ts';
 import { coinKinds, tokenAprOf } from './coin-kind.ts';
@@ -21,12 +22,14 @@ export function toSiteRates(snapshot: Snapshot): SiteRates {
   const { kindOf: kindOfCoin, shares } = coinKinds(snapshot, symbolOf);
   const operatorPriced = new Set((snapshot.vaults ?? []).filter((vault) => vault.provider === 'ember').map((vault) => vault.shareCoinType));
   const managed = managedMarkets(snapshot.reserves);
+  const growing = new Map(snapshot.tokenRates.filter((token) => kindOfCoin(token.coinType) === 'yield-dollar').map((token) => [token.coinType, token.rate]));
+  const trusted = (reserve: ReserveSnapshot) => reserve.priceTrusted || isSlowPrice(reserve, growing.get(reserve.coinType), snapshot.takenAtMs);
   const listed = snapshot.reserves.filter(
     (reserve) =>
       siteProtocolOf(reserve) !== null &&
       // A managed vault built as a market is shown with the vaults (`toSiteVaults`).
       !managed.has(reserve.marketId) &&
-      reserve.priceTrusted &&
+      trusted(reserve) &&
       reserve.priceUsd > 0 &&
       reserve.supplied * reserve.priceUsd >= MIN_SUPPLIED_USD &&
       Number.isFinite(reserve.supplyApr + reserve.supplyRewardApr + reserve.borrowApr + reserve.borrowRewardApr),
@@ -76,8 +79,8 @@ export function toSiteRates(snapshot: Snapshot): SiteRates {
     // reads as 0.00% a year and is nothing to offer either.
     const paid = reserve.supplyApr + countedAprOf(reserve.supplyRewards);
     if (!(paid >= SMALLEST_SHOWN_APR)) continue;
-    // A dollar token that earns by a rising price earns it in the app too: shown as its own part.
-    const growth = kind === 'yield-dollar' && tokenApr !== undefined ? tokenApr : 0;
+    // A staking token, or a dollar token that earns by a rising price, earns it in the app too: shown as its own part.
+    const growth = (kind === 'yield-dollar' || kind === 'staked-sui') && tokenApr !== undefined ? tokenApr : 0;
     const uncounted = uncountedApr(leg.rewards, 'supply');
     const entry = offersByCoinType.get(reserve.coinType) ?? { offers: [], priceUsd: reserve.priceUsd, largestUsd: 0, largestProtocol: protocol };
     entry.offers.push({
@@ -158,6 +161,22 @@ export function toSiteRates(snapshot: Snapshot): SiteRates {
     vaults: toSiteVaults(snapshot),
     markets: sideMarkets(snapshot, siteProtocolOfMarket, symbolOf),
   };
+}
+
+/** How far a slow dollar token's stored price may sit from what its own rate says it is worth, a fraction. */
+const MAX_SLOW_PRICE_GAP = 0.02;
+
+/**
+ * Whether an app's price too old to be trusted by itself still tells what the coin is worth: the coin
+ * is a dollar token whose rate is read (eEARN, sUSN), and the price agrees with that rate, `rate`
+ * dollars (for sUSN the rate is this very price: only its age is limited). Current keeps the price of its last user, so a market few people touch shows one
+ * a day or two old; such a token moves by about 0.2% in a week, and the app sets the price anew in
+ * every transaction that needs it. The other apps' keepers write their prices around the clock, and
+ * Suilend's closed reserves are untrusted for another reason than age: none of them is let in here.
+ */
+function isSlowPrice(reserve: ReserveSnapshot, rate: number | undefined, nowMs: number): boolean {
+  if (reserve.protocol !== 'current' || rate === undefined || !(nowMs - reserve.priceUpdatedAtMs <= MAX_SLOW_PRICE_AGE_MS)) return false;
+  return Math.abs(reserve.priceUsd / rate - 1) <= MAX_SLOW_PRICE_GAP;
 }
 
 /**

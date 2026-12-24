@@ -21,7 +21,7 @@ again later. The yields themselves are not stored.
 | vSUI | Volo: `StakePool` and `Metadata<CERT>` | see below |
 | stSUI | AlphaFi, a fork of the Spring standard | leaves flash-staked tokens out of the supply |
 | afSUI | Aftermath: vault state and the treasury `Safe` | trades below its rate: unstaking is delayed or pays a fee |
-| rcUSDp, USDY | see [protocols/r25-usdy.md](protocols/r25-usdy.md) | |
+| rcUSDp, USDY, sUSN | see [protocols/r25-usdy.md](protocols/r25-usdy.md) | |
 
 vSUI: the deployed `cert` module leaves 157,564.8 vSUI out of the supply, although Volo's public
 source says 0 (`VOLO_BURNED_CERT`). Without it the rate is about 0.8% too low.
@@ -59,8 +59,8 @@ it could not be measured on a pass, the coin gets no growth part and no loops, r
 growth of 0.
 
 A deposit of a dollar token that earns by price (USDY, or an Ember share in USDC such as eEARN or
-PPLUS) shows the growth as a part of its own (`SiteOffer.tokenApr`, "+ price growth"). A
-staking token's deposit offer shows the app's rate alone.
+PPLUS), or of a staking token (haSUI, vSUI, sSUI), shows the growth as a part of its own
+(`SiteOffer.tokenApr`, "+ price growth"), the same growth the loops count.
 
 ## Vaults
 

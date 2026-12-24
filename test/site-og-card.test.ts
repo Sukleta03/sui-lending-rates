@@ -20,20 +20,21 @@ describe("a loop page's share card", () => {
   const loop = allLoops(rates)[0]!;
   const post = pageLoopShare(loop.id, rates)!;
 
-  it('is the position the page starts with: the highest leverage, the starting amount, no amounts', () => {
-    const start = loopPageView(loopModels(loop.id, rates, 1, null), { id: loop.id, rates, history: undefined, past: [], range: 180, nowMs: null });
+  it('is the position the page starts with: its opening leverage, the starting amount, no amounts', () => {
+    const start = loopPageView(loopModels(loop.id, rates, null, null), { id: loop.id, rates, history: undefined, past: [], range: 180, nowMs: null });
     if (start.status !== 'ready') throw new Error('the first loop cannot be built');
     expect(post.card.title).toBe(start.head.title);
     expect(post.card.facts.map((fact) => fact.label)).toEqual(['Leverage', 'Vs a plain deposit', 'Opening cost', 'Liquidated if']);
     expect(post.card.facts[0]!.value).toBe(start.position.leverage.text);
-    expect(post.card.ruler!.at).toBe(1);
+    expect(post.card.ruler!.at).toBeLessThan(1);
+    expect(post.card.ruler!.at).toBeGreaterThan(0);
     expect(post.card.dateText).toContain('UTC');
     expect(post.path).toBe(`${hrefOfLoop(loop, rates)}?x=${Number(start.position.leverage.value.toFixed(2))}`);
     expect(JSON.stringify(post)).not.toContain('$');
   });
 
   it("is the card the Share button draws with amounts off, whatever amount was typed, but for the kicker's \"my\"", () => {
-    const typed = loopPageView(loopModels(loop.id, rates, 1, '123456'), { id: loop.id, rates, history: undefined, past: [], range: 180, nowMs: null });
+    const typed = loopPageView(loopModels(loop.id, rates, null, '123456'), { id: loop.id, rates, history: undefined, past: [], range: 180, nowMs: null });
     if (typed.status !== 'ready') throw new Error('the first loop cannot be built');
     const shared = loopPageShare(typed, rates, { pathname: hrefOfLoop(loop, rates), atMs: rates.updatedAtMs, showAmounts: false });
     expect({ ...shared, card: { ...shared.card, kicker: shared.card.kicker.replace(' · my ', ' · ') } }).toEqual(post);

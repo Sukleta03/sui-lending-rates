@@ -13,6 +13,8 @@ export const MIN_LISTED_SHARE = 0.0005;
 export const LISTED_LOOP_USD = 1_000;
 /** A loop's size stops where closing it costs this much more of own money than closing a small one. */
 export const MAX_EXIT_COST = 0.01;
+/** Swaps without a quote right now are counted at a typical cost: 0.05% of the dollars swapped. */
+export const UNQUOTED_SWAP_COST = 0.0005;
 /** A position is never opened closer than this to the most the app lets one borrow. */
 export const SHARE_OF_OPEN_LTV = 0.98;
 /** The smallest yearly rate the site prints as non-zero: anything less reads as 0.00%. */

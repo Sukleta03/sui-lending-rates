@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { SuiGrpcClient } from '../src/chain/client.ts';
 import type { CoinDirectory } from '../src/chain/coins.ts';
 import { GraphqlHistory } from '../src/chain/history.ts';
@@ -12,6 +12,10 @@ import type { TrackedToken } from '../src/tokens/rates.ts';
 import { netAprOf } from '../src/site/loops.ts';
 import type { SiteHistory, SiteLeg, SiteRates } from '../src/site/types.ts';
 import { averageOf, historyOf } from '../src/site/history.ts';
+
+// Ondo's prices come from Ethereum: no test asks it.
+const ondoPrices = vi.hoisted(() => vi.fn(async (atMs: readonly number[]) => atMs.map(() => 1.15)));
+vi.mock('../src/tokens/ondo.ts', () => ({ ondoPrices }));
 
 const DAY = 86_400_000;
 const USDC = '0xa::usdc::USDC';
@@ -292,7 +296,23 @@ describe('updateHistory', () => {
       asked.length = 0;
       await updateHistory(path, node(), {} as CoinDirectory, history, {});
       expect(asked).toEqual([]);
+
+      // Without the issuer's prices nothing is written: these days are read again by the next update.
+      const before = JSON.stringify(file(epochs(TIP - HISTORY_DAYS, TIP - 1)));
+      writeFileSync(path, before);
+      ondoPrices.mockRejectedValueOnce(new Error('no node answers'));
+      const failed = await updateHistory(path, node(), {} as CoinDirectory, history, {});
+      expect(failed).toMatchObject({ added: 0, problems: ['history not written: no node answers'] });
+      expect(readFileSync(path, 'utf8')).toBe(before);
     });
+  });
+
+  it("puts the issuer's price in place of the market's on every day kept", () => {
+    const USDY = '0x960b531667636f39e85867775f52f6b1f220a058c4de786905bdf761e06a56bb::usdy::USDY';
+    const days = [TIP - 2, TIP - 1].map((epoch) => ({ ...day(epoch, {}), tokenRates: new Map([[USDY, 1.2]]) }));
+    const issued = new Map([[USDY, new Map([[TIP - 2, 1.15]])]]);
+    const built = assembleHistory(null, days, new Set([TIP - 2, TIP - 1]), 0, new Map(), new Set(), [], issued);
+    expect(built.tokenRates![USDY]).toEqual([1.15, 1.2]);
   });
 
   it("takes the coins whose growth counts from the site's rates file next to the history", async () => {

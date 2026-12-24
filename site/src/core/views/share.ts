@@ -142,7 +142,7 @@ function fileNameOf(words: string): string {
 
 /**
  * `href` with the position in its query: the leverage (`x`) and the amount typed (`d`), each left out
- * when `null` (the highest leverage, the starting amount). `sharedSettings` reads them back.
+ * when `null` (the leverage the page opens at, the starting amount). `sharedSettings` reads them back.
  */
 export function withPosition(href: string, leverage: number | null, amountText: string | null): string {
   const url = new URL(href);

@@ -182,7 +182,7 @@ function vaultSwap(
   let limit: number;
   let costAt = (_usd: number) => 0;
   let steps: number[] = [];
-  let sale: Pick<SiteSwap, 'paidAtOnce' | 'minUsd'> = {};
+  let sale: Pick<SiteSwap, 'paidAtOnce' | 'minUsd' | 'reserveUsd'> = {};
   if (into !== undefined) {
     limit = Math.floor(into.mintRoom * price);
   } else {
@@ -199,7 +199,7 @@ function vaultSwap(
       return atomic.tiers[step]!.fee / paid[step]!;
     };
     steps = ends.slice(0, -1).flatMap((end) => [end - 1, end + 1]);
-    sale = { paidAtOnce: paid[0]!, minUsd: atomic.min * price };
+    sale = { paidAtOnce: paid[0]!, minUsd: atomic.min * price, reserveUsd: Math.floor(atomic.cash * price) };
   }
   if (!(limit >= MIN_WAY_USD)) return undefined;
 

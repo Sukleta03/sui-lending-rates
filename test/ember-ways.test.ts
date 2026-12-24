@@ -221,7 +221,7 @@ const way = (overrides: Partial<ShareWay> = {}): ShareWay => ({
   shareCoinType: EEARN,
   depositCoinType: USDC,
   mintRoom: 5_000_000,
-  atomic: { holdback: 0.1, tiers: [{ from: 0, fee: 0.002 }, { from: 360_000, fee: 0.005 }], min: 100, max: 600_000 },
+  atomic: { holdback: 0.1, tiers: [{ from: 0, fee: 0.002 }, { from: 360_000, fee: 0.005 }], min: 100, max: 600_000, cash: 720_000 },
   ...overrides,
 });
 const quotes = async (ways: ShareWay[]) => {
@@ -246,6 +246,7 @@ describe('swaps by a share’s own way', () => {
   it('sells to Atomic in dollars paid at once, at the fee of the step reached', async () => {
     const swap = (await quotes([way()]))(EEARN, USDC);
     expect(swap.via).toBe('atomic');
+    expect(swap.reserveUsd).toBeGreaterThan(swap.costs.at(-1)![0]);
     expect(swap.paidAtOnce).toBeCloseTo(0.898, 12);
     expect(swap.minUsd).toBeCloseTo(100, 9);
     // 600,000 at 89.5% paid at once.
@@ -275,13 +276,13 @@ describe('swaps by a share’s own way', () => {
     expect(closed(USDC, EEARN).via).toBeUndefined();
     expect(closed(EEARN, USDC).via).toBeUndefined();
     forgetSwapQuotes();
-    const small = await quotes([way({ mintRoom: 999, atomic: { holdback: 0.1, tiers: [{ from: 0, fee: 0.002 }], min: 100, max: 1_100 } })]);
+    const small = await quotes([way({ mintRoom: 999, atomic: { holdback: 0.1, tiers: [{ from: 0, fee: 0.002 }], min: 100, max: 1_100, cash: 1_100 } })]);
     expect(small(USDC, EEARN).via).toBeUndefined();
     expect(small(EEARN, USDC).via).toBeUndefined();
   });
 
   it('leaves the DEX quote alone where a DEX takes more', async () => {
-    const drained = await quotes([way({ mintRoom: 1_500, atomic: { holdback: 0.1, tiers: [{ from: 0, fee: 0.002 }], min: 100, max: 2_000 } })]);
+    const drained = await quotes([way({ mintRoom: 1_500, atomic: { holdback: 0.1, tiers: [{ from: 0, fee: 0.002 }], min: 100, max: 2_000, cash: 2_000 } })]);
     expect(drained(USDC, EEARN).via).toBeUndefined();
     expect(swapLimitOf(drained(EEARN, USDC))).toBeGreaterThan(2_000);
   });

@@ -463,7 +463,7 @@ describe('side markets of other apps', () => {
     expect(strategiesFor(EEARN, rates, 1).filter((strategy) => strategy.kind !== 'deposit')).toEqual([]);
   });
 
-  it("shows a dollar token's deposits with its price growth as a part of their own, and a staking token's without", () => {
+  it("shows a dollar token's deposits with its and a staking token's deposits with its price growth as a part of their own", () => {
     const HASUI = '0xbde4::hasui::HASUI';
     const file = coinsOf(
       snapshot([
@@ -478,11 +478,27 @@ describe('side markets of other apps', () => {
     ];
     const rates = toSiteRates(file);
     expect(rates.coins.find((coin) => coin.symbol === 'USDY')!.offers[0]).toMatchObject({ interestApr: 0.015, rewardApr: 0, tokenApr: 0.0409, totalApr: 0.015 + 0.0409 });
-    expect(rates.coins.find((coin) => coin.symbol === 'haSUI')!.offers[0]).toEqual(expect.not.objectContaining({ tokenApr: expect.anything() }));
-    expect(rates.coins.find((coin) => coin.symbol === 'haSUI')!.offers[0]!.totalApr).toBe(0.01);
+    expect(rates.coins.find((coin) => coin.symbol === 'haSUI')!.offers[0]).toMatchObject({ interestApr: 0.01, tokenApr: 0.025, totalApr: 0.01 + 0.025 });
     // Unmeasured, the offer is the app's rate alone.
     file.tokenRates = [];
     expect(toSiteRates(file).coins.find((coin) => coin.symbol === 'USDY')!.offers[0]).toMatchObject({ totalApr: 0.015 });
+  });
+
+  it("keeps a slow dollar token whose stored price is days old while it agrees with the token's own rate", () => {
+    const listed = (ageDays: number, priceUsd: number, coinType = USDY, protocol: 'current' | 'suilend' = 'current') => {
+      const rate = 1.155;
+      const file = coinsOf(snapshot([reserve({ protocol, coinType, priceUsd, priceTrusted: false })]));
+      file.reserves[0]!.priceUpdatedAtMs = file.takenAtMs - ageDays * 86_400_000;
+      // The growth itself need not be measured: the history reads its days without it.
+      file.tokenRates = [{ coinType: USDY, baseCoinType: 'USD', rate, apr: null, aprFromMs: null, aprToMs: null }];
+      return toSiteRates(file).legs.length;
+    };
+    expect(listed(2, 1.154)).toBe(1);
+    expect(listed(8, 1.154)).toBe(0);
+    expect(listed(2, 1.1)).toBe(0);
+    expect(listed(2, 1, USDC)).toBe(0);
+    // Only Current leaves a price for days: another app's is untrusted for a reason.
+    expect(listed(2, 1.154, USDY, 'suilend')).toBe(0);
   });
 
   it('offers no deposit where the app pays nothing, but keeps the coin as a loop leg', () => {

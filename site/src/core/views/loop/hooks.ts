@@ -9,7 +9,7 @@ import { sharedSettings, withPosition } from '../share.ts';
 import { loopIdFromAddress, goneLoopTarget, builtPageOf, loopPageTitle } from './address.ts';
 import { DEFAULT_HISTORY_RANGE, HISTORY_SETTLE_MS, pastAverage, type PastAverage } from './history.ts';
 import { rewardsView, type LoopPageView, loopPageView } from './page.ts';
-import { levelForSlider } from './position.ts';
+import { levelAsked, levelForSlider, openingLevel } from './position.ts';
 
 /**
  * The page of one loop in the browser: its controls, the rates and the history as they arrive, and the
@@ -60,8 +60,9 @@ export function useLoopPage(initial: SiteRates, loopId?: string, builtAverage: P
   const fetched = useRatesFetched();
   // A built page knows its loop; the fallback page reads it from the address once in the browser.
   const [id, setId] = useState<string | null>(loopId ?? null);
-  // 1 is the highest leverage the apps allow; the table a visitor came from shows that number.
-  const [level, setLevel] = useState(1);
+  // The level picked on the slider, 1 being the highest leverage the apps allow; null until the
+  // visitor moves it: the calculator then stands where a link asks (`asked`), or at a calm health.
+  const [picked, setLevel] = useState<number | null>(null);
   // Until the visitor types: about $1,000 in the loop's first coin.
   const { typed, refusals, type } = useAmountField();
   // An old address whose loop has a page of its own: worked out once, from the rates the pages were built from.
@@ -88,17 +89,20 @@ export function useLoopPage(initial: SiteRates, loopId?: string, builtAverage: P
   const top = useMemo(() => (id ? listedLoop(id, rates) : null), [id, rates]);
   // A shared address (`?x=6.42&d=940`) sets the leverage and the amount once, when the loop is known.
   const [shared, setShared] = useState(false);
-  const [askedLeverage, setAskedLeverage] = useState<number | null>(null);
+  const [asked, setAsked] = useState<number | null>(null);
+  // The level of the leverage asked for, at the rates shown: kept as a level it would turn into
+  // another leverage when fresher rates move the loop's highest one.
+  const askedLevel = useMemo(() => (id && top && asked !== null ? levelAsked(id, rates, top, asked) : null), [id, rates, top, asked]);
+  const askedLeverage = top && asked !== null && asked > top.leverage + 0.005 ? asked : null;
+  const chosen = picked ?? askedLevel;
+  const level = chosen ?? (top ? openingLevel(top) : 1);
   useEffect(() => {
     if (shared || !id || !top) return;
     setShared(true);
-    const asked = sharedSettings(window.location.search);
-    if (asked.amount !== null) type(asked.amount);
-    if (asked.leverage === null) return;
-    setLevel(levelForSlider(id, rates, top, Math.min(asked.leverage, top.leverage)));
-    // To the two decimals a link carries.
-    if (asked.leverage > top.leverage + 0.005) setAskedLeverage(asked.leverage);
-  }, [shared, id, top, rates, type]);
+    const link = sharedSettings(window.location.search);
+    if (link.amount !== null) type(link.amount);
+    if (link.leverage !== null) setAsked(link.leverage);
+  }, [shared, id, top, type]);
   const amountText = typed ?? (top ? startingAmount(priceOf(top.holdings[0]!, rates)) : '1000');
   const amount = amountOf(amountText);
   const ownUsd = top ? amount * priceOf(top.holdings[0]!, rates) : 0;
@@ -106,7 +110,7 @@ export function useLoopPage(initial: SiteRates, loopId?: string, builtAverage: P
   const base = useMemo(() => (id ? strategyAt(id, rates, level, LISTED_LOOP_USD) : null), [id, rates, level]);
   // The address follows what the visitor set; one that nobody touched stays as it came.
   const [touched, setTouched] = useState(false);
-  const position = `${level === 1 || !loop ? '' : loop.leverage.toFixed(2)}|${typed ?? ''}`;
+  const position = `${chosen === null || !loop ? '' : loop.leverage.toFixed(2)}|${typed ?? ''}`;
   const settledPosition = useSettled(position, ADDRESS_SETTLE_MS);
   useEffect(() => {
     if (!touched || settledPosition !== position) return;
@@ -153,7 +157,7 @@ export function useLoopPage(initial: SiteRates, loopId?: string, builtAverage: P
     setLeverage: (wanted) => {
       if (!id || !top) return;
       setTouched(true);
-      setAskedLeverage(null);
+      setAsked(null);
       setLevel(levelForSlider(id, rates, top, wanted));
     },
     setRange,

@@ -34,8 +34,8 @@ import './LoopArticle.css';
  *   buttons), where the result comes from (ResultLedger), the bonus programs as a listing, and the
  *   notes as numbered footnotes.
  *
- * `built` is the loop's history at its highest leverage at build time: the page shows it (and reads
- * without scripts) until the browser's history arrives, as long as the leverage is the highest.
+ * `built` is the loop's history at build time, at the leverage the page opens at: the page shows it
+ * (and reads without scripts) until the browser's history arrives, as long as the leverage is that.
  *
  *   <LoopArticle client:load loopId={id} built={points} />      // a loop's page
  *   <LoopArticle client:only="react" />                         // the old ?s= address, the 404 page

@@ -33,7 +33,7 @@ import type { SiteRates } from '../core/backend.ts';
 import { buildTimeEpoch } from '../core/data/build.ts';
 import type { Section } from '../core/views/chrome.ts';
 import type { OgImage } from '../lib/og-image.ts';
-import { holdHydrationScript, PAGE_RATES_ID, pageRatesJson, providePageRates } from '../lib/page-rates.ts';
+import { earlyRatesScript, holdHydrationScript, PAGE_RATES_ID, pageRatesJson, providePageRates } from '../lib/page-rates.ts';
 import { THEME_PAPER, themeScript } from '../lib/theme.ts';
 
 interface Props {
@@ -71,6 +71,7 @@ const fonts = [headFont, dataFont, dataFontStrong, textFont];
     {(['light', 'dark'] as const).map((scheme) => <meta name="theme-color" content={THEME_PAPER[scheme]} media={`(prefers-color-scheme: ${scheme})`} data-scheme={scheme} />)}
     <script is:inline set:html={themeScript()} />
     {fonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+    <script is:inline set:html={earlyRatesScript()} />
     <script is:inline>
       // The gates of the motion system (base.css): `js` lets entrances hide what they reveal;
       // `draw-ready` holds pen strokes back until they are seen. If the runtime has not started

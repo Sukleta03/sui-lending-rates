@@ -171,13 +171,14 @@ function sizeWords(top: Strategy): string {
     return 'but a plain deposit pays more at any size';
   }
   const upTo = `up to ${upToUsd(top.maxSizeUsd!)} of your own money`;
-  if (kind === 'deposit') return `and it beats a plain deposit ${upTo}`;
+  if (kind === 'deposit') return top.costsCounted ? `and its first year, costs paid, beats a plain deposit ${upTo}` : `and it beats a plain deposit ${upTo}, costs aside`;
   return kind === 'exit' ? `and it can be closed again with ${upTo}` : `and it fits ${upTo}`;
 }
 
 /**
  * What sets a loop's size limit: 'room' when a pool runs out of room, 'swap' when a swap finds no
- * route, 'exit' when a swap that closes it finds none or gets dear, 'deposit' when its own money moves the rates until a plain deposit pays more. `null`
+ * route, 'exit' when a swap that closes it finds none or gets dear, 'deposit' when its own money moves the rates until a plain deposit pays more (in the
+ * first year, opening and closing counted, unless `costsCounted` is false). `null`
  * without a limit.
  */
 export function sizeLimitKind(loop: Strategy): 'room' | 'swap' | 'exit' | 'deposit' | null {

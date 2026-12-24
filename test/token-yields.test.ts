@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { AbsentObjectError, type ChainHistory, GraphqlHistory } from '../src/chain/history.ts';
 import {
   aftermathRate,
@@ -16,6 +16,10 @@ import {
   voloRate,
   YieldCache,
 } from '../src/tokens/rates.ts';
+
+// Ondo's prices come from Ethereum: no test asks it.
+const ondoPrices = vi.hoisted(() => vi.fn(async (atMs: readonly number[]) => atMs.map(() => 1.15)));
+vi.mock('../src/tokens/ondo.ts', () => ({ ondoPrices }));
 
 /** Real states captured from mainnet on 2026-12-08/09; see each test for the checkpoint. */
 function fixture(): Record<string, any> {
@@ -163,7 +167,10 @@ describe('measuring the yields of every tracked token', () => {
   function stateOf(objectId: string, epoch: number): unknown {
     const f = fixture();
     const m = more();
+    const price = { value: '1246192464', update_time: Math.floor((T0 + (epoch - 1328) * DAY) / 1000) };
     const byId: Record<string, unknown> = {
+      // Current's price of sUSN, set at each epoch end.
+      '0x20cbadfde2d104f905e94aaeec49c07683b819ad7ee0c5513a9411f6aa9f36c3': { name: 'a::susn::SUSN', value: { spot: price, ema: price } },
       '0x47b224762220393057ebf4f70501b6e657c3e56684737568439a04f80849b2ca': f.haedal,
       [m.voloPool.objectId]: m.voloPool.json,
       [m.voloMetadata.objectId]: m.voloMetadata.json,
@@ -251,6 +258,16 @@ describe('measuring the yields of every tracked token', () => {
     expect(problems).toEqual([
       `token yield ${ISUI}: the state at the end of epoch 1328 last took in rewards in epoch 1300; the earlier windows could not be read: service unavailable`,
     ]);
+  });
+
+  it("measures USDY by its issuer's prices, and by the market's when they cannot be read", async () => {
+    ondoPrices.mockResolvedValueOnce([1.15, 1.15 * (1 + 0.0376 * (30 / 365))]);
+    expect((await measureYields(fakeHistory(), 1336)).yields.get(USDY)!.apr).toBeCloseTo(0.0376, 4);
+    expect(ondoPrices).toHaveBeenLastCalledWith([T0 - 23 * DAY, T0 + 7 * DAY]);
+    ondoPrices.mockRejectedValueOnce(new Error('unreachable'));
+    const { yields, problems } = await measureYields(fakeHistory(), 1336);
+    expect(yields.get(USDY)).toMatchObject({ apr: 0, aprFromMs: T0 - 23 * DAY });
+    expect(problems).toEqual([`token yield ${USDY}: unreachable; measured from the market price until the next epoch`]);
   });
 
   it('measures once per epoch and retries a measurement that failed', async () => {

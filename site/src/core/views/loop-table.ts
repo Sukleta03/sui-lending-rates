@@ -217,7 +217,7 @@ export const NO_MATCH_TEXT = 'Nothing matches these filters.';
 /** The line under the table: what the numbers assume, for `amountUsd` of own money. */
 export function tableFinePrint(amountUsd: number = LISTED_LOOP_USD): string {
   const own = amountUsd.toLocaleString('en-US', { maximumFractionDigits: 2 });
-  return `At today's rates, for $${own} of your own money at the highest leverage each app allows, before swap costs. The size limit is the most of your own money a loop takes, or the amount above which a plain deposit pays more. Open a loop to see it at a lower leverage.`;
+  return `At today's rates, for $${own} of your own money at the highest leverage each app allows, before swap costs. The size limit is the most of your own money a loop takes, or the amount above which a plain deposit brings more in the first year, costs counted where the loop earns them back in one. Open a loop to see it at a lower leverage.`;
 }
 
 /** What the visitor picked in the table. */

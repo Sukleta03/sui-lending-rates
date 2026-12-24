@@ -43,10 +43,18 @@ export function publishRates(next: SiteRates): void {
   for (const listener of listeners) listener();
 }
 
+/** The request for the rates that <head> made while the page was loading (`earlyRatesScript`), taken once. */
+function earlyRates(): Promise<Response | null> | undefined {
+  const page = window as { pressRates?: Promise<Response | null> };
+  const early = page.pressRates;
+  delete page.pressRates;
+  return early;
+}
+
 async function refresh(): Promise<void> {
   lastFetchMs = Date.now();
   try {
-    const response = await fetch(`${import.meta.env.BASE_URL}rates.json`, { cache: 'no-store' });
+    const response = (await earlyRates()) ?? (await fetch(`${import.meta.env.BASE_URL}rates.json`, { cache: 'no-store' }));
     if (!response.ok) return;
     const next = (await response.json()) as SiteRates;
     if (Array.isArray(next.coins) && next.coins.length > 0) publishRates(next);

@@ -4,7 +4,7 @@ import { type Snapshot, USD } from '../model.ts';
 import type { SiteCoinKind } from './types.ts';
 
 /** Dollar tokens that pay their yield through a rising price. A new one must be added here by hand. */
-const YIELD_DOLLARS = new Set(['USDY', 'RCUSDP', 'SUSDE', 'SSUIUSDE', 'SDEUSD', 'SUSDS', 'SBUCK']);
+const YIELD_DOLLARS = new Set(['USDY', 'RCUSDP', 'SUSDE', 'SSUIUSDE', 'SDEUSD', 'SUSDS', 'SBUCK', 'SUSN']);
 
 /** A plain-words category from the symbol. Loops pair coins of one category, so it must not be wrong for stablecoins. */
 export function kindOf(symbol: string): SiteCoinKind {

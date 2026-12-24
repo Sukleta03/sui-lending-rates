@@ -150,7 +150,7 @@ export function joinNotes(...notes: Array<string | null>): string | null {
 export interface BuiltHistory {
   /** The loop's 90-day average at its highest leverage; `null` when it has none. */
   average: PastAverage | null;
-  /** [ms, net APR] per day at the highest leverage. */
+  /** [ms, net APR] per day at the leverage the page opens at (`openingLevel`). */
   points: Array<[number, number]>;
   /** That the record stopped (`historyStopped`); `null` while it goes on. */
   stopped: string | null;

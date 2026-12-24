@@ -6,6 +6,9 @@ import { readJsonObjects } from '../chain/objects.ts';
 import { readChainTip } from '../chain/position.ts';
 import { DAY_MS, MS_PER_YEAR } from '../math/time.ts';
 import { type TokenRate, USD } from '../model.ts';
+import { parseCurrentPriceField } from '../protocols/current/parse.ts';
+import { CURRENT_PRICE_DECIMALS } from '../protocols/current/constants.ts';
+import { ondoPrices } from './ondo.ts';
 import { type ChainHistory, type EpochEnd, GraphqlHistory } from '../chain/history.ts';
 
 const SUI = canonicalCoinType('0x2::sui::SUI');
@@ -50,6 +53,11 @@ export interface TrackedToken {
   maxAgeMs?: number;
   /** The rate is posted by an operator every few days (Ember): its growth is measured by `postedSpan`. */
   posted?: true;
+  /**
+   * The issuer's own prices of the token at past moments (ms since 1970), where the state holds a
+   * market price: the growth is measured from these, and from the state only when they cannot be read.
+   */
+  issuerPrices?: (atMs: readonly number[]) => Promise<number[]>;
 }
 
 /** A posted rate that has not moved for longer than this counts the silence as days without growth. */
@@ -207,6 +215,16 @@ export function naviPriceRate(fieldJson: unknown): RateState {
   };
 }
 
+/**
+ * A price entry of Current's oracle, in dollars: kept as of the last transaction that used the
+ * market. For sUSN, whose Stork feed grows with the token's own rate (7.2% to 7.4% a year over
+ * every window of two weeks and more from October to December 2026).
+ */
+export function currentPriceRate(fieldJson: unknown): RateState {
+  const price = parseCurrentPriceField(fieldJson);
+  return { base: price.spot, tokens: 10n ** BigInt(CURRENT_PRICE_DECIMALS), refreshEpoch: null, updatedAtMs: price.spotUpdatedS * 1000 };
+}
+
 const single = (formula: (json: unknown) => RateState) => (states: unknown[]) => formula(states[0]);
 
 /** A token of the Spring standard: one state object, the common formula. */
@@ -302,12 +320,28 @@ const TRACKED: TrackedToken[] = [
     windowEpochs: 30,
     // NAVI's keepers update it every few minutes.
     maxAgeMs: DAY_MS,
+    issuerPrices: (atMs) => ondoPrices(atMs),
+  },
+  {
+    // Noon's staked USN. Its price in Current's oracle table, the only one on Sui.
+    coinType: canonicalCoinType('0x0a672389b7b73df60d40666ac9545433d59d3128086b9e3a425a66bbffdf4dc5::susn::SUSN'),
+    baseCoinType: USD,
+    stateIds: ['0x20cbadfde2d104f905e94aaeec49c07683b819ad7ee0c5513a9411f6aa9f36c3'],
+    formula: single(currentPriceRate),
+    windowEpochs: 30,
+    // Set when somebody uses the market, every day or few: measured from one setting to another.
+    posted: true,
   },
 ];
 
 /** Epochs a token's yield is measured over, by coin type: the history uses the same windows. */
 export function yieldWindowEpochs(coinType: string): number {
   return TRACKED.find((token) => token.coinType === coinType)?.windowEpochs ?? APR_WINDOW_EPOCHS;
+}
+
+/** The tokens whose growth is measured from their issuer's prices: the history takes the same prices for its days. */
+export function issuerPriced(): Array<{ coinType: string; issuerPrices: NonNullable<TrackedToken['issuerPrices']> }> {
+  return TRACKED.flatMap(({ coinType, issuerPrices }) => (issuerPrices === undefined ? [] : [{ coinType, issuerPrices }]));
 }
 
 /** A staking token is worth at least its base coin, and nothing here has come near doubling. */
@@ -515,6 +549,19 @@ export async function measureYields(
     });
   }
 
+  const issuerProblems: string[] = [];
+  for (const token of tracked) {
+    if (token.issuerPrices === undefined) continue;
+    const [from, to] = pointsOf(token, 0).map((point) => ends[point]!) as [EpochEnd, EpochEnd];
+    try {
+      const [start, end] = (await token.issuerPrices([from.atMs, to.atMs])) as [number, number];
+      yields.set(token.coinType, { apr: ((end / start - 1) * MS_PER_YEAR) / (to.atMs - from.atMs), aprFromMs: from.atMs, aprToMs: to.atMs });
+      failed.delete(token);
+    } catch (error) {
+      issuerProblems.push(`token yield ${token.coinType}: ${describeError(error)}; measured from the market price until the next epoch`);
+    }
+  }
+
   const problems = [...failed].map(([token, message]) => {
     const tried = !retry.includes(token)
       ? ''
@@ -523,7 +570,7 @@ export async function measureYields(
         : (otherFailure.get(token) ?? `; no window up to ${MAX_WINDOW_SHIFT} epochs earlier was sound either`);
     return `token yield ${token.coinType}: ${message}${tried}`;
   });
-  return { yields, problems };
+  return { yields, problems: [...problems, ...issuerProblems] };
 }
 
 /**

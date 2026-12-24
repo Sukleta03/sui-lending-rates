@@ -2,7 +2,7 @@ import { canonicalCoinType } from '../../chain/coin-type.ts';
 import { describeError } from '../../chain/errors.ts';
 import { decimalToNumber } from '../../math/fixed.ts';
 import { aprToApyPerSecond, ratesFor } from '../../math/rates.ts';
-import { DAY_MS, MAX_PRICE_AGE_MS, SECONDS_PER_YEAR } from '../../math/time.ts';
+import { MAX_PRICE_AGE_MS, MAX_SLOW_PRICE_AGE_MS, SECONDS_PER_YEAR } from '../../math/time.ts';
 import type { MarketSnapshot, PairMode, RateModel, ReserveSnapshot, RewardStream } from '../../model.ts';
 import { linearRewardEmission, type LinearProgram, type RewardCoin } from '../../rewards/emission.ts';
 import { rewardLine, sumAprs } from '../../rewards/streams.ts';
@@ -144,16 +144,11 @@ export type CurrentPrices = ReadonlyMap<number, ReadonlyMap<string, CurrentPrice
 
 const SUI = canonicalCoinType('0x2::sui::SUI');
 /**
- * Oldest a staking token's rate in SUI may be: it grows by a few percent a year, so a week changes
- * its value by less than a tenth of a percent, and the oracle often leaves it for a day or two.
- */
-const MAX_SUI_RATE_AGE_MS = 7 * DAY_MS;
-
-/**
  * Puts the coins the oracle prices in SUI (`suiPriced`, haSUI and other staking tokens) into the
  * dollar prices, as the contract's `get_usd_price` does: the price in SUI times SUI's own. The
  * dollar entry such a coin may still have is a leftover nobody updates. A rate older than
- * `MAX_SUI_RATE_AGE_MS` dates the price, which then counts as stale.
+ * `MAX_SLOW_PRICE_AGE_MS` dates the price, which then counts as stale (the oracle often leaves one
+ * for a day or two).
  */
 export function priceInDollars(prices: Map<number, Map<string, CurrentPriceRaw>>, suiPriced: ReadonlySet<string>, nowMs: number): void {
   const dollars = prices.get(CURRENT_USD_BASE_TOKEN);
@@ -166,7 +161,7 @@ export function priceInDollars(prices: Map<number, Map<string, CurrentPriceRaw>>
       dollars.delete(coinType);
       continue;
     }
-    const stale = nowMs - rate.spotUpdatedS * 1000 > MAX_SUI_RATE_AGE_MS;
+    const stale = nowMs - rate.spotUpdatedS * 1000 > MAX_SLOW_PRICE_AGE_MS;
     dollars.set(coinType, {
       coinType: rate.coinType,
       spot: (rate.spot * sui.spot) / unit,
@@ -217,18 +212,22 @@ export function currentLiquidationTerms(incentive: bigint, feeRate: bigint): { b
   return { penalty, bonus: (1 + penalty) * (1 - decimalToNumber(feeRate)) - 1 };
 }
 
-/** A coin's price in USD, trusted when it is fresh and kept in dollars (not in another coin). */
+/**
+ * A coin's price in USD, trusted when it is fresh and kept in dollars (not in another coin).
+ * `usable`: old, but not too old for a coin that grows slowly. The site lists such a reserve when
+ * the coin is one (`isSlowPrice` in `src/site/export.ts`), and then needs its rewards' rates.
+ */
 function currentPricing(
   price: CurrentPriceRaw | undefined,
   baseToken: number,
   nowMs: number,
-): { usd: number; smoothedUsd: number | null; trusted: boolean; updatedAtMs: number } {
-  if (price === undefined) return { usd: 0, smoothedUsd: null, trusted: false, updatedAtMs: 0 };
+): { usd: number; smoothedUsd: number | null; trusted: boolean; usable: boolean; updatedAtMs: number } {
+  if (price === undefined) return { usd: 0, smoothedUsd: null, trusted: false, usable: false, updatedAtMs: 0 };
   const scale = 10 ** CURRENT_PRICE_DECIMALS;
   const usd = Number(price.spot) / scale;
   const updatedAtMs = price.spotUpdatedS * 1000;
-  const trusted = baseToken === CURRENT_USD_BASE_TOKEN && usd > 0 && nowMs - updatedAtMs <= MAX_PRICE_AGE_MS;
-  return { usd, smoothedUsd: Number(price.ema) / scale, trusted, updatedAtMs };
+  const within = (ageMs: number) => baseToken === CURRENT_USD_BASE_TOKEN && usd > 0 && nowMs - updatedAtMs <= ageMs;
+  return { usd, smoothedUsd: Number(price.ema) / scale, trusted: within(MAX_PRICE_AGE_MS), usable: within(MAX_SLOW_PRICE_AGE_MS), updatedAtMs };
 }
 
 /** Lines of one side of a reserve, by reward coin. */
@@ -362,7 +361,7 @@ function currentReserveToSnapshot(
   const sideRewards = (managers: CurrentRewardManagerRaw[], side: 'supply' | 'borrow', tokensPerShare: number) => {
     const manager = managers.find((candidate) => canonicalCoinType(candidate.coinType) === coinType);
     if (manager === undefined) return [];
-    const stakedUsd = price.trusted ? (Number(manager.totalShares) / scale) * tokensPerShare * price.usd : 0;
+    const stakedUsd = price.usable ? (Number(manager.totalShares) / scale) * tokensPerShare * price.usd : 0;
     return rewardStreams(manager, stakedUsd, rewardCoins, context.nowMs, currentRewardLine(entry.market.id, coinType, side));
   };
   const supplyRewards = sideRewards(entry.depositRewards, 'supply', tokensPerReceipt);
