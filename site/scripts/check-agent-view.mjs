@@ -29,6 +29,8 @@ import { fileURLToPath } from 'node:url';
 const MAIN_START_BUDGET = 64 * 1024;
 /** The first characters of <main>'s text, where the lead's year and "UTC" must be (measured on 2026-12-11: within 100 on every page type). */
 const LEAD_CHARS = 300;
+/** What the page of an app whose profile is not read yet says (`APP_MISSING`): it has no figures to date and is not indexed. */
+export const NO_PROFILE = 'No profile of this app right now.';
 
 /** The page type of a built file (path relative to dist, with forward slashes). */
 export function typeOf(file) {
@@ -177,7 +179,7 @@ export function checkDist(dist, siteUrl) {
       const twice = doubledFigures(text);
       doubled += twice.length;
       if (twice.length > 0) problems.push(`${file}: ${twice.length} figures printed twice, first: "${twice[0]}"`);
-      if (INDEXED_TYPES.has(type)) {
+      if (INDEXED_TYPES.has(type) && !(type === 'app' && text.includes(NO_PROFILE))) {
         const lead = text.slice(0, LEAD_CHARS);
         const needsUtc = !DAY_DATED_TYPES.has(type);
         if (!/\b20\d\d\b/.test(lead) || (needsUtc && !/\bUTC\b/.test(lead))) {

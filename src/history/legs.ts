@@ -4,7 +4,7 @@ import type { SuiGrpcClient } from '../chain/client.ts';
 import type { CoinDirectory } from '../chain/coins.ts';
 import { describeError } from '../chain/errors.ts';
 import { readJsonIfThere, writeFileAtomic } from '../files.ts';
-import type { EpochEnd, GraphqlHistory, TypeIndex } from '../chain/history.ts';
+import type { EpochEnd, GraphqlHistory } from '../chain/history.ts';
 import { pastClient, type FieldListings, type PastObjects } from '../chain/past.ts';
 import { readChainTip } from '../chain/position.ts';
 import { DAY_MS, MS_PER_YEAR } from '../math/time.ts';
@@ -14,7 +14,7 @@ import { toSiteRates } from '../site/export.ts';
 import { dataLicense } from '../site/license.ts';
 import type { SiteHistory, SiteHistoryDay, SiteRates } from '../site/types.ts';
 import { APR_WINDOW_EPOCHS, checkFresh, issuerPriced, postedSpan, rateOf, readTokenRates, yieldWindowEpochs, type TrackedToken, type YieldCache } from '../tokens/rates.ts';
-import { findVaultTokens } from '../tokens/vault-providers.ts';
+import { findVaultTokens, type VaultIndex } from '../tokens/vault-providers.ts';
 
 /**
  * The rates of every leg once a day, for the history of strategies. Each day is the state at the
@@ -321,17 +321,17 @@ export function daysLackingVaults(history: SiteHistory, vaultIds: readonly strin
   return history.days.filter((_, i) => lacks(history.vaultRates, vaultIds, i) || lacks(history.vaultTimes, postedIds, i)).map((day) => day.epoch);
 }
 
-/** The tracked tokens of the vaults `ids`, found by type as the collector finds them. */
-async function vaultTokens(index: TypeIndex, ids: readonly string[], problems: string[]): Promise<TrackedToken[]> {
+/** The tracked tokens of the vaults `ids`, found as the collector finds them. */
+async function vaultTokens(index: VaultIndex, ids: readonly string[], problems: string[]): Promise<TrackedToken[]> {
   const found = await findVaultTokens(index, Date.now(), problems);
   const tokens = found.filter((token) => isVaultOf(token, ids));
-  for (const id of ids) if (!tokens.some((token) => token.stateIds[0] === id)) problems.push(`history vault ${id}: not found by type`);
+  for (const id of ids) if (!tokens.some((token) => token.stateIds[0] === id)) problems.push(`history vault ${id}: not found`);
   return tokens;
 }
 
-/** Whether `token` is the share of one of the vaults `ids`: a vault's share price comes from its one object, whose id is the vault's. */
+/** Whether `token` is the share of one of the vaults `ids`: the first of a share's states is its vault. */
 function isVaultOf(token: Pick<TrackedToken, 'stateIds'>, ids: readonly string[]): boolean {
-  return token.stateIds.length === 1 && ids.includes(token.stateIds[0]!);
+  return ids.includes(token.stateIds[0]!);
 }
 
 /**
@@ -341,30 +341,37 @@ function isVaultOf(token: Pick<TrackedToken, 'stateIds'>, ids: readonly string[]
  * 0 likewise. A request that fails throws.
  */
 export async function readVaultRates(past: PastObjects, tokens: TrackedToken[], ends: EpochEnd[]): Promise<Map<number, VaultDay>> {
-  const objects = await past.typedObjectsAt(ends.flatMap((end) => tokens.map((token) => ({ objectId: token.stateIds[0]!, checkpoint: end.checkpoint }))));
+  const objects = await past.typedObjectsAt(ends.flatMap((end) => tokens.flatMap((token) => token.stateIds.map((objectId) => ({ objectId, checkpoint: end.checkpoint })))));
+  let offset = 0;
   const prices = new Map<number, VaultDay>();
-  ends.forEach((end, i) => {
+  for (const end of ends) {
     const rates = new Map<string, number>();
     const times = new Map<string, number>();
-    tokens.forEach((token, j) => {
-      if (token.posted) times.set(token.stateIds[0]!, 0);
-      const object = objects[i * tokens.length + j];
-      if (object === undefined || object instanceof Error) {
-        // Absent (not created yet) is a fact about the day; a refused request is not.
-        if (object === undefined || isTransient(describeError(object))) throw object ?? new Error(`vault ${token.stateIds[0]}: not read`);
-        rates.set(token.stateIds[0]!, 0);
-        return;
-      }
+    for (const token of tokens) {
+      const vaultId = token.stateIds[0]!;
+      if (token.posted) times.set(vaultId, 0);
+      const states = objects.slice(offset, offset + token.stateIds.length);
+      offset += token.stateIds.length;
+      if (states.length !== token.stateIds.length) throw new Error(`vault ${vaultId}: not read`);
+      // Absent (not created yet) is a fact about the day; a refused request is not.
+      const refused = states.find((state) => state instanceof Error && isTransient(describeError(state)));
+      if (refused !== undefined) throw refused;
+      rates.set(vaultId, 0);
       try {
-        const state = checkFresh(token, token.formula([object.json]), end.atMs);
-        rates.set(token.stateIds[0]!, Number(rateOf(state, token.bounds?.rate).toPrecision(8)));
-        if (token.posted) times.set(token.stateIds[0]!, state.updatedAtMs ?? 0);
+        const jsons = states.map((state) => {
+          if (state instanceof Error) throw state;
+          return state.json;
+        });
+        const state = checkFresh(token, token.formula(jsons, end.atMs), end.atMs);
+        const rate = Number(rateOf(state, token.bounds?.rate).toPrecision(8));
+        if (token.posted) times.set(vaultId, state.updatedAtMs ?? 0);
+        rates.set(vaultId, rate);
       } catch {
-        rates.set(token.stateIds[0]!, 0);
+        // No sane price that day: the 0 stands.
       }
-    });
+    }
     prices.set(end.epoch, { rates, times });
-  });
+  }
   return prices;
 }
 
@@ -448,7 +455,6 @@ export function assembleHistory(
     for (const [id, time] of times ?? []) day.vaultTimes.set(id, time);
   }
   for (const share of shares) {
-    if (share.stateIds.length !== 1) continue;
     if (share.posted) postedVault.set(share.coinType, share.stateIds[0]!);
     windows.set(share.coinType, share.windowEpochs ?? APR_WINDOW_EPOCHS);
     for (const day of days.values()) {

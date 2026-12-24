@@ -31,9 +31,10 @@ export interface TrackedToken {
   coinType: string;
   /** The coin the token is redeemable for. */
   baseCoinType: string;
-  /** Shared objects that hold the token's backing and supply, in the order `formula` takes them. */
+  /** Objects that hold the token's backing and supply, in the order `formula` takes them; of a vault's share, the vault comes first. */
   stateIds: string[];
-  formula: (states: unknown[]) => RateState;
+  /** `atMs`: the moment the states are of, for a price kept outside them (Volo SUI Prime). */
+  formula: (states: unknown[], atMs: number) => RateState;
   /**
    * `false` for a token whose state does not record the epoch of its last reward update: it is
    * read at every epoch end of the window, and its edge steps are checked (`checkEdgeSteps`).
@@ -146,6 +147,12 @@ export function haedalRate(stateJson: unknown): RateState {
   };
 }
 
+/** The objects behind vSUI's rate, in the order `voloRate` takes them: Volo's stake pool and the coin's metadata. */
+export const VOLO_STATE_IDS = [
+  '0x2d914e23d82fedef1b5f56a32d5c64bdcc3087ccfea2b4d6ea51a71f587840e5',
+  '0x680cd26af32b2bde8d3361e804c53ec1d1cfe24c7f039eb7f549e8dfde389a60',
+];
+
 /**
  * vSUI supply that `cert::get_total_supply_value` leaves out: a constant in the deployed
  * bytecode (package 0x68d22cf8…, version 2), although Volo's public source has 0 there.
@@ -256,10 +263,7 @@ const TRACKED: TrackedToken[] = [
   {
     coinType: canonicalCoinType('0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT'),
     baseCoinType: SUI,
-    stateIds: [
-      '0x2d914e23d82fedef1b5f56a32d5c64bdcc3087ccfea2b4d6ea51a71f587840e5',
-      '0x680cd26af32b2bde8d3361e804c53ec1d1cfe24c7f039eb7f549e8dfde389a60',
-    ],
+    stateIds: VOLO_STATE_IDS,
     formula: ([pool, metadata]) => voloRate(pool, metadata),
   },
   {
@@ -490,7 +494,7 @@ export async function measureYields(
       return (point: number) => {
         const jsons = byPoint.get(point)!;
         for (const json of jsons) if (json instanceof Error) throw json;
-        return checkFresh(token, token.formula(jsons), ends[point]!.atMs);
+        return checkFresh(token, token.formula(jsons, ends[point]!.atMs), ends[point]!.atMs);
       };
     });
   };
@@ -629,7 +633,7 @@ export async function readTokenRates(
       rates.push({
         coinType: token.coinType,
         baseCoinType: token.baseCoinType,
-        rate: rateOf(checkFresh(token, token.formula(jsons), nowMs), token.bounds?.rate),
+        rate: rateOf(checkFresh(token, token.formula(jsons, nowMs), nowMs), token.bounds?.rate),
         ...(measured.yields.get(token.coinType) ?? NO_YIELD),
       });
     } catch (error) {

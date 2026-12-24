@@ -246,7 +246,7 @@ export function aboutView(rates: SiteRates, email: string = SITE_CONTACT_EMAIL, 
       id: 'vaults',
       heading: 'Vaults',
       blocks: [
-        p(`A vault’s rate is the growth of its share price over about the last 30 days, after its fees, as a yearly figure: what it earned, not what it promises. Where an operator posts the price every few days (Ember), the growth is counted from post to post. Rewards a vault pays apart from its price are not in it. Current’s vault has no share price: its rate is the interest its manager set plus the counted bonus. A vault is shown when it holds at least ${LEAST_SUPPLIED} at a price the apps trust.`),
+        p(`A vault’s rate is the growth of its share price over about the last 30 days, after its fees, as a yearly figure: what it earned, not what it promises. Where an operator posts the price every few days or once a week (Ember, Volo SUI Prime), the growth is counted from post to post. Rewards a vault pays apart from its price are not in it. Current’s vault has no share price: its rate is the interest its manager set plus the counted bonus. A vault is shown when it holds at least ${LEAST_SUPPLIED} at a price the apps trust.`),
       ],
     },
     {

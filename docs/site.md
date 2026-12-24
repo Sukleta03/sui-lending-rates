@@ -74,8 +74,8 @@ otherwise.
 
 ## Vaults
 
-`/vaults` shows Ember vaults, Haedal Lending Vault pools, NAVI vaults and Bucket's savings pool
-apart from lending rates, grouped by the coin they take, the largest first, with no sorting by
+`/vaults` shows Ember vaults, Haedal Lending Vault pools, NAVI vaults, two Volo vaults and
+Bucket's savings pool apart from lending rates, grouped by the coin they take, the largest first, with no sorting by
 yield. Each card has:
 
 - the share price's growth over the last 30 epochs as a yearly figure, and a chart of the share

@@ -19,7 +19,7 @@ const recordOf = (incidents: SiteIncident[]) => trustScoreOf(profile(incidents),
 
 describe('incidents kept by hand', () => {
   it('each name a source and a past day', () => {
-    expect(own.map(({ id }) => id).sort()).toEqual(['deepbook-margin', 'fluid', 'haedal', 'navi', 'navi-vaults', 'suilend']);
+    expect(own.map(({ id }) => id).sort()).toEqual(['deepbook-margin', 'fluid', 'haedal', 'navi', 'navi-vaults', 'suilend', 'volo']);
     for (const { incident } of own) {
       expect(incident.url).toMatch(/^https:\/\//);
       expect(incident.atMs).toBeLessThan(NOW);
@@ -30,7 +30,7 @@ describe('incidents kept by hand', () => {
   it('replace DefiLlama’s record of the same incident, whose summary of Volo’s does not add up', () => {
     const hack = (day: number, name: string) => ({ parentProtocolId: 'parent#navi', date: day / 1000, name, amount: 3_500_000, returnedFunds: null, description: 'The team recovered ~$3.44M (90%) of funds.' });
     const hacks = [hack(Date.UTC(2026, 3, 21), 'Volo Vault'), hack(Date.UTC(2025, 0, 5), 'Another')];
-    for (const id of ['navi', 'navi-vaults']) {
+    for (const id of ['navi', 'navi-vaults', 'volo']) {
       const { incidents } = profileOf(id, PROFILE_SOURCES[id]!, { parentProtocol: 'parent#navi' }, null, null, null, hacks);
       expect(incidents.map((incident) => [incident.product, incident.url !== undefined])).toEqual([['Volo Vault', true], ['Another', false]]);
       expect(incidents[0]!.description).not.toContain('90%');

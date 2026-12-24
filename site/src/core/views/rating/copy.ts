@@ -68,7 +68,7 @@ export const RATING_RULES: Array<{ key: keyof typeof TRUST_MAX; name: string; sh
     short: 'Prices',
     name: 'Price sources (share price for a vault provider)',
     max: TRUST_MAX.oracles,
-    rule: "One price source 5, two 8, three or more 10. For a vault provider, who sets the share price: worked out on chain from what the vault holds 10, posted by the vault's operator 5.",
+    rule: "One price source 5, two 8, three or more 10. For a vault provider, who sets the share price: worked out on chain from what the vault holds 10, posted by the vault's operator 5, also when only some of its vaults work that way.",
   },
   {
     key: 'income',

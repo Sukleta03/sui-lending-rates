@@ -10,8 +10,8 @@ It reads lending apps and vaults from on-chain objects and answers three questio
 - what loops and vaults pay, at what risk, and for how much money.
 
 Apps: Suilend, NAVI (with its isolated markets), Scallop, Current, Fluid and DeepBook Margin.
-Vaults: Ember, Haedal Lending Vault, NAVI's vaults and Bucket savings. It holds no funds and sends
-no transactions.
+Vaults: Ember, Haedal Lending Vault, NAVI's and Volo's vaults and Bucket savings. It holds no
+funds and sends no transactions.
 
 ## How it works
 
@@ -118,7 +118,8 @@ docs/                 how it all works
   [DeepBook Margin](docs/protocols/deepbook-margin.md)
 - Vaults and tokens: [Ember](docs/protocols/ember.md),
   [Haedal](docs/protocols/haedal-lending-vault.md),
-  [NAVI Curator](docs/protocols/navi-curator.md), [Bucket](docs/protocols/bucket.md),
+  [NAVI Curator](docs/protocols/navi-curator.md), [Volo](docs/protocols/volo-vaults.md),
+  [Bucket](docs/protocols/bucket.md),
   [rcUSDp and USDY](docs/protocols/r25-usdy.md)
 - [Adding a protocol or a coin](docs/adding-a-protocol.md)
 

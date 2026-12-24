@@ -59,7 +59,7 @@ describe('Haedal Lending Vault pools', () => {
     const problems: string[] = [];
     const [token] = await haedalVaultTokens(index, 0, problems);
     expect(token).toMatchObject({ stateIds: [pool.objectId], windowEpochs: 30 });
-    expect(token!.formula([pool.json])).toEqual(haedalVaultRate(pool.json));
+    expect(token!.formula([pool.json], 0)).toEqual(haedalVaultRate(pool.json));
     expect(problems).toEqual([]);
   });
 });

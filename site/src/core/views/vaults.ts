@@ -24,7 +24,7 @@ export const VAULTS_PAGE = {
   title: withSite('Sui yield vaults compared: Ember, Haedal, NAVI'),
   /** The meta description. */
   description:
-    'Ember, Haedal, NAVI, Bucket and Current vaults on Sui: what each pays, who sets its price or rate, how withdrawals work and what can go wrong.',
+    'Ember, Haedal, NAVI, Volo, Bucket and Current vaults on Sui: what each pays, who sets its price or rate, how withdrawals work and what can go wrong.',
   /** True: search engines may list the page (every date on it carries its year). */
   index: true,
   /** The page heading. */
@@ -197,16 +197,16 @@ export interface VaultCardView {
     /** The highest fee on the rest, a fraction of 1. */
     fee: number;
   } | null;
-  /** "a 0.3% fee on withdrawals now", "free up to $50K, a 0.3% fee above that" or (Ember) "a 0.05% fee on every withdrawal"; null when there is no fee. */
+  /** "a 0.3% fee on withdrawals now", "free up to $50K, a 0.3% fee above that" or (Ember, Volo) "a 0.05% fee on every withdrawal"; null when there is no fee. */
   exitText: string | null;
   /** "$489k of $2.2M can leave now", when a good part of the vault is lent out; else `null`. */
   availableText: string | null;
-  /** Withdrawals waiting for the operator (Ember); null when not known. */
+  /** Withdrawals waiting for the operator (Ember, Volo); null when not known. */
   queue: {
     /** Withdrawal requests waiting. */
     requests: number;
-    /** Dollars they ask for. */
-    usd: number;
+    /** Dollars they ask for; null when only their number is known. */
+    usd: number | null;
   } | null;
   /** "3 waiting" or "3 waiting, $12K"; null when nothing waits. */
   queueText: string | null;
@@ -262,6 +262,7 @@ function interestText({ interestApr, rewardApr, todayRewardApr, rewardsEndAtMs }
 export function vaultCardView(vault: SiteVault, nowMs: number): VaultCardView {
   const provider = VAULT_APPS[vault.provider];
   const known = vaultFactsOf(vault.id);
+  const priceSource = known?.price ?? provider.price;
   const stillDays = vault.priceUpdatedAtMs === null ? null : Math.floor((nowMs - vault.priceUpdatedAtMs) / DAY_MS);
   const windowText =
     vault.aprFromMs === null || vault.aprToMs === null ? '' : ` ${vaultWindowText(vault.aprFromMs, vault.aprToMs)}`;
@@ -282,7 +283,7 @@ export function vaultCardView(vault: SiteVault, nowMs: number): VaultCardView {
   const limitText = vault.dayLimitUsd === undefined ? null : `at most ${shortUsd(vault.dayLimitUsd)} a day for all depositors together`;
   const queueText =
     vault.queue !== null && vault.queue.requests > 0
-      ? `${vault.queue.requests} waiting${vault.queue.usd >= QUEUE_USD_SHOWN_FROM ? `, ${shortUsd(vault.queue.usd)}` : ''}`
+      ? `${vault.queue.requests} waiting${vault.queue.usd !== null && vault.queue.usd >= QUEUE_USD_SHOWN_FROM ? `, ${shortUsd(vault.queue.usd)}` : ''}`
       : null;
   const roomText = vault.paused ? 'Paused' : vault.roomUsd === null ? 'No cap' : upToUsd(vault.roomUsd);
   const feeText = vault.performanceFee === null ? null : `${shareText(vault.performanceFee)}, already out of the yield`;
@@ -290,7 +291,7 @@ export function vaultCardView(vault: SiteVault, nowMs: number): VaultCardView {
     fact('holds', assetsText, [], true),
     ...(known?.manager === undefined ? [] : [fact('manager', known.manager, [], false)]),
     ...(vault.interest === undefined
-      ? [fact('priceSource', provider.price, [], false), fact('priceMoved', priceMovedText, [stillText], true)]
+      ? [fact('priceSource', priceSource, [], false), fact('priceMoved', priceMovedText, [stillText], true)]
       : [fact('rateSource', provider.price, [], false)]),
     fact('withdrawals', provider.withdraw, [known?.exitTime ?? null, availableText, limitText, exitText, exitText === null ? null : (known?.feeSeen ?? null), queueText], false),
     fact('room', roomText, [], true),
@@ -312,7 +313,7 @@ export function vaultCardView(vault: SiteVault, nowMs: number): VaultCardView {
     name: vault.name,
     symbol: vault.symbol,
     aboutText: known?.invests ?? null,
-    riskText: provider.risk,
+    riskText: known?.risk ?? provider.risk,
     apr: vault.apr,
     aprText: vault.apr === null ? '—' : `${percent(vault.apr)}%`,
     aprFromMs: vault.aprFromMs,
@@ -323,7 +324,7 @@ export function vaultCardView(vault: SiteVault, nowMs: number): VaultCardView {
     yieldText,
     assetsUsd: vault.assetsUsd,
     assetsText,
-    priceSource: provider.price,
+    priceSource,
     priceUpdatedAtMs: vault.priceUpdatedAtMs,
     priceMovedText,
     stillDays,

@@ -42,7 +42,7 @@ export function toSiteVaults(snapshot: Snapshot, quotedPrices: ReadonlyMap<strin
       roomUsd: vault.depositRoom === null ? null : Math.round(vault.depositRoom * priceUsd),
       paused: vault.paused,
       priceUpdatedAtMs: vault.priceUpdatedAtMs,
-      queue: vault.queue === null ? null : { requests: vault.queue.requests, usd: Math.round(vault.queue.coins * priceUsd) },
+      queue: vault.queue === null ? null : { requests: vault.queue.requests, usd: vault.queue.coins === null ? null : Math.round(vault.queue.coins * priceUsd) },
       performanceFee: vault.performanceFee,
       exit: vault.exit === undefined ? null : { freeUsd: Math.round((vault.exit.freeCoins + freeFromMarket(vault, cashOf)) * priceUsd), fee: vault.exit.fee },
       availableUsd: availableUsd(vault, cashOf, priceUsd),

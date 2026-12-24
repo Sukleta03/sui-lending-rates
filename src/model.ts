@@ -20,12 +20,12 @@ export type ProtocolId = (typeof PROTOCOL_IDS)[number];
  * Every provider of the vaults the site shows, in the order a pass reads them. A list typed by
  * `VaultProvider` (`src/tokens/vault-providers.ts`) must name each one.
  */
-export const VAULT_PROVIDER_IDS = ['ember', 'haedal', 'navi', 'bucket'] as const;
+export const VAULT_PROVIDER_IDS = ['ember', 'haedal', 'navi', 'bucket', 'volo'] as const;
 
 export type VaultProvider = (typeof VAULT_PROVIDER_IDS)[number];
 
 /** A vault provider's id as an app of its own; NAVI's vaults are apart from its lending. */
-export type VaultAppId = 'ember' | 'haedal' | 'navi-vaults' | 'bucket';
+export type VaultAppId = 'ember' | 'haedal' | 'navi-vaults' | 'bucket' | 'volo';
 
 /** Every app the site profiles. A table of apps checked against it must name each one. */
 export type AppId = ProtocolId | VaultAppId;
@@ -66,7 +66,7 @@ export interface Snapshot {
   markets: MarketSnapshot[];
   /** Collateral and debt pairs that get better terms than the reserves' own. */
   pairModes: PairMode[];
-  /** Vaults that put a deposit to work for their share holders (Ember, Haedal Lending Vault, NAVI, Bucket). */
+  /** Vaults that put a deposit to work for their share holders (Ember, Haedal Lending Vault, NAVI, Bucket, Volo). */
   vaults?: VaultSnapshot[];
   /** Minting and Ember Atomic for the Ember shares the markets list: the ways in and out no DEX gives. */
   shareWays?: import('./swaps/ember.ts').ShareWay[];
@@ -85,7 +85,7 @@ export interface VaultSnapshot {
   vaultId: string;
   name: string;
   depositCoinType: string;
-  /** The share's coin type; the vault's id where shares are a ledger in the vault, not a coin (NAVI, Bucket). */
+  /** The share's coin type; the vault's id where shares are a ledger in the vault, not a coin (NAVI, Bucket, Volo). */
   shareCoinType: string;
   /** Deposit coins the shares are worth, in whole coins. */
   assets: number;
@@ -93,26 +93,27 @@ export interface VaultSnapshot {
   depositRoom: number | null;
   paused: boolean;
   /**
-   * When the share price last changed: posted by the operator (Ember), the oldest sync of a
-   * balance holding money (Haedal, NAVI) or the last interest added (Bucket). `null` when it never was.
+   * When the share price last changed: posted by the operator (Ember) or set by a weekly round (Volo
+   * SUI Prime), the oldest sync of a balance holding money (Haedal, NAVI) or the last interest added
+   * (Bucket, Volo's Multiply). `null` when it never was.
    */
   priceUpdatedAtMs: number | null;
-  /** Withdrawals waiting for the operator (Ember): requests and the deposit coins they are worth. */
-  queue: { requests: number; coins: number } | null;
+  /** Withdrawals waiting for the operator (Ember, Volo): requests and the deposit coins they are worth, `null` where only their number is read. */
+  queue: { requests: number; coins: number | null } | null;
   /** Part of the yield the vault keeps as its fee, a fraction; `null` where it is not known. */
   performanceFee: number | null;
-  /** Where the deposits are (Haedal, NAVI): each app's balance and its target share, idle as `idle`. */
+  /** Where the deposits are (Haedal, NAVI, Volo): each app's balance and its target share, idle as `idle`. */
   allocations: VaultAllocation[] | null;
   /**
    * What leaving costs: deposit coins that can be withdrawn without a fee (NAVI: the idle balance
-   * and what the default market, `freeMarket`, holds, as far as it has money free; Ember: none,
-   * every withdrawal pays it), and the highest fee on the rest, a fraction.
+   * and what the default market, `freeMarket`, holds, as far as it has money free; Ember and Volo:
+   * none, every withdrawal pays it), and the highest fee on the rest, a fraction.
    */
   exit?: { freeCoins: number; freeMarket?: { app: string; coins: number }; fee: number };
 }
 
 export interface VaultAllocation {
-  /** The app's id on the site where known (`current`, `navi`, …), else its name in the vault, or `idle`. */
+  /** The app's id on the site where known (`current`, `navi`, …), else its name in the vault, `idle`, or `drawn` for money its manager holds. */
   app: string;
   coins: number;
   /** Target share of the vault's assets, a fraction; 0 where the vault sets none (NAVI). */

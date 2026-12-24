@@ -91,12 +91,12 @@ export type AppCategory = 'lending' | 'vaults';
 /**
  * A provider of the vaults on /vaults. Its share price is either posted by an operator
  * (`operator`: Ember) or worked out on chain from what the vault holds (`holdings`: Haedal,
- * NAVI, Bucket).
+ * NAVI, Bucket); `mixed` where that differs from vault to vault (Volo).
  */
 export interface VaultApp {
   /** `SiteVault['provider']` of its vaults in the rates. */
   provider: VaultProvider;
-  sharePrice: 'operator' | 'holdings';
+  sharePrice: 'operator' | 'holdings' | 'mixed';
 }
 
 /** Who signs a kind of admin action: one plain key, or a multisig needing `threshold` of `keys`. */

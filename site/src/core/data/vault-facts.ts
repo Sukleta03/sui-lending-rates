@@ -9,6 +9,10 @@ export interface VaultFacts {
   manager?: string;
   /** How long a withdrawal takes by the manager's own word: "up to 7 days, Ember says". */
   exitTime?: string;
+  /** Where its share price comes from, where that is not the same for every vault of the provider. */
+  price?: string;
+  /** What can go wrong with it, where that is not the same for every vault of the provider. */
+  risk?: string;
   /** Whether the exit fee was paid of late; said after the fee, only while there is one. */
   feeSeen?: string;
 }
@@ -75,6 +79,23 @@ const VAULT_FACTS: Readonly<Record<string, VaultFacts>> = {
   },
   // Bucket savings (sUSDB): https://docs.bucketprotocol.io/mechanism/usdb-peg.md
   '0xa0bfd8f31cc869c5f91cc23cb24414f3e225f015d269803279dc8a2179ce964f': { invests: "Bucket's savings pool: it holds USDB and earns a rate Bucket sets.", exitTime: 'you get USDB; changing it to USDC costs 0.30%' },
+  // Volo's vaults, read from the chain on 2026-12-24: the Multiply vault's NAVI account; what the curator of
+  // SUI Prime holds and signs (0x99db3734…c503d1); the rounds of 45 days (`DepositExecuted`, `WithdrawExecuted`).
+  // SUI/vSUI Multiply
+  '0x4b7349d64e06d296c894fba6aad84988a299981675eeb25bc2ac29878d878caa': {
+    invests: "A loop on NAVI: vSUI deposited, SUI borrowed against it and staked again, to about 3.3 times the vault's own money in December 2026.",
+    price: 'The vSUI and the SUI loan it has on NAVI, worked out on chain',
+    exitTime: 'paid once a day so far',
+    risk: "When borrowing SUI costs more than vSUI earns, the share price falls, and a liquidation would take part of your money. In April 2026 a stolen admin key drained about $3.5M from three other Volo vaults; most was recovered, and Volo says it covered the rest.",
+  },
+  // Volo SUI Prime
+  '0x9e5f6de2bbef99ab554c064765e762483a6babab1eac6b8ef328c521c01a266c': {
+    invests: "The SUI goes to a curator's own address. On chain it is seen in NAVI's vaults, in loops on Suilend and Volo, and in the liquidity pool of a perpetuals exchange.",
+    manager: 'A curator Volo approved, not named on chain',
+    price: 'Stated by its curator once a week and approved by Volo; the contract does not check it',
+    exitTime: 'paid once a week so far, on Tuesdays; a deposit waits for the same day and pays 0.02%',
+    risk: 'The money leaves the contract, and nothing on chain checks what the curator says it is worth. You can lose part or all of it. In April 2026 a stolen admin key drained about $3.5M from three other Volo vaults; most was recovered, and Volo says it covered the rest.',
+  },
 };
 
 /** What is known by hand of the vault `id`; undefined for a vault nobody has read up on. */

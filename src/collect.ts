@@ -59,7 +59,7 @@ export async function collectSnapshot(
       .then((vaultTokens) => readTokenRates(reading, undefined, { vaultTokens, nowMs: takenAtMs }))
       .catch((error: unknown) => ({ rates: [], problems: [problemOf('token rates', error)] })),
     finding
-      .then((found) => readVaults(reading, found, (types) => coins.decimals(types)))
+      .then((found) => readVaults(reading, found, (types) => coins.decimals(types), takenAtMs))
       .catch((error: unknown) => ({ vaults: [], problems: [problemOf('vaults', error)] })),
     merkl.read(takenAtMs),
   ]);

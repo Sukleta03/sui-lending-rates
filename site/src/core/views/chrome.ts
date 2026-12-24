@@ -37,7 +37,7 @@ export const NOT_AFFILIATED = `${SITE_NAME} is an independent project and is not
 /** The footer's two statements, in order. Both must be on every page, word for word. */
 export const FOOTER_LINES: readonly string[] = [
   NOT_AFFILIATED,
-  'Rates are information, not financial advice. Data: the Sui blockchain (Suilend, NAVI, Scallop, Current, Fluid, DeepBook Margin, Ember, Haedal, Bucket), Merkl, DefiLlama (also app logos), Cetus swap quotes.',
+  'Rates are information, not financial advice. Data: the Sui blockchain (Suilend, NAVI, Scallop, Current, Fluid, DeepBook Margin, Ember, Haedal, Volo, Bucket), Merkl, DefiLlama (also app logos), Cetus swap quotes.',
 ];
 
 /**

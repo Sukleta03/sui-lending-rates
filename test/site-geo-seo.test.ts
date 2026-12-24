@@ -17,8 +17,9 @@ import { EARN_PAGE } from '../site/src/core/views/earn/copy.ts';
 import type { ProseBlock } from '../site/src/core/views/prose.ts';
 import { groupPageView } from '../site/src/core/views/loop-table.ts';
 import { VAULTS_PAGE } from '../site/src/core/views/vaults.ts';
+import { APP_MISSING } from '../site/src/core/views/apps/copy.ts';
 // @ts-expect-error: a plain script without types, run after every build.
-import { checkDist, doubledFigures, INDEXED_TYPES, naiveText, typeOf } from '../site/scripts/check-agent-view.mjs';
+import { checkDist, doubledFigures, INDEXED_TYPES, naiveText, NO_PROFILE, typeOf } from '../site/scripts/check-agent-view.mjs';
 
 const SITE = new URL('https://example.org');
 const rates = JSON.parse(readFileSync(resolve(import.meta.dirname, '../site/public/rates.json'), 'utf8')) as SiteRates;
@@ -330,6 +331,13 @@ describe('the agent-view check', () => {
     }</head><body><main>${main}</main></body></html>`;
   const LEAD = `<h1>About</h1><p>As of <time datetime="${LASTMOD}">10 Dec 2026, 20:02 UTC</time>, it reads 18 coins.</p>`;
   const sitemap = (paths: string[]) => sitemapXml(SITE, paths, Date.parse(LASTMOD));
+
+  it('lets the page of an app without a profile yet pass undated, and no other page', () => {
+    expect(JSON.stringify(APP_MISSING)).toContain(NO_PROFILE);
+    const missing = `<h1>Volo</h1><p>${NO_PROFILE}</p>`;
+    const dir = dist({ 'apps/volo.html': page('/apps/volo', false, missing), 'about.html': page('/about', false, missing), 'robots.txt': robotsTxt(undefined) });
+    expect(checkDist(dir, null).problems.map((problem: string) => problem.split(':')[0])).toEqual(['about.html']);
+  });
 
   it('passes an indexable build whose pages and sitemap agree', () => {
     const dir = dist({

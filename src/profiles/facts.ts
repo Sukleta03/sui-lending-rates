@@ -36,6 +36,9 @@ export interface ProfileFacts {
   incidents?: SiteIncident[];
 }
 
+const VOLO_CODE = 'https://github.com/Sui-Volo/volo-smart-contracts';
+const VOLO_REPORT = (file: string) => `${VOLO_CODE}/blob/main/audit/${file}`;
+
 /** Told in our words: DefiLlama's summary gives the recovered part as 90%, which is of the money that had left Sui. */
 const VOLO_INCIDENT: SiteIncident = {
   atMs: Date.UTC(2026, 3, 21),
@@ -344,5 +347,30 @@ export const PROFILE_FACTS: Record<string, ProfileFacts> = {
     ],
     // Its public repository holds the V2 interface only: the functions' bodies are `abort 0`.
     sourceCode: { public: false, url: 'https://github.com/Bucket-Protocol/bucket-interface' },
+  },
+  volo: {
+    // The vaults' reports only; Volo's staking (vSUI) has its own. Read 2026-12-24.
+    audits: [
+      { firm: 'Veridise', date: '2026-03', scope: 'Vaults, version 1.3 and several NAVI markets', url: VOLO_REPORT('Vault_V1.3_Audit_Veridise_2026.pdf') },
+      { firm: 'Veridise', date: '2025-07', scope: 'Vaults', url: VOLO_REPORT('Vault_Full_Audit_Veridise_2025.pdf') },
+      { firm: 'Certora', date: '2025', scope: 'Vaults', url: VOLO_REPORT('Vault_Full_Audit_Certora_2025.pdf') },
+    ],
+    notes: [
+      {
+        text: 'Volo belongs to NAVI, whose app offers these vaults next to its own. They run on another contract than NAVI\'s vaults, with other keys, so they have a profile of their own.',
+        url: VOLO_CODE,
+      },
+      {
+        text: "The two vaults on this site work differently. SUI/vSUI Multiply keeps its money in NAVI's main market, and its share price is worked out on chain. Volo SUI Prime sends its SUI to a curator's own address: once a week the curator states what it is worth and a Volo operator approves the figure, which the contract does not check.",
+        url: `${SUISCAN}/object/0x9e5f6de2bbef99ab554c064765e762483a6babab1eac6b8ef328c521c01a266c`,
+      },
+      { text: 'Deposits and withdrawals are requests that a Volo operator settles, with no deadline on chain. In November and December 2026 that was once a day for Multiply and once a week for SUI Prime.', url: null },
+      { text: "The admin's changes (pauses, fees, operators, price sources) apply at once; the contract has no timelock.", url: VOLO_CODE },
+      { text: 'Volo lists a December 2025 audit of the part that lets outside curators run a vault, without the firm or a public report. The price source was changed in September 2026, after the newest report.', url: 'https://volosui.gitbook.io/volo/volo-vaults/audit' },
+      { text: "Volo names a HackenProof bug bounty that covers its contracts. We could not read its rewards, so it is not counted here.", url: 'https://github.com/Sui-Volo/volo-smart-contracts/blob/main/SECURITY.md' },
+      { text: 'DefiLlama counts only a small part of the money in these vaults (about $0.2M on 24 December 2026, when the two shown here held $2.7M), so the size in this profile is far too low.', url: 'https://defillama.com/protocol/volo-vault' },
+    ],
+    incidents: [VOLO_INCIDENT],
+    sourceCode: { public: true, url: VOLO_CODE },
   },
 };

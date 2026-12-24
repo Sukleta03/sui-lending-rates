@@ -64,8 +64,8 @@ PPLUS), or of a staking token (haSUI, vSUI, sSUI), shows the growth as a part of
 
 ## Vaults
 
-`src/tokens/vault-providers.ts` lists the providers. Each one finds its vaults by type, once an
-hour, and describes each: size, room, queue, fees, where the money is.
+`src/tokens/vault-providers.ts` lists the providers. Each one finds its vaults by type (Volo's
+two are kept by id), once an hour, and describes each: size, room, queue, fees, where the money is.
 
 | Provider | Vault type | Share price | Details |
 | --- | --- | --- | --- |
@@ -73,10 +73,11 @@ hour, and describes each: size, room, queue, fees, where the money is.
 | Haedal | `vault_pool::VaultPool<T, LP>` | from balances in apps | [haedal-lending-vault.md](protocols/haedal-lending-vault.md) |
 | NAVI Curator | `navi_vault::Vault<T>` | from balances in markets | [navi-curator.md](protocols/navi-curator.md) |
 | Bucket | `saving::SavingPool<T>` | pool balance over shares | [bucket.md](protocols/bucket.md) |
+| Volo | `vault::Vault<T>`, two by id | Multiply: from its loop on NAVI; SUI Prime: stated weekly by its curator | [volo-vaults.md](protocols/volo-vaults.md) |
 
 Vault yields are measured over 30 epochs, because their prices move in steps. A rate that goes
-down is shown as a negative yield. NAVI and Bucket shares are ledger entries, not coins: the
-vault's id stands for the share's coin type.
+down is shown as a negative yield. NAVI, Bucket and Volo shares are ledger entries, not coins:
+the vault's id stands for the share's coin type.
 
 `/vaults` lists vaults of $250k and up with a trusted price for their coin. A vault coin with no
 oracle price is priced by a swap quote ([bucket.md](protocols/bucket.md#the-price-of-usdb)).

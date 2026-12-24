@@ -266,6 +266,7 @@ describe('updateHistory', () => {
           const nodes = variables.type.includes('::navi_vault::') ? [{ address: fixture.address, asMoveObject: { contents: { json: fixture.json, type: { repr: fixture.type } } } }] : [];
           return new Response(JSON.stringify({ data: { objects: { pageInfo: { hasNextPage: false, endCursor: null }, nodes } } }), { status: 200 });
         }
+        if (query.includes('events(filter')) return new Response(JSON.stringify({ data: { events: { pageInfo: { hasNextPage: false, endCursor: null }, nodes: [] } } }), { status: 200 });
         if (query.includes('multiGetObjects')) {
           asked.push('objects');
           // The vault exists from epoch `created` on.

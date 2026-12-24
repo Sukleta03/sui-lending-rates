@@ -79,8 +79,8 @@ export interface SiteVault {
   paused: boolean;
   /** When the share price last changed (Ember: posted by the operator; Haedal: balances synced). */
   priceUpdatedAtMs: number | null;
-  /** Withdrawals waiting for the operator to pay them (Ember). */
-  queue: { requests: number; usd: number } | null;
+  /** Withdrawals waiting for the operator to pay them (Ember, Volo); `usd` is `null` where only their number is read. */
+  queue: { requests: number; usd: number | null } | null;
   /** Part of the earnings the vault keeps, already out of `apr`; `null` where not known. */
   performanceFee: number | null;
   /**

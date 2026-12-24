@@ -214,6 +214,17 @@ export const VAULT_APPS: Record<SiteVault['provider'], VaultApp> = {
     withdraw: 'At once, from the USDB the pool holds',
     risk: "USDB is Bucket's own dollar: if what backs it falls short, you can lose part or all of your deposit.",
   },
+  // Volo is NAVI's; its vaults run on a contract of their own. Each has its own price source and risk (`vault-facts.ts`).
+  volo: {
+    name: 'Volo',
+    url: 'https://www.volosui.com/vaults',
+    color: NEUTRAL_APP_COLOR,
+    profileId: 'volo',
+    price: "Set by the vault's operator",
+    withdraw: 'On request; the operator pays it out',
+    fixedExitFee: true,
+    risk: 'Its operator moves the money: you can lose part or all of it.',
+  },
 };
 
 /** The lending apps whose bonus rewards the daily record does not have (`rewardsOffRecord`). */

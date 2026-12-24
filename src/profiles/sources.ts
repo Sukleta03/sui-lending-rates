@@ -27,4 +27,5 @@ export const PROFILE_SOURCES: Readonly<Record<string, ProfileSource>> = {
   haedal: { slug: 'haedal-lending-vault', parent: 'haedal', vault: { provider: 'haedal', sharePrice: 'holdings' } },
   'navi-vaults': { slug: 'navi-curator', parent: 'navi-protocol', vault: { provider: 'navi', sharePrice: 'holdings' } },
   bucket: { slug: 'bucket-protocol-v2', parent: 'bucket-protocol', vault: { provider: 'bucket', sharePrice: 'holdings' } },
+  volo: { slug: 'volo-vault', parent: 'navi-protocol', vault: { provider: 'volo', sharePrice: 'mixed' } },
 } satisfies Record<Exclude<AppId, OwnProfiledApp>, ProfileSource>;

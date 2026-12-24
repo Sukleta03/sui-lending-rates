@@ -39,6 +39,17 @@ export interface TypeIndex {
   objectsOfType(type: string): Promise<TypedObject[]>;
 }
 
+/** An event a transaction left behind. */
+export interface ChainEvent {
+  atMs: number;
+  json: unknown;
+}
+
+/** Finds every event of a Move type, oldest first. */
+export interface EventIndex {
+  eventsOfType(type: string): Promise<ChainEvent[]>;
+}
+
 function epochEndOf(epoch: number, node: unknown): EpochEnd {
   const path = `epoch ${epoch}`;
   if (node == null) throw new Error(`${path}: the service does not know it`);
@@ -61,8 +72,8 @@ const MAX_EPOCHS_PER_REQUEST = 10;
 /** Keys per multi-get: the service refuses a query over 5,000 bytes, about 40 object keys. */
 const MAX_KEYS_PER_REQUEST = 30;
 
-/** `ChainHistory` and `TypeIndex` over Mysten's GraphQL service. */
-export class GraphqlHistory implements ChainHistory, TypeIndex {
+/** `ChainHistory`, `TypeIndex` and `EventIndex` over Mysten's GraphQL service. */
+export class GraphqlHistory implements ChainHistory, TypeIndex, EventIndex {
   readonly #query: GraphqlQuery;
 
   constructor(...service: Parameters<typeof graphqlQuery>) {
@@ -157,6 +168,23 @@ export class GraphqlHistory implements ChainHistory, TypeIndex {
         };
       },
       what: `objects of ${type}`,
+    });
+  }
+
+  async eventsOfType(type: string): Promise<ChainEvent[]> {
+    return paginate(this.#query, {
+      text: 'query($type: String!, $after: String) { events(filter: { type: $type }, first: 50, after: $after) { pageInfo { hasNextPage endCursor } nodes { timestamp contents { json } } } }',
+      variables: { type },
+      name: 'events',
+      list: (data) => asObject(data.events, 'events'),
+      entry: (node, i) => {
+        const path = `events of ${type}[${i}]`;
+        const event = asObject(node, path);
+        const atMs = Date.parse(asString(event.timestamp, `${path}.timestamp`));
+        if (!Number.isFinite(atMs)) throw new Error(`${path}: unreadable time`);
+        return { atMs, json: asObject(event.contents, `${path}.contents`).json };
+      },
+      what: `events of ${type}`,
     });
   }
 }

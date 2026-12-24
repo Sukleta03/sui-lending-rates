@@ -1,0 +1,617 @@
+{
+ "atMs": 1798070747220,
+ "multiply": [
+  {
+   "id": "0x4b7349d64e06d296c894fba6aad84988a299981675eeb25bc2ac29878d878caa",
+   "version": "10",
+   "status": 0,
+   "total_shares": "2253750341650760",
+   "locking_time_for_withdraw": "0",
+   "locking_time_for_cancel_request": "5000",
+   "deposit_withdraw_fee_collected": "0",
+   "free_principal": "0",
+   "claimable_principal": "0",
+   "deposit_fee_rate": "0",
+   "withdraw_fee_rate": "14",
+   "asset_types": [
+    "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "66c91a8560cd64d73d93dd1ec7b61f3f21ad2f66553dd3d7038ca69255479bb7::account::AccountCap0",
+    "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT"
+   ],
+   "assets": {
+    "id": "0x8687656915e4466a6bbfeed46feb4c89a999a1158b269a020dfc8cffe4dacf47",
+    "size": "0"
+   },
+   "assets_value": {
+    "id": "0xa3fea65ad6b804e292ed4dd9b404a513f80d914133667991d7f38b17a8b16931",
+    "size": "3"
+   },
+   "assets_value_updated": {
+    "id": "0x9cf4f6d21b4dd1508e9275778829bacde4543b3d0ce18db02ef5d1941fe8e0c6",
+    "size": "3"
+   },
+   "cur_epoch": "1350",
+   "cur_epoch_loss_base_usd_value": "1487401876364653",
+   "cur_epoch_loss": "23700902426",
+   "loss_tolerance": "100",
+   "request_buffer": {
+    "deposit_id_count": "1356",
+    "deposit_requests": {
+     "id": "0xa6f153bf7cca745349d067398dcdbd0bbb27a3b3d9b393cfe9116eb41b08b2e4",
+     "size": "1"
+    },
+    "deposit_coin_buffer": {
+     "id": "0x41956b30d2cb7a24e86f732bd9a0127dc0863e3ca1dab6272c9e8dbbf7aeddf0",
+     "size": "1"
+    },
+    "withdraw_id_count": "603",
+    "withdraw_requests": {
+     "id": "0x53e42ff42bb968b4b74882f1876e1fabd0205ea277b054f07c645e05e242606f",
+     "size": "0"
+    }
+   },
+   "reward_manager": "0xa7198e30d2077cc4af160df7b708c43f88e5b1304201bc0993d71614a059e4ce",
+   "receipts": {
+    "id": "0x5f1af3e56dad8c84bb9c4172c5a5e67f63ac06c8bc09e535f79271d9cc63aafe",
+    "size": "684"
+   },
+   "op_value_update_record": {
+    "asset_types_borrowed": [],
+    "value_update_enabled": false,
+    "asset_types_updated": {
+     "id": "0xb0389691e17fce04fc1d9dfddf2f1fb0ae254b9441aa596ba2cc2cab92dec6dc",
+     "size": "0"
+    }
+   }
+  },
+  {
+   "id": "0x16b3d5799353a270506a326c6e12e39306119ab696c670ef98b305864ac4f2de",
+   "name": "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+   "value": "22193304557320"
+  },
+  {
+   "id": "0xb5338954a5c10bea95642ebd76d6eab099735c5a46cbdbfed65c2538cc8fb2a2",
+   "name": "0xa163b7f6bd4e93b14665ddacd95c754913bea7c600efb470536c4bb449124d5d",
+   "value": {
+    "collaterals": "BQ==",
+    "loans": "AA=="
+   }
+  },
+  {
+   "id": "0xfa01d0a9d2feb578159bad7a0a62b0e9ca5f458adf7a767907baa69daa0dee94",
+   "name": "0xa163b7f6bd4e93b14665ddacd95c754913bea7c600efb470536c4bb449124d5d",
+   "value": "8094728728115933"
+  },
+  {
+   "id": "0x8d9d70234ecd5bb28d1ce9d466d2c949a529b63576e710dfe8f0c9627bed9bf8",
+   "name": "0xa163b7f6bd4e93b14665ddacd95c754913bea7c600efb470536c4bb449124d5d",
+   "value": "4969037098904205"
+  },
+  {
+   "id": "0xd4fd7e094af9819b06ea3136c13a6ae8da184016b78cf19773ac26d2095793e2",
+   "name": 5,
+   "value": {
+    "id": 5,
+    "oracle_id": 5,
+    "coin_type": "549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT",
+    "is_isolated": false,
+    "supply_cap_ceiling": "25000000000000000000000000000000000000000000",
+    "borrow_cap_ceiling": "150000000000000000000000000",
+    "current_supply_rate": "60523952882208326189305",
+    "current_borrow_rate": "3523076216821877622197656",
+    "current_supply_index": "1022337119506500783083064478",
+    "current_borrow_index": "1100598478376245478145835188",
+    "supply_balance": {
+     "user_state": {
+      "id": "0xe6457d247b6661b1cac123351998f88f3e724ff6e9ea542127b5dcb3176b3841",
+      "size": "68977"
+     },
+     "total_supply": "13672932171154375"
+    },
+    "borrow_balance": {
+     "user_state": {
+      "id": "0x8fa5eccbca2c4ba9aae3b87fd44aa75aa5f5b41ea2d9be4d5321379384974984",
+      "size": "16590"
+     },
+     "total_supply": "335674845627064"
+    },
+    "last_update_timestamp": "1798070523186",
+    "ltv": "750000000000000000000000000",
+    "treasury_factor": "650000000000000000000000000",
+    "treasury_balance": "55077343376",
+    "borrow_rate_factors": {
+     "base_rate": "0",
+     "multiplier": "133300000000000000000000000",
+     "jump_rate_multiplier": "3200000000000000000000000000",
+     "reserve_factor": "350000000000000000000000000",
+     "optimal_utilization": "750000000000000000000000000"
+    },
+    "liquidation_factors": {
+     "ratio": "350000000000000000000000000",
+     "bonus": "100000000000000000000000000",
+     "threshold": "800000000000000000000000000"
+    },
+    "reserve_field_a": "0",
+    "reserve_field_b": "0",
+    "reserve_field_c": "0"
+   }
+  },
+  {
+   "id": "0xab644b5fd11aa11e930d1c7bc903ef609a9feaf9ffe1b23532ad8441854fbfaf",
+   "name": 0,
+   "value": {
+    "id": 0,
+    "oracle_id": 0,
+    "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "is_isolated": false,
+    "supply_cap_ceiling": "55000000000000000000000000000000000000000000",
+    "borrow_cap_ceiling": "960000000000000000000000000",
+    "current_supply_rate": "16371881342727597976375397",
+    "current_borrow_rate": "25839794470392215204731601",
+    "current_supply_index": "1102357543385458513450647856",
+    "current_borrow_index": "1252865281538986910932237781",
+    "supply_balance": {
+     "user_state": {
+      "id": "0x589c83af4b035a3bc64c40d9011397b539b97ea47edf7be8f33d643606bf96f8",
+      "size": "865738"
+     },
+     "total_supply": "19792468811614969"
+    },
+    "borrow_balance": {
+     "user_state": {
+      "id": "0xe7ff0daa9d090727210abe6a8b6c0c5cd483f3692a10610386e4dc9c57871ba7",
+      "size": "88393"
+     },
+     "total_supply": "13792330078620044"
+    },
+    "last_update_timestamp": "1798070727186",
+    "ltv": "750000000000000000000000000",
+    "treasury_factor": "650000000000000000000000000",
+    "treasury_balance": "7430038583199",
+    "borrow_rate_factors": {
+     "base_rate": "10000000000000000000000000",
+     "multiplier": "20000000000000000000000000",
+     "jump_rate_multiplier": "1000000000000000000000000000",
+     "reserve_factor": "200000000000000000000000000",
+     "optimal_utilization": "900000000000000000000000000"
+    },
+    "liquidation_factors": {
+     "ratio": "350000000000000000000000000",
+     "bonus": "100000000000000000000000000",
+     "threshold": "800000000000000000000000000"
+    },
+    "reserve_field_a": "0",
+    "reserve_field_b": "0",
+    "reserve_field_c": "0"
+   }
+  },
+  {
+   "id": "0x2d914e23d82fedef1b5f56a32d5c64bdcc3087ccfea2b4d6ea51a71f587840e5",
+   "fee_config": {
+    "stake_fee_bps": "0",
+    "unstake_fee_bps": "3",
+    "reward_fee_bps": "1000",
+    "unstake_fee_redistribution_bps": "0",
+    "extra_fields": {
+     "id": "0xf5bef5c815d6e4b3ca34a8c9ba4848ec3bec7aaad4da4a9333b32054f4ce6da7",
+     "size": "0"
+    }
+   },
+   "fees": "34890700671637",
+   "boosted_balance": "0",
+   "boosted_reward_amount": "0",
+   "accrued_reward_fees": "43484481253619",
+   "validator_pool": {
+    "sui_pool": "782159108",
+    "validator_infos": [
+     {
+      "staking_pool_id": "0x3a42798e217450688d4f09bcb722924ef5bc24d752da2c710c38a67774116cb7",
+      "validator_address": "0xa92837bac51949cd6bac41dcec57d2a769f3c2cd2e8c0512f3eea0a2a2102b94",
+      "active_stake": {
+       "id": "0x9d567ae37d5ea372e14d9915ca2907e751d1940692ae4cd0c8375df36ae5ef16",
+       "pool_id": "0x3a42798e217450688d4f09bcb722924ef5bc24d752da2c710c38a67774116cb7",
+       "value": "974298627829864"
+      },
+      "inactive_stake": {
+       "id": "0xd1cdacc580417c9ea8399f9f4aed9a48e93c47a0b30c3135d4b77f31fd2a10b3",
+       "pool_id": "0x3a42798e217450688d4f09bcb722924ef5bc24d752da2c710c38a67774116cb7",
+       "stake_activation_epoch": "1351",
+       "principal": "3626794404517"
+      },
+      "exchange_rate": {
+       "sui_amount": "73893097919326969",
+       "pool_token_amount": "67186700559358131"
+      },
+      "total_sui_amount": "1075177314217479",
+      "assigned_weight": "5",
+      "last_refresh_epoch": "1350",
+      "extra_fields": {
+       "id": "0xfd6497c7445f4bea9b17c6e9bcb79cd549590061d41f17348a19580d4be3d6f6",
+       "size": "0"
+      }
+     },
+     {
+      "staking_pool_id": "0xcf99f5ac976b572ff9b49a0bf08abd0c9f51f3e6327edec4275d9e38b64797d3",
+      "validator_address": "0xb7ccff74eb345067c050f6f3d91d2def9cc89219558f5a1bdac866b2414ec248",
+      "active_stake": {
+       "id": "0x38363e5092acfdc2b02280e20443aa7b3822a4fde79ef04a5e26925e95f1167a",
+       "pool_id": "0xcf99f5ac976b572ff9b49a0bf08abd0c9f51f3e6327edec4275d9e38b64797d3",
+       "value": "20298860014034771"
+      },
+      "inactive_stake": {
+       "id": "0x8284175cf0db692a5619f0faabda2427096c455069fc751d4b52223b0ec58bdc",
+       "pool_id": "0xcf99f5ac976b572ff9b49a0bf08abd0c9f51f3e6327edec4275d9e38b64797d3",
+       "stake_activation_epoch": "1351",
+       "principal": "69174071187503"
+      },
+      "exchange_rate": {
+       "sui_amount": "56523427879437171",
+       "pool_token_amount": "54770489712118202"
+      },
+      "total_sui_amount": "21017702303613127",
+      "assigned_weight": "95",
+      "last_refresh_epoch": "1350",
+      "extra_fields": {
+       "id": "0x323d78259f03c72e67e8b9b4587628c70bafded2f1321d894571075b03d77b77",
+       "size": "0"
+      }
+     }
+    ],
+    "total_sui_supply": "22092880399989714",
+    "last_refresh_epoch": "1350",
+    "total_weight": "100",
+    "manage": {
+     "version": "2",
+     "paused": true
+    },
+    "extra_fields": {
+     "id": "0x2ae9ed181c8af86fdb7e550e812ca18c133b4c3a04ddaf4d9f6e11acae39cc36",
+     "size": "0"
+    }
+   },
+   "manage": {
+    "version": "2",
+    "paused": false
+   },
+   "extra_fields": {
+    "id": "0xb677682a7ebb5169ef505c42a1072a5ff9fc90e010d6c8f83e09935145a71f00",
+    "size": "0"
+   }
+  },
+  {
+   "id": "0x680cd26af32b2bde8d3361e804c53ec1d1cfe24c7f039eb7f549e8dfde389a60",
+   "version": "1",
+   "total_supply": {
+    "value": "20742305993157417"
+   }
+  },
+  {
+   "id": "0x287c3358cf56aaf76dbc3b59949a048866ffdb871af0809ca17f5d4588a5e1a3",
+   "name": {
+    "dummy_field": false
+   },
+   "value": {
+    "markets": {
+     "id": "0x8a99235ba934a430cd1519fafca25401198dc7c99ee2a9e7d51e3ae17aae3870",
+     "size": "1"
+    }
+   }
+  }
+ ],
+ "prime": [
+  {
+   "id": "0x9e5f6de2bbef99ab554c064765e762483a6babab1eac6b8ef328c521c01a266c",
+   "version": "10",
+   "status": 0,
+   "total_shares": "719218574588047",
+   "locking_time_for_withdraw": "0",
+   "locking_time_for_cancel_request": "5000",
+   "deposit_withdraw_fee_collected": "0",
+   "free_principal": "0",
+   "claimable_principal": "0",
+   "deposit_fee_rate": "2",
+   "withdraw_fee_rate": "5",
+   "asset_types": [
+    "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "cd86f77503a755c48fe6c87e1b8e9a137ec0c1bf37aac8878b6083262b27fefa::receipt::Receipt0",
+    "1c57ee5ac5daa5943a350588d33b339a9d64472451b2248498a2fb7cae92feb0::curator_position::CuratorPosition0"
+   ],
+   "assets": {
+    "id": "0x359d4bf6359df3ca430da5e6d5e57c6c0eb81d4984386c7064c044224dd8983f",
+    "size": "0"
+   },
+   "assets_value": {
+    "id": "0x1581631b27c61ec8d9c3cacb28c5cb54554d97d701350826e8fe08f2c9778186",
+    "size": "3"
+   },
+   "assets_value_updated": {
+    "id": "0x8a5f3ea78da43141e572a4cd5f5729c143d215f71b57c12e10875e9562b6fc68",
+    "size": "3"
+   },
+   "cur_epoch": "1349",
+   "cur_epoch_loss_base_usd_value": "1199994996051732",
+   "cur_epoch_loss": "274433346682",
+   "loss_tolerance": "100",
+   "request_buffer": {
+    "deposit_id_count": "2898",
+    "deposit_requests": {
+     "id": "0x6fea5585190ecd4d5111e5f44001a730467051d0f79bc751fc25228eb2455f7c",
+     "size": "6"
+    },
+    "deposit_coin_buffer": {
+     "id": "0xf25f61e55b71c303413cb530e0446365d4ccfbbb4e5ea08e216e835bfbb01aa0",
+     "size": "6"
+    },
+    "withdraw_id_count": "1017",
+    "withdraw_requests": {
+     "id": "0x84312bfb9732fd4df2f66edfacfae06aad9baaab700336e507533bef7e9aa74f",
+     "size": "2"
+    }
+   },
+   "reward_manager": "0xc3cf0cc0b2f5a3e4ec576491b43a761d2a303867f3dd6dcdeecbc0334452e06b",
+   "receipts": {
+    "id": "0x88cb2f82915c2e008750289c87223ecae28c148f2c824bc4212f8c8c6f6c0e67",
+    "size": "1593"
+   },
+   "op_value_update_record": {
+    "asset_types_borrowed": [],
+    "value_update_enabled": false,
+    "asset_types_updated": {
+     "id": "0x334a6f201697f408e3f3277d1b7bc5826396403e70ec48e51077c5368cddb2de",
+     "size": "0"
+    }
+   }
+  },
+  {
+   "id": "0x35c1252d19fb9ea83c8ba1cca61599503205dc4a7cb573c4ef7529e5b60b34ae",
+   "name": "cd86f77503a755c48fe6c87e1b8e9a137ec0c1bf37aac8878b6083262b27fefa::receipt::Receipt0",
+   "value": "0"
+  }
+ ],
+ "values": [
+  {
+   "atMs": 1796095544555,
+   "json": {
+    "curator_position_id": "0x8d76ac20280531755390be26335a016690d46f59fa6dbecf7f209c9e387a06ec",
+    "curator_cap_id": "0xeb220862e8d917d4be35c816b6fa968cf4d860d8ab4960783e4193bb9129668c",
+    "position_value": "2298633336914028",
+    "timestamp_ms": "1796095544496",
+    "valid_time": "3600000"
+   }
+  },
+  {
+   "atMs": 1796097460859,
+   "json": {
+    "curator_position_id": "0x7b7653989c0a43ee7407e3da780d906d4020c00d35ee7eaeb25e46a7f637c296",
+    "curator_cap_id": "0x518a4d12df485cb70b191828310b1ee977c87290745f8a2842d0aa2cb7fd6583",
+    "position_value": "1712279086500",
+    "timestamp_ms": "1796097460859",
+    "valid_time": "7200000"
+   }
+  },
+  {
+   "atMs": 1796701967723,
+   "json": {
+    "curator_position_id": "0x7b7653989c0a43ee7407e3da780d906d4020c00d35ee7eaeb25e46a7f637c296",
+    "curator_cap_id": "0x518a4d12df485cb70b191828310b1ee977c87290745f8a2842d0aa2cb7fd6583",
+    "position_value": "1248245045101",
+    "timestamp_ms": "1796701967723",
+    "valid_time": "7200000"
+   }
+  },
+  {
+   "atMs": 1796719286638,
+   "json": {
+    "curator_position_id": "0x8d76ac20280531755390be26335a016690d46f59fa6dbecf7f209c9e387a06ec",
+    "curator_cap_id": "0xeb220862e8d917d4be35c816b6fa968cf4d860d8ab4960783e4193bb9129668c",
+    "position_value": "2151980781382984",
+    "timestamp_ms": "1796719286578",
+    "valid_time": "3600000"
+   }
+  },
+  {
+   "atMs": 1797300427670,
+   "json": {
+    "curator_position_id": "0x8d76ac20280531755390be26335a016690d46f59fa6dbecf7f209c9e387a06ec",
+    "curator_cap_id": "0xeb220862e8d917d4be35c816b6fa968cf4d860d8ab4960783e4193bb9129668c",
+    "position_value": "2132529693111665",
+    "timestamp_ms": "1797300427550",
+    "valid_time": "3600000"
+   }
+  },
+  {
+   "atMs": 1797302060415,
+   "json": {
+    "curator_position_id": "0x7b7653989c0a43ee7407e3da780d906d4020c00d35ee7eaeb25e46a7f637c296",
+    "curator_cap_id": "0x518a4d12df485cb70b191828310b1ee977c87290745f8a2842d0aa2cb7fd6583",
+    "position_value": "1247507720344",
+    "timestamp_ms": "1797302060280",
+    "valid_time": "7200000"
+   }
+  },
+  {
+   "atMs": 1797436230521,
+   "json": {
+    "curator_position_id": "0xaf54fbb6690fce1b67a7dd93d2bac08acf5971bac27813fac45e6b6542391d80",
+    "curator_cap_id": "0x484b0fe4e223eb7fdfad93a04e91dcd7bf2ea3b4606cc66ad1dc43ed4a7eadf8",
+    "position_value": "1299217835601",
+    "timestamp_ms": "1797436230333",
+    "valid_time": "7200000"
+   }
+  },
+  {
+   "atMs": 1797480628129,
+   "json": {
+    "curator_position_id": "0xaf54fbb6690fce1b67a7dd93d2bac08acf5971bac27813fac45e6b6542391d80",
+    "curator_cap_id": "0x484b0fe4e223eb7fdfad93a04e91dcd7bf2ea3b4606cc66ad1dc43ed4a7eadf8",
+    "position_value": "0",
+    "timestamp_ms": "1797480627943",
+    "valid_time": "7200000"
+   }
+  },
+  {
+   "atMs": 1797909000685,
+   "json": {
+    "curator_position_id": "0x8d76ac20280531755390be26335a016690d46f59fa6dbecf7f209c9e387a06ec",
+    "curator_cap_id": "0xeb220862e8d917d4be35c816b6fa968cf4d860d8ab4960783e4193bb9129668c",
+    "position_value": "2137227504075396",
+    "timestamp_ms": "1797909000627",
+    "valid_time": "3600000"
+   }
+  },
+  {
+   "atMs": 1797909855263,
+   "json": {
+    "curator_position_id": "0x7b7653989c0a43ee7407e3da780d906d4020c00d35ee7eaeb25e46a7f637c296",
+    "curator_cap_id": "0x518a4d12df485cb70b191828310b1ee977c87290745f8a2842d0aa2cb7fd6583",
+    "position_value": "1251807855469",
+    "timestamp_ms": "1797909855142",
+    "valid_time": "7200000"
+   }
+  },
+  {
+   "atMs": 1798079962210,
+   "json": {
+    "curator_position_id": "0x7b7653989c0a43ee7407e3da780d906d4020c00d35ee7eaeb25e46a7f637c296",
+    "curator_cap_id": "0x518a4d12df485cb70b191828310b1ee977c87290745f8a2842d0aa2cb7fd6583",
+    "position_value": "560949053630",
+    "timestamp_ms": "1798079962084",
+    "valid_time": "7200000"
+   }
+  }
+ ],
+ "sent": [
+  {
+   "atMs": 1796095941375,
+   "json": {
+    "curator_position_id": "0x8d76ac20280531755390be26335a016690d46f59fa6dbecf7f209c9e387a06ec",
+    "curator_cap_id": "0xeb220862e8d917d4be35c816b6fa968cf4d860d8ab4960783e4193bb9129668c",
+    "curator": "0x99db3734a7b8dbf8a3dfb872caf52cbb995e042b04ac7f857518164d3fc503d1",
+    "principal_coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "principal_amount": "8249728601686",
+    "total_usd_value": "1578293496972995",
+    "total_shares": "771691406717483"
+   }
+  },
+  {
+   "atMs": 1796097636279,
+   "json": {
+    "curator_position_id": "0x7b7653989c0a43ee7407e3da780d906d4020c00d35ee7eaeb25e46a7f637c296",
+    "curator_cap_id": "0x518a4d12df485cb70b191828310b1ee977c87290745f8a2842d0aa2cb7fd6583",
+    "curator": "0x766de743d067f5127d4a15d8a4095924c7e3a8ef0cd44c4dd168822157dd0af3",
+    "principal_coin_type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+    "principal_amount": "154069516",
+    "total_usd_value": "1711950855538245",
+    "total_shares": "1656285479299189"
+   }
+  },
+  {
+   "atMs": 1796706565888,
+   "json": {
+    "curator_position_id": "0x7b7653989c0a43ee7407e3da780d906d4020c00d35ee7eaeb25e46a7f637c296",
+    "curator_cap_id": "0x518a4d12df485cb70b191828310b1ee977c87290745f8a2842d0aa2cb7fd6583",
+    "curator": "0x766de743d067f5127d4a15d8a4095924c7e3a8ef0cd44c4dd168822157dd0af3",
+    "principal_coin_type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+    "principal_amount": "4616739763",
+    "total_usd_value": "1252746988160422",
+    "total_shares": "1208210863654042"
+   }
+  },
+  {
+   "atMs": 1796719521808,
+   "json": {
+    "curator_position_id": "0x8d76ac20280531755390be26335a016690d46f59fa6dbecf7f209c9e387a06ec",
+    "curator_cap_id": "0xeb220862e8d917d4be35c816b6fa968cf4d860d8ab4960783e4193bb9129668c",
+    "curator": "0x99db3734a7b8dbf8a3dfb872caf52cbb995e042b04ac7f857518164d3fc503d1",
+    "principal_coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "principal_amount": "2029759190440",
+    "total_usd_value": "1271065464913322",
+    "total_shares": "718999866878599"
+   }
+  },
+  {
+   "atMs": 1797300588629,
+   "json": {
+    "curator_position_id": "0x8d76ac20280531755390be26335a016690d46f59fa6dbecf7f209c9e387a06ec",
+    "curator_cap_id": "0xeb220862e8d917d4be35c816b6fa968cf4d860d8ab4960783e4193bb9129668c",
+    "curator": "0x99db3734a7b8dbf8a3dfb872caf52cbb995e042b04ac7f857518164d3fc503d1",
+    "principal_coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "principal_amount": "313878786881",
+    "total_usd_value": "1161738927760825",
+    "total_shares": "710986479047904"
+   }
+  },
+  {
+   "atMs": 1797302223667,
+   "json": {
+    "curator_position_id": "0x7b7653989c0a43ee7407e3da780d906d4020c00d35ee7eaeb25e46a7f637c296",
+    "curator_cap_id": "0x518a4d12df485cb70b191828310b1ee977c87290745f8a2842d0aa2cb7fd6583",
+    "curator": "0x766de743d067f5127d4a15d8a4095924c7e3a8ef0cd44c4dd168822157dd0af3",
+    "principal_coin_type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+    "principal_amount": "70334340",
+    "total_usd_value": "1247431368431294",
+    "total_shares": "1199048300657523"
+   }
+  },
+  {
+   "atMs": 1797436388036,
+   "json": {
+    "curator_position_id": "0xaf54fbb6690fce1b67a7dd93d2bac08acf5971bac27813fac45e6b6542391d80",
+    "curator_cap_id": "0x484b0fe4e223eb7fdfad93a04e91dcd7bf2ea3b4606cc66ad1dc43ed4a7eadf8",
+    "curator": "0xed6d589f4e126f8e69933b136add64728d00c6a0f342eecf32da8ac57442c1b4",
+    "principal_coin_type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+    "principal_amount": "20425141696",
+    "total_usd_value": "1319457593470374",
+    "total_shares": "1251272932011319"
+   }
+  },
+  {
+   "atMs": 1797480766234,
+   "json": {
+    "curator_position_id": "0xaf54fbb6690fce1b67a7dd93d2bac08acf5971bac27813fac45e6b6542391d80",
+    "curator_cap_id": "0x484b0fe4e223eb7fdfad93a04e91dcd7bf2ea3b4606cc66ad1dc43ed4a7eadf8",
+    "curator": "0xed6d589f4e126f8e69933b136add64728d00c6a0f342eecf32da8ac57442c1b4",
+    "principal_coin_type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+    "principal_amount": "3429637598",
+    "total_usd_value": "3459099174600",
+    "total_shares": "787845973267"
+   }
+  },
+  {
+   "atMs": 1797909163584,
+   "json": {
+    "curator_position_id": "0x8d76ac20280531755390be26335a016690d46f59fa6dbecf7f209c9e387a06ec",
+    "curator_cap_id": "0xeb220862e8d917d4be35c816b6fa968cf4d860d8ab4960783e4193bb9129668c",
+    "curator": "0x99db3734a7b8dbf8a3dfb872caf52cbb995e042b04ac7f857518164d3fc503d1",
+    "principal_coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "principal_amount": "24754956679552",
+    "total_usd_value": "1215226105366970",
+    "total_shares": "719218574588047"
+   }
+  },
+  {
+   "atMs": 1797910013484,
+   "json": {
+    "curator_position_id": "0x7b7653989c0a43ee7407e3da780d906d4020c00d35ee7eaeb25e46a7f637c296",
+    "curator_cap_id": "0x518a4d12df485cb70b191828310b1ee977c87290745f8a2842d0aa2cb7fd6583",
+    "curator": "0x766de743d067f5127d4a15d8a4095924c7e3a8ef0cd44c4dd168822157dd0af3",
+    "principal_coin_type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+    "principal_amount": "45004999242",
+    "total_usd_value": "1296556044945251",
+    "total_shares": "1242185223867129"
+   }
+  },
+  {
+   "atMs": 1798080120099,
+   "json": {
+    "curator_position_id": "0x7b7653989c0a43ee7407e3da780d906d4020c00d35ee7eaeb25e46a7f637c296",
+    "curator_cap_id": "0x518a4d12df485cb70b191828310b1ee977c87290745f8a2842d0aa2cb7fd6583",
+    "curator": "0x766de743d067f5127d4a15d8a4095924c7e3a8ef0cd44c4dd168822157dd0af3",
+    "principal_coin_type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+    "principal_amount": "7019031912",
+    "total_usd_value": "567885133442708",
+    "total_shares": "563421860635213"
+   }
+  }
+ ]
+}

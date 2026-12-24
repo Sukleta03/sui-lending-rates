@@ -13,6 +13,7 @@ import { BUCKET_SAVING_PACKAGE, USDB } from '../tokens/bucket-saving.ts';
 import { EMBER_VAULT_PACKAGE } from '../tokens/ember.ts';
 import { HAEDAL_VAULT_PACKAGE } from '../tokens/haedal-vault.ts';
 import { NAVI_VAULT_PACKAGE } from '../tokens/navi-vault.ts';
+import { VOLO_VAULT_PACKAGE } from '../tokens/volo-vault.ts';
 import { CHANGES_DAYS, MAX_CHANGES } from './change-kinds.ts';
 import { changeOfTransaction, type CoinNaming } from './changes.ts';
 import type { SiteChange, SiteControl, SiteSigners } from './types.ts';
@@ -127,6 +128,8 @@ export const CONTROL_SOURCES: Readonly<Record<string, ControlSource>> = {
     package: BUCKET_SAVING_PACKAGE,
     caps: [`${USDB.split('::')[0]}::admin::AdminCap`],
   },
+  // Volo: one AdminCap over every vault. The operators' caps run the daily and weekly rounds, which change no settings.
+  volo: { package: VOLO_VAULT_PACKAGE, caps: ['vault::AdminCap'] },
 } satisfies Record<AppId, ControlSource>;
 
 /** Admin transactions read per cap on each run: enough to cover the days between runs. */

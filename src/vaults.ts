@@ -9,27 +9,30 @@ import { VAULT_PROVIDERS, type VaultToken } from './tokens/vault-providers.ts';
 /**
  * The vaults whose shares are `found` (`findVaultTokens`), with what each holds and how money
  * gets in and out. Their yields are the token rates'. A vault that cannot be read is reported and
- * left out.
+ * left out. `nowMs` is the moment the vaults are read for.
  */
 export async function readVaults(
   client: SuiGrpcClient,
   found: readonly VaultToken[],
   decimals: CoinDecimals,
+  nowMs: number,
 ): Promise<{ vaults: VaultSnapshot[]; problems: string[] }> {
   const problems: string[] = [];
   const [jsons, decimalsOf] = await Promise.all([
-    readJsonObjects(client, found.map((token) => token.stateIds[0]!)),
+    readJsonObjects(client, found.flatMap((token) => token.stateIds)),
     decimals([...new Set(found.map((token) => token.baseCoinType))]),
   ]);
   const vaults: VaultSnapshot[] = [];
-  found.forEach((token, i) => {
+  let offset = 0;
+  found.forEach((token) => {
     const vaultId = token.stateIds[0]!;
+    const states = jsons.slice(offset, offset + token.stateIds.length);
+    offset += token.stateIds.length;
     try {
-      const json = jsons[i];
-      if (json instanceof Error) throw json;
+      for (const json of states) if (json instanceof Error) throw json;
       const coinDecimals = decimalsOf.get(token.baseCoinType);
       if (coinDecimals === undefined) throw new Error(`no decimals for ${token.baseCoinType}`);
-      vaults.push(VAULT_PROVIDERS[token.provider].describe(vaultId, { deposit: token.baseCoinType, share: token.coinType }, json, coinDecimals));
+      vaults.push(VAULT_PROVIDERS[token.provider].describe(vaultId, { deposit: token.baseCoinType, share: token.coinType }, states[0], coinDecimals, token, states, nowMs));
     } catch (error) {
       problems.push(`vault ${vaultId}: ${describeError(error)}`);
     }

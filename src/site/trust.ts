@@ -370,8 +370,9 @@ function withdrawals(vault: VaultApp, vaults: SiteVault[]): TrustFactor {
   const why = [`${shortUsd(held)} in ${listed.length} ${listed.length === 1 ? 'vault' : 'vaults'} listed on this site`];
   if (queued.length > 0) {
     const requests = queued.reduce((sum, candidate) => sum + candidate.queue!.requests, 0);
-    const waiting = queued.reduce((sum, candidate) => sum + candidate.queue!.usd, 0);
-    why.push(`A withdrawal is a request the operator pays out, with no deadline on chain: ${requests} ${requests === 1 ? 'request' : 'requests'}, ${shortUsd(waiting)}, waiting now`);
+    // Volo's queue says how many wait, not for how much.
+    const waiting = queued.some((candidate) => candidate.queue!.usd === null) ? '' : `, ${shortUsd(queued.reduce((sum, candidate) => sum + candidate.queue!.usd!, 0))},`;
+    why.push(`A withdrawal is a request the operator pays out, with no deadline on chain: ${requests} ${requests === 1 ? 'request' : 'requests'}${waiting} waiting now`);
   }
   const instant = listed.filter((candidate) => candidate.queue === null);
   if (instant.length > 0) {
@@ -460,10 +461,11 @@ function oracles(profile: SiteProfile): TrustFactor {
 /**
  * A vault provider's price source, 10: who sets the share price. Worked out on chain from what
  * the vault holds gives all 10; posted by the vault's operator counts as one source, 5, as one
- * oracle does for a lending app.
+ * oracle does for a lending app, and so does a provider where that is true of some vaults (Volo).
  */
 function sharePrice(vault: VaultApp): TrustFactor {
-  const posted = vault.sharePrice === 'operator';
+  const posted = vault.sharePrice !== 'holdings';
+  const mixed = vault.sharePrice === 'mixed';
   const max = TRUST_MAX.oracles;
   return {
     key: 'oracles',
@@ -471,11 +473,13 @@ function sharePrice(vault: VaultApp): TrustFactor {
     points: posted ? ORACLE_POINTS[1] : max,
     max,
     why: [
-      posted
-        ? "Posted by the vault's operator, within a set change per update; the contract does not check it against what the vault holds"
-        : 'Worked out on chain from what the vault holds',
+      mixed
+        ? 'Worked out on chain for some vaults; in others a manager states what the vault is worth, and the contract does not check it'
+        : posted
+          ? "Posted by the vault's operator, within a set change per update; the contract does not check it against what the vault holds"
+          : 'Worked out on chain from what the vault holds',
     ],
-    losses: posted ? [{ points: max - ORACLE_POINTS[1], text: 'Its operator posts the share price; the contract does not check it', unknown: false }] : [],
+    losses: posted ? [{ points: max - ORACLE_POINTS[1], text: mixed ? 'In some vaults a manager states what they are worth; the contract does not check it' : 'Its operator posts the share price; the contract does not check it', unknown: false }] : [],
   };
 }
 
