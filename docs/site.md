@@ -42,8 +42,8 @@ The repository carries data files in `site/public/`, so the site runs without an
   their own yield are left out, and so is a market with under $1,000 to lend.
 - `/earn` compares plain deposit rates: which app pays the most for a coin, how the rate splits
   into interest, rewards and price growth, and how much room is left. It lists coins at least two
-  apps take, and dollar tokens that earn by price even where one app takes them. A deposit that
-  pays under 0.005% is no offer.
+  apps take, and coins that earn by price (staking tokens, dollar tokens) even where one app
+  takes them. A deposit that pays under 0.005% is no offer.
 - `/vaults`: see below. `/apps` and `/apps/<id>`: see below. `/about`, `/privacy`, `/terms`,
   `/report`. `/styleguide` shows every component and is kept out of search.
 
@@ -102,7 +102,8 @@ changed lately. Code: `src/profiles/`.
 - Named audits, bounties and notes that DefiLlama lacks are kept by hand in
   `src/profiles/facts.ts`, each with its source link. An incident in another product of the same
   team is shown as such.
-- DeepBook Margin has no DefiLlama listing and is profiled from our own reads
+- DeepBook Margin has no DefiLlama listing, and Volo's counts its SUI staking together with its
+  vaults: both are profiled from our own reads
   (`src/profiles/own.ts`).
 
 **Who runs an app** comes from the chain through Mysten's public GraphQL

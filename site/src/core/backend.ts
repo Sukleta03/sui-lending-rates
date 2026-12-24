@@ -14,6 +14,6 @@ export * from '../../../src/site/today.ts';
 export * from '../../../src/site/series.ts';
 export { FREE_FULL, incidentCoveredText, incidentLossText, incidentsWithinWindow, levelOf, namedFirmsOf, pointsText, TRUST_LEVELS, TRUST_MAX, trustScoreOf, UNNAMED_FIRM, unnamedReportsText, type TrustFactor, type TrustLoss, type TrustScore } from '../../../src/site/trust.ts';
 export { CHANGE_KINDS } from '../../../src/profiles/change-kinds.ts';
-export { PROFILE_SOURCES } from '../../../src/profiles/sources.ts';
+export { VAULT_PROFILES } from '../../../src/profiles/sources.ts';
 export type * from '../../../src/site/types.ts';
 export type * from '../../../src/profiles/types.ts';

@@ -13,6 +13,7 @@ import {
   rewardEndsText,
 } from '../site/src/core/views/earn/coin-pages.ts';
 import { DESCRIPTION_MAX } from '../site/src/core/data/seo.ts';
+import { rateBoardView, rateCardsView } from '../site/src/core/views/earn/cards.ts';
 import { EARN_PAGE } from '../site/src/core/views/earn/copy.ts';
 
 const offer = (overrides: Partial<SiteOffer>): SiteOffer => ({
@@ -179,6 +180,28 @@ describe("every coin's table on /earn", () => {
     expect(usdy.summary).toBe(
       'The only deposit rate for USDY on Sui is 5.61% a year, on NAVI (1.52% interest plus 4.09% price growth), with no deposit limit. No other lending app takes it.',
     );
+  });
+
+  it('lists every staking token, one app or more, and no coin of one app that does not grow; the board has the best of them', () => {
+    const one = (symbol: string, kind: SiteCoin['kind'], totalApr: number, tokenApr?: number) =>
+      coin(symbol, `0x1::${symbol.toLowerCase()}::${symbol}`, [offer({ totalApr, ...(tokenApr === undefined ? {} : { tokenApr }) })], { kind });
+    const staking = {
+      ...rates,
+      legs: [],
+      coins: [
+        one('sSUI', 'staked-sui', 0.0204, 0.012),
+        coin('haSUI', '0x1::hasui::HASUI', [offer({ totalApr: 0.0221, tokenApr: 0.012 }), offer({ protocol: 'current', totalApr: 0.0179, tokenApr: 0.012 })], { kind: 'staked-sui' }),
+        one('vSUI', 'staked-sui', 0.0235, 0.0112),
+        one('SOL', 'token', 0.0011),
+      ],
+    } as unknown as SiteRates;
+    expect(coinTablesView(staking).map((table) => [table.slug, table.pageHref])).toEqual([['ssui', null], ['hasui', '/earn/hasui'], ['vsui', null]]);
+    expect(rateBoardView(staking).map((row) => [row.symbol, row.rateText, row.href, row.best])).toEqual([
+      ['vSUI', '2.35%', '#vsui', true],
+    ]);
+    // One place among the cards, that of the largest of them: the coins after it keep theirs.
+    const crowded = { ...staking, coins: [...staking.coins.slice(0, 3), ...['A', 'B', 'C', 'D', 'E'].map((symbol) => one(symbol, 'yield-dollar', 0.05, 0.05))] } as unknown as SiteRates;
+    expect(rateCardsView(crowded).map((card) => card.symbol)).toEqual(['vSUI', 'A', 'B', 'C', 'D', 'E']);
   });
 
   it('lists every offer best first with its parts, room and when its rewards end, with the year', () => {

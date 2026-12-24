@@ -368,9 +368,9 @@ export const PROFILE_FACTS: Record<string, ProfileFacts> = {
       { text: "The admin's changes (pauses, fees, operators, price sources) apply at once; the contract has no timelock.", url: VOLO_CODE },
       { text: 'Volo lists a December 2025 audit of the part that lets outside curators run a vault, without the firm or a public report. The price source was changed in September 2026, after the newest report.', url: 'https://volosui.gitbook.io/volo/volo-vaults/audit' },
       { text: "Volo names a HackenProof bug bounty that covers its contracts. We could not read its rewards, so it is not counted here.", url: 'https://github.com/Sui-Volo/volo-smart-contracts/blob/main/SECURITY.md' },
-      { text: 'DefiLlama counts only a small part of the money in these vaults (about $0.2M on 24 December 2026, when the two shown here held $2.7M), so the size in this profile is far too low.', url: 'https://defillama.com/protocol/volo-vault' },
+      { text: "The size here is what the two vaults on this site hold, by our own read of the chain. DefiLlama's listing counts Volo's SUI staking together with its vaults and gives another figure.", url: 'https://defillama.com/protocol/volo-vault' },
     ],
-    incidents: [VOLO_INCIDENT],
+    incidents: [{ ...VOLO_INCIDENT, inLending: true }],
     sourceCode: { public: true, url: VOLO_CODE },
   },
 };

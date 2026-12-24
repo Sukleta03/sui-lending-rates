@@ -1,4 +1,4 @@
-import { PROFILE_SOURCES, type SiteMarket, type SiteOffer, type SiteProfile, type SiteRates, type SiteVault } from '../backend.ts';
+import { VAULT_PROFILES, type SiteMarket, type SiteOffer, type SiteProfile, type SiteRates, type SiteVault } from '../backend.ts';
 
 /**
  * The one registry of the apps the site names: what each is called, where it lives and how it
@@ -304,10 +304,9 @@ export function protocolOf(offer: SiteOffer): AppInfo {
   return appOf(offer.protocol);
 }
 
-/** The apps with a profile page: every lending app the site lists and every vault provider with a profile source. */
+/** The apps with a profile page: every lending app the site lists and every vault provider. */
 export function appPageIds(): string[] {
-  const vaultApps = Object.entries(PROFILE_SOURCES).flatMap(([id, source]) => (source.vault === undefined ? [] : [id]));
-  return [...new Set([...Object.keys(LENDING_APPS), ...vaultApps])];
+  return [...new Set([...Object.keys(LENDING_APPS), ...Object.keys(VAULT_PROFILES)])];
 }
 
 /**

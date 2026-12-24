@@ -1,4 +1,4 @@
-import { PROFILE_SOURCES, changeOver, monthText, pointsText, shortUsd, trustScoreOf, type SiteProfiles, type SiteRates } from '../../backend.ts';
+import { changeOver, monthText, pointsText, shortUsd, trustScoreOf, VAULT_PROFILES, type SiteProfiles, type SiteRates } from '../../backend.ts';
 import { lookOf } from '../../data/apps.ts';
 import { withSite } from '../../data/seo.ts';
 import type { HistoryChartView } from '../../data/series-chart.ts';
@@ -42,7 +42,7 @@ export function appPageTitle(name: string): string {
 
 /** True for a vault provider's profile ("a vault app" in its description). */
 export function isVaultApp(id: string): boolean {
-  return PROFILE_SOURCES[id]?.vault !== undefined;
+  return VAULT_PROFILES[id] !== undefined;
 }
 
 /** The meta description of an app's profile page (at most 155 characters); `vault` for a vault provider ("a vault app"). */

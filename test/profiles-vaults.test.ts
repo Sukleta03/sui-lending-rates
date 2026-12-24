@@ -4,7 +4,8 @@ import { kindOfFunction } from '../src/profiles/changes.ts';
 import { aclRoles, CONTROL_SOURCES, emberRoles, readControl } from '../src/profiles/control.ts';
 import { profileOf } from '../src/profiles/defillama.ts';
 import { PROFILE_FACTS } from '../src/profiles/facts.ts';
-import { PROFILE_SOURCES } from '../src/profiles/sources.ts';
+import { OWN_PROFILES } from '../src/profiles/own.ts';
+import { PROFILE_SOURCES, VAULT_PROFILES } from '../src/profiles/sources.ts';
 import type { SiteProfile, VaultApp } from '../src/profiles/types.ts';
 import { namedFirmsOf, trustScoreOf, UNNAMED_FIRM } from '../src/site/trust.ts';
 import type { SiteVault } from '../src/site/types.ts';
@@ -142,9 +143,9 @@ describe('aclRoles', () => {
 });
 
 describe('vault providers', () => {
-  it('each has a DefiLlama listing and an admin source', () => {
-    for (const [id, source] of Object.entries(PROFILE_SOURCES)) {
-      if (source.vault === undefined) continue;
+  it('each has a source of its profile and one of its admins', () => {
+    for (const id of Object.keys(VAULT_PROFILES)) {
+      expect(PROFILE_SOURCES[id] ?? OWN_PROFILES[id], id).toBeDefined();
       expect(CONTROL_SOURCES[id], id).toBeDefined();
     }
   });

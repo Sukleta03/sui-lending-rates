@@ -2,7 +2,7 @@ import { describeError } from '../chain/errors.ts';
 import { DAY_MS } from '../math/time.ts';
 import { UNNAMED_FIRM } from '../site/trust.ts';
 import { PROFILE_FACTS } from './facts.ts';
-import { KEPT_DAYS } from './own.ts';
+import { KEPT_DAYS, profileKind } from './own.ts';
 import { PROFILE_SOURCES, type ProfileSource } from './sources.ts';
 import type { SiteAudit, SiteIncident, SiteProfile, SiteProfiles, SiteRaise } from './types.ts';
 
@@ -197,8 +197,7 @@ export function profileOf(
     ...(facts?.oracles !== undefined ? { oraclesUrl: facts.oracles.url } : {}),
     raises,
     notes: facts?.notes ?? [],
-    category: source.vault === undefined ? 'lending' : 'vaults',
-    ...(source.vault !== undefined ? { vault: source.vault } : {}),
+    ...profileKind(id),
     control: null,
     changes: [],
   };

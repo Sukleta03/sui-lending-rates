@@ -4,6 +4,7 @@ import { describeError } from '../chain/errors.ts';
 import { collectSnapshot } from '../collect.ts';
 import { dirname, join } from 'node:path';
 import { appTotals } from '../profiles/own.ts';
+import { toSiteVaults } from '../site/vaults.ts';
 import { publishSiteRates } from '../site/write.ts';
 import { CetusQuoter, type SwapQuoter } from '../swaps/quotes.ts';
 import type { SnapshotStore } from '../storage/store.ts';
@@ -38,7 +39,7 @@ export async function collectAndStore(
       : await publishSite(options.siteRatesPath, snapshot, options.quoter ?? defaultQuoter);
   const history =
     options.siteRatesPath === undefined ? undefined : historyStep(join(dirname(options.siteRatesPath), 'history.json'), client, coins, startedMs);
-  const profiles = options.siteRatesPath === undefined ? undefined : profilesStep(join(dirname(options.siteRatesPath), 'protocols.json'), startedMs, appTotals(snapshot.reserves));
+  const profiles = options.siteRatesPath === undefined ? undefined : profilesStep(join(dirname(options.siteRatesPath), 'protocols.json'), startedMs, appTotals(snapshot.reserves, toSiteVaults(snapshot)));
 
   const parts = [
     `reserves=${saved.samples}`,

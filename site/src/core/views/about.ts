@@ -161,7 +161,7 @@ export function aboutView(rates: SiteRates, email: string = SITE_CONTACT_EMAIL, 
           ['The yield of staking tokens and vault shares: their exchange rate on the chain, measured over time. USDY’s: the price Ondo redeems it at, from Ondo’s contract on Ethereum.'],
           ['Past days: the same objects read at the end of each past epoch, through Mysten’s public GraphQL service.'],
           ['Swap costs: quotes from the public Cetus aggregator.'],
-          ['App sizes (TVL), income, funding and incidents: DefiLlama. Audits, bug bounties and incidents DefiLlama lacks are kept by hand, each with its source.'],
+          ['App sizes (TVL), income, funding and incidents: DefiLlama; the sizes of DeepBook Margin and Volo: our own reads of the chain. Audits, bug bounties and incidents DefiLlama lacks are kept by hand, each with its source.'],
           ['Admin keys and what their holders changed: the apps’ transactions on the chain.'],
         ),
         p(

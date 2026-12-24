@@ -1,4 +1,4 @@
-import type { SiteRates } from '../../backend.ts';
+import type { SiteCoin, SiteRates } from '../../backend.ts';
 import { appHrefOf, protocolOf } from '../../data/apps.ts';
 import { comparable, coinHrefOf, coinSlugOf } from '../../data/coins.ts';
 import { LARGE_DEPOSIT_TEXT, lowerLargeOffer } from '../../data/deposit-size.ts';
@@ -11,7 +11,7 @@ import { type OfferSplitView, offerSplit } from './finder.ts';
  * at the head of /earn and the page's dated sentence. Numbers, words and rules only, no markup.
  */
 
-/** How many rate cards the page shows: the first coins of `comparable`, largest first. */
+/** How many rate cards the page shows: the first coins of `cardCoins`. */
 export const RATE_CARDS = 6;
 
 /** A rate card: one coin and what it pays at best. */
@@ -42,9 +42,21 @@ export interface RateCardView {
   coinNotes: string[];
 }
 
-/** The rate cards over `rates`: the first `RATE_CARDS` comparable coins, largest first. */
+/**
+ * The coins the cards are made of: every comparable coin, largest first, but one staking token of
+ * SUI, the one that pays the most, in the place of the largest. They all earn the same staking, so
+ * a card each would say it three times and push other coins off; which pays most is the question.
+ */
+function cardCoins(rates: SiteRates): SiteCoin[] {
+  const coins = comparable(rates);
+  const staking = coins.filter((coin) => coin.kind === 'staked-sui');
+  const best = staking.reduce<SiteCoin | undefined>((top, coin) => (top === undefined || coin.offers[0]!.totalApr > top.offers[0]!.totalApr ? coin : top), undefined);
+  return coins.flatMap((coin) => (coin.kind !== 'staked-sui' ? [coin] : coin === staking[0] ? [best!] : []));
+}
+
+/** The rate cards over `rates`: the first `RATE_CARDS` of `cardCoins`. */
 export function rateCardsView(rates: SiteRates): RateCardView[] {
-  return comparable(rates)
+  return cardCoins(rates)
     .slice(0, RATE_CARDS)
     .map((coin) => {
       const best = coin.offers[0]!;

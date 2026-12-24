@@ -7,7 +7,7 @@ import './RateBoard.css';
 /**
  * The head of /earn: a bank's front engraved as the home page's explainer draws it (hatched
  * pediment, frieze with dentils, fluted columns, steps), and in its window a rate board: each of the
- * largest coins with the best rate any app pays for it, in split-flap figures (`rateBoardView`).
+ * largest coins (of SUI's staking tokens, the one that pays the most) with the best rate any app pays for it, in split-flap figures (`rateBoardView`).
  * It names no app and counts none, so the drawing holds whatever apps are read; the figures follow
  * the 60 s refresh and flip when they change. The highest is printed in blue, the one the page's
  * dated sentence names. Each coin links to its page, or to its table further down the page.

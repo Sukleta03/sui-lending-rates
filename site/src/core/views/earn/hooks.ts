@@ -17,7 +17,7 @@ import { type FinderView, finderView, finderAt, finderStartingAmount, type Finde
 
 /** The finder's view and what changes it. */
 export interface FinderState {
-  /** The finder; null when `comparable` finds no coin (none offered by two apps with a best rate of at least 0.05%). */
+  /** The finder; null when `comparable` finds no coin (none by its rule with a best rate of at least 0.05%). */
   view: FinderView | null;
   /** Takes what the visitor typed in the amount field, or refuses it when it is too long (`nextAmount`). */
   setAmount(raw: string): void;

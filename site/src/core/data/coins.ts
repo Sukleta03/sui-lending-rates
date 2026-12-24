@@ -4,12 +4,13 @@ import { LISTED_LOOP_USD, type SiteCoin, type SiteRates } from '../backend.ts';
 
 /**
  * Coins paying something that are offered by at least two apps (the ones worth comparing), and
- * dollar tokens that earn by their price even where one app takes them: their growth is the news.
+ * coins that earn by their price (staking tokens, dollar tokens) even where one app takes them:
+ * whoever holds SUI or dollars picks between these coins, not only between apps.
  */
 export function comparable(all: SiteRates): SiteCoin[] {
   return all.coins.filter(
     (coin) =>
-      (coin.offers.length >= 2 || (coin.kind === 'yield-dollar' && coin.offers.some((offer) => (offer.tokenApr ?? 0) > 0))) &&
+      (coin.offers.length >= 2 || coin.offers.some((offer) => (offer.tokenApr ?? 0) > 0)) &&
       (coin.offers[0]?.totalApr ?? 0) >= 0.0005,
   );
 }

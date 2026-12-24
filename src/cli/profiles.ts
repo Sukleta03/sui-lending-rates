@@ -12,7 +12,8 @@ import { PROTOCOLS } from '../protocols/index.ts';
 /**
  * Writes the lending apps' profiles (size, its history, income, audits, incidents) from
  * DefiLlama's public API. A few requests, a few seconds. Apps DefiLlama does not list on their
- * own (DeepBook Margin) are sized from a read of their pools on chain.
+ * own (DeepBook Margin) are sized from a read of their pools on chain; Volo's vaults only by the
+ * collector, so here Volo keeps the profile the file has.
  *   node src/cli/profiles.ts [path]    default: site/public/protocols.json
  * The collector service refreshes the file itself once a day when SITE_RATES_PATH is set.
  */
@@ -24,7 +25,7 @@ async function main(): Promise<void> {
   const nowMs = Date.now();
   const own = PROTOCOL_IDS.filter((id) => id in OWN_PROFILES);
   const reads = await Promise.all(own.map((id) => PROTOCOLS[id].read(client, nowMs, (types) => coins.decimals(types), history)));
-  const { profiles, problems } = await updateProfiles(path, undefined, nowMs, new GraphqlAdminHistory(), appTotals(reads.flatMap((read) => read.reserves)));
+  const { profiles, problems } = await updateProfiles(path, undefined, nowMs, new GraphqlAdminHistory(), appTotals(reads.flatMap((read) => read.reserves), []));
   for (const profile of profiles.protocols) {
     console.log(`${profile.id}: TVL $${Math.round(profile.tvlUsd / 1e6)}M, ${profile.tvl.length} days, ${profile.audits.length} audits, ${profile.incidents.length} incidents`);
   }

@@ -30,13 +30,19 @@ describe('incidents kept by hand', () => {
   it('replace DefiLlama’s record of the same incident, whose summary of Volo’s does not add up', () => {
     const hack = (day: number, name: string) => ({ parentProtocolId: 'parent#navi', date: day / 1000, name, amount: 3_500_000, returnedFunds: null, description: 'The team recovered ~$3.44M (90%) of funds.' });
     const hacks = [hack(Date.UTC(2026, 3, 21), 'Volo Vault'), hack(Date.UTC(2025, 0, 5), 'Another')];
-    for (const id of ['navi', 'navi-vaults', 'volo']) {
+    for (const id of ['navi', 'navi-vaults']) {
       const { incidents } = profileOf(id, PROFILE_SOURCES[id]!, { parentProtocol: 'parent#navi' }, null, null, null, hacks);
       expect(incidents.map((incident) => [incident.product, incident.url !== undefined])).toEqual([['Volo Vault', true], ['Another', false]]);
       expect(incidents[0]!.description).not.toContain('90%');
       expect(incidentsPanelView(profile(incidents)).incidents[0]!.headText).toBe('21 Apr 2026: $3.5M lost, later recovered or covered');
       expect(recordOf(incidents).why.join(' ')).toContain('Volo Vault, Apr 2026: $3.5M lost, later recovered or covered (another product');
     }
+  });
+
+  it('cost Volo’s own profile as its own, not as another product’s', () => {
+    const incidents = PROFILE_FACTS.volo!.incidents!;
+    expect(recordOf(incidents).why.join(' ')).not.toContain('another product');
+    expect(recordOf([]).points - recordOf(incidents).points).toBeCloseTo(4);
   });
 
   it('are linked on the page, and DefiLlama is credited only for its own', () => {

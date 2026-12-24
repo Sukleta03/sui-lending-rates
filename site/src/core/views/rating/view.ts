@@ -114,7 +114,7 @@ export function ratingView(profiles: SiteProfiles, rates: Pick<SiteRates, 'legs'
         heading: 'Where the facts come from',
         blocks: [
           list(
-            ['Money held, its history, fees, income, incidents and the age of each team: ', link('DefiLlama', 'https://defillama.com'), ', read daily.'],
+            ['Money held, its history, fees, income, incidents and the age of each team: ', link('DefiLlama', 'https://defillama.com'), ', read daily; for DeepBook Margin and Volo, money held is our own daily read of the chain.'],
             ['Who holds the admin keys and what they changed: read from the Sui chain, daily.'],
             ['Liquidity and withdrawals: our own reads of each pool and vault, every few minutes.'],
             ["Audits, bug bounties, timelocks, public source code and incidents DefiLlama does not list: kept by hand from the app's own documents, its code repository, the bounty platform or the news, each with its link on the app's profile."],

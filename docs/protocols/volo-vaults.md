@@ -86,5 +86,6 @@ round to round (`postedSpan` in `src/tokens/rates.ts`, as for Ember).
 One `vault::AdminCap` runs every vault: pause, fees, operators, curators, price sources, all at
 once. Operators' caps run the rounds. The holders are read for the profile on `/apps/volo`.
 
-DefiLlama's listing (`volo-vault`) counts only a small part of the money in these vaults.
+DefiLlama's listing (`volo-vault`) counts Volo's SUI staking together with its vaults, so the
+profile is sized by our own read of the two vaults (`src/profiles/own.ts`), from 24 December 2026.
 Multiply's money sits in NAVI's main market, so it must not be added to NAVI's totals.
